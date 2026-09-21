@@ -1,0 +1,24 @@
+<!--
+  Bagian FAQ halaman Tentang Kami, dilepas 27 Agustus 2026 atas permintaan.
+  (Sebelumnya bagian ini ada di beranda, lalu dipindah ke sini.)
+
+  Cara mengembalikan:
+  1. Tempelkan <section> di bawah ini ke about.html, di antara bagian Tim dan
+     bagian Kontak.
+  2. Perendernya sudah dijaga null di js/about.js — begitu markup-nya kembali,
+     akordeonnya terisi sendiri. Data FAQ tetap ada di js/data.js.
+  3. Kembalikan juga tautan "FAQ" di footer (js/ui.js) bila diinginkan.
+-->
+
+    <section class="section container" id="faq">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pertanyaan Umum</span>
+          <h2 class="t-display section-head__title">Yang Sering Ditanyakan</h2>
+        </div>
+        <p class="section-head__aside">Belum menemukan jawabannya? Hubungi kami lewat
+          <a href="#kontak" style="text-decoration:underline">halaman kontak</a>.</p>
+      </div>
+      <div class="accordion" id="faq-list"></div>
+    </section>
+

@@ -1,0 +1,28 @@
+# Postgres lokal — alternatif Neon, kalau nanti kamu mau demo tanpa internet.
+# Butuh Docker Desktop terpasang. Jalankan: docker compose up -d
+#
+# Lalu di .env:
+#   DATABASE_URL="postgresql://nusabrew:nusabrew@localhost:5432/nusabrew"
+#   DIRECT_URL="postgresql://nusabrew:nusabrew@localhost:5432/nusabrew"
+# (Postgres lokal tidak memakai pooler, jadi kedua nilainya sama.)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: nusabrew-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nusabrew
+      POSTGRES_PASSWORD: nusabrew
+      POSTGRES_DB: nusabrew
+    ports:
+      - '5432:5432'
+    volumes:
+      - nusabrew-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nusabrew -d nusabrew']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nusabrew-pgdata:

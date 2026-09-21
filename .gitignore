@@ -1,0 +1,23 @@
+# Foto profil yang diunggah pengguna. Berkasnya milik mesin tempat server
+# berjalan, bukan milik repositori — tapi foldernya harus tetap ada, karena
+# server menulis ke sana.
+assets/unggahan/*
+!assets/unggahan/.gitkeep
+
+# .assetver TIDAK diabaikan, dan itu disengaja: bump-version.py membaca angka
+# terakhir dari sana, dan server menempelkan angka yang sama ke jalur gambar
+# yang datang dari basis data. Kalau berkas itu tidak ikut, klon baru mulai
+# dari v=1 sementara HTML-nya masih menyebut v=241 — dan gambar dari basis data
+# jadi memakai versi yang berbeda dari gambar di HTML.
+
+.DS_Store
+
+# Kredensial. Berkas ini memuat sandi basis data dan SESSION_SECRET — tidak
+# pernah boleh ikut ke repositori. .env.example yang jadi contohnya, dan isinya
+# memang cuma tempat kosong.
+.env
+.env.*
+!.env.example
+
+# Dependensi: dipasang ulang dari package-lock.json, bukan disimpan.
+node_modules/

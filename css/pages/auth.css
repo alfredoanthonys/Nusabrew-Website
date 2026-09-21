@@ -1,0 +1,121 @@
+/* ==========================================================================
+   NusaBrew — Masuk, Daftar, Profil, Ulasan (DESIGN.md §7.7)
+   ========================================================================== */
+
+/* --- Masuk & daftar: dua kolom, foto di kiri, formulir di kanan ---------- */
+/* Di layar sempit kolom fotonya dilepas, bukan ditumpuk: yang dicari di sini
+   formulirnya, dan foto setinggi layar cuma mendorongnya turun. */
+.auth-split { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+@media (min-width: 901px) { .auth-split { grid-template-columns: 1fr 1fr; } }
+
+.auth-split__media { position: relative; display: none; overflow: hidden; isolation: isolate; }
+@media (min-width: 901px) { .auth-split__media { display: block; } }
+.auth-split__media img {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.auth-split__media::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top,
+    rgba(var(--ink-900-rgb), 0.85) 0%, rgba(var(--ink-900-rgb), 0.35) 55%,
+    rgba(var(--ink-900-rgb), 0.15) 100%);
+}
+/* Kalimat di atas foto: satu-satunya teks di kolom ini, jadi ditaruh di bawah
+   supaya tidak bersaing dengan judul formulir di sebelahnya. */
+.auth-split__kutipan {
+  position: absolute; left: var(--space-12); right: var(--space-12); bottom: var(--space-12);
+  margin: 0; color: var(--on-photo);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h2);
+  line-height: var(--lh-display); letter-spacing: -0.02em;
+}
+.auth-split__kutipan span {
+  display: block; margin-top: var(--space-4);
+  font-family: var(--font-body); font-weight: 400; font-size: var(--fs-sm);
+  color: rgba(var(--on-photo-rgb), 0.72); letter-spacing: 0;
+}
+
+/* Jaraknya dijaga rapat: kedua halaman ini harus muat dalam satu layar laptop
+   tanpa perlu digulir, termasuk formulir daftar yang isiannya paling banyak. */
+.auth-split__panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-10) var(--gutter);
+  background: var(--surface);
+}
+.auth-form { width: 100%; max-width: 420px; }
+.auth-form .brand { margin-bottom: var(--space-8); }
+.auth-form h1 { margin-bottom: var(--space-2); }
+.auth-form__lead { color: var(--ink-500); margin-bottom: var(--space-6); font-size: var(--fs-sm); }
+.auth-form .field { margin-bottom: var(--space-5); }
+.auth-form__alt { margin-top: var(--space-6); text-align: center; font-size: var(--fs-sm); color: var(--ink-500); }
+.auth-form__alt a { color: var(--ink-900); font-weight: 600; text-decoration: underline; }
+
+/* Baris "ingat saya" dan tautan bantuan, sebaris di kanan-kiri. */
+.auth-form__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-6); font-size: var(--fs-sm);
+}
+.auth-form__ingat { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink-700); }
+.auth-form__lupa { color: var(--ink-500); }
+.auth-form__lupa:hover { color: var(--ink-900); text-decoration: underline; }
+
+/* Dua isian sebaris kalau ruangnya cukup, mis. nama dan telepon. */
+/* Jarak mendatar antar isian sebaris; jarak turunnya datang dari margin
+   .field supaya sama dengan isian yang berdiri sendiri. */
+.auth-form__baris { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-5); }
+@media (min-width: 481px) { .auth-form__baris { grid-template-columns: 1fr 1fr; } }
+
+/* Pemisah "atau lanjutkan dengan": garis di kiri-kanan teks. */
+.auth-sep {
+  display: flex; align-items: center; gap: var(--space-4);
+  margin-block: var(--space-6);
+  font-size: var(--fs-caption); color: var(--ink-500);
+}
+.auth-sep::before, .auth-sep::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* Layar pendek (laptop 1440x900 setelah dipotong bilah peramban) diberi
+   jarak yang lebih rapat, supaya formulir daftar tetap muat tanpa digulir.
+   Layar tinggi tetap lega. */
+@media (max-height: 820px) {
+  .auth-split__panel { padding-block: var(--space-6); }
+  .auth-form .brand { margin-bottom: var(--space-5); }
+  .auth-form__lead { margin-bottom: var(--space-5); }
+  .auth-form .field { margin-bottom: var(--space-4); }
+  .auth-sep { margin-block: var(--space-5); }
+  .auth-form__alt { margin-top: var(--space-4); }
+}
+
+/* Tombol Google: putih bergaris, ikonnya berwarna asli. */
+.btn--google {
+  width: 100%; gap: var(--space-3);
+  background: var(--surface-card); border: 1.5px solid var(--border); color: var(--ink-900);
+}
+.btn--google:hover { background: var(--surface-sunk); border-color: var(--border-strong); }
+.btn--google svg { width: 18px; height: 18px; }
+
+/* Indikator kekuatan kata sandi */
+.pw-meter { display: flex; gap: var(--space-1); margin-top: var(--space-2); }
+.pw-meter span { height: 4px; flex: 1; background: var(--border); border-radius: var(--r-full); }
+.pw-meter[data-level="1"] span:nth-child(1) { background: var(--danger); }
+.pw-meter[data-level="2"] span:nth-child(-n+2) { background: var(--star); }
+.pw-meter[data-level="3"] span { background: var(--success); }
+.pw-label { font-size: var(--fs-caption); color: var(--ink-500); margin-top: var(--space-1); }
+
+
+/* --- Halaman ulasan --- */
+.rvf-product {
+  display: grid; grid-template-columns: 88px 1fr; gap: var(--space-4);
+  align-items: center;
+  background: var(--surface-sunk); border-radius: var(--r-xl);
+  padding: var(--space-5); margin-bottom: var(--space-8);
+}
+.rvf-product img { width: 88px; height: 88px; border-radius: var(--r-md); object-fit: cover; }
+/* Nama produk di kartu ringkasan: H3, bukan H2 — tingkat judulnya tetap h2
+   supaya urutan heading halaman benar, ukurannya saja yang diturunkan. */
+.rvf-product h2 { font-size: var(--fs-h3); }
+/* Pembungkus formulir ulasan. */
+.rvf-form { padding-inline: 0; padding-bottom: var(--space-16); }
+.rvf-stars { margin-bottom: var(--space-2); }
+.rvf-hint { font-weight: 600; color: var(--ink-900); min-height: 1.5em; }
+.char-count { font-size: var(--fs-caption); color: var(--ink-500); text-align: right; margin-top: var(--space-2); }

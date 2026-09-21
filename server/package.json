@@ -1,0 +1,55 @@
+{
+  "name": "nusabrew-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API NusaBrew — Express + Prisma + PostgreSQL",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "prisma generate && tsc",
+    "start": "node dist/index.js",
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push",
+    "db:reset": "prisma db push --force-reset && npm run db:seed",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "schema:check": "prisma format && prisma validate",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
+    "test:api": "node --test --test-concurrency=1 --test-reporter=spec test/api.test.js",
+    "test:halaman": "node --test --test-concurrency=1 --test-reporter=spec test/halaman.test.js"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.0",
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.3.0",
+    "node-cron": "^4.6.0",
+    "pg": "^8.23.0",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/multer": "^2.2.0",
+    "@types/node": "^26.4.0",
+    "@types/pg": "^8.23.1",
+    "jsdom": "^30.0.1",
+    "prisma": "^7.10.0",
+    "tsx": "^4.23.13",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

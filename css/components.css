@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   NusaBrew — Components
+   Acuan: DESIGN.md §6
+   Aturan tetap: emas hanya untuk PERMUKAAN, tidak pernah untuk teks.
+   ========================================================================== */
+
+/* --- 6.1 Tombol ---------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  height: 44px; padding-inline: var(--space-6);
+  /* --r-sm: tombolnya jadi kotak lembut, bukan kapsul. Varian .btn--pill di
+     bawah tetap bulat penuh untuk ajakan besar seperti CTA hero. */
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-btn); font-weight: 600; letter-spacing: 0.01em;
+  border: 1.5px solid transparent;
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn svg { width: 18px; height: 18px; }
+
+.btn--primary { background: var(--gold-500); color: var(--ink-900); }
+.btn--primary:hover { background: var(--gold-600); color: var(--ink-900); }
+.btn--primary:active { background: var(--gold-700); transform: translateY(1px); }
+
+.btn--secondary { border-color: var(--border-strong); color: var(--ink-900); }
+.btn--secondary:hover { background: var(--gold-100); color: var(--ink-900); }
+
+.btn--ghost { color: var(--ink-700); }
+.btn--ghost:hover { background: var(--surface-sunk); color: var(--ink-900); }
+
+.btn--danger { border-color: var(--danger); color: var(--danger); }
+.btn--danger:hover { background: var(--danger-bg); color: var(--danger); }
+
+/* Garis emas tanpa isian, tulisannya ikut emas. Warnanya --gold-700, emas
+   paling tua di tokens.css: --gold-500 dan --gold-600 terlalu tipis untuk teks
+   sekecil ini di atas latar terang. Saat disentuh kursor barulah terisi penuh,
+   jadi keadaan aktifnya tidak bergantung pada warna teks saja. */
+.btn--gold {
+  border-color: var(--gold-500); color: var(--gold-700); background: none;
+}
+.btn--gold:hover { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
+.btn--gold:active { background: var(--gold-600); color: var(--ink-900); }
+
+.btn--sm { height: 36px; padding-inline: var(--space-4); font-size: var(--fs-sm); }
+.btn--lg { height: 52px; padding-inline: var(--space-8); }
+.btn--pill { border-radius: var(--r-full); }
+.btn--block { width: 100%; }
+
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.45; cursor: not-allowed; pointer-events: none;
+}
+
+/* Varian di dalam panel gelap */
+.panel .btn--secondary,
+.site-footer .btn--secondary { border-color: var(--panel-line); color: var(--panel-text); }
+.panel .btn--secondary:hover { background: var(--panel-hover); color: var(--panel-text); }
+
+/* --- 6.4 Tombol CTA: panah bundar DI DALAM pil (DESIGN.md §6.4) ----------- */
+/* Bergaris saja saat diam, baru terisi emas saat disentuh kursor.
+   --cta-line mengatur warna garis pil saja; lingkaran panah punya warnanya
+   sendiri (lihat .cta__arrow di bawah). Hero dikecualikan: tetap terisi. */
+.cta {
+  --cta-line: var(--gold-600);
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  height: 60px;
+  padding: 0 8px 0 var(--space-6);
+  background: transparent;
+  border: 1.5px solid var(--cta-line);
+  color: var(--ink-900);
+  border-radius: var(--r-full);
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.cta:hover { background: var(--gold-500); border-color: var(--gold-500); color: var(--ink-900); }
+
+/* Di atas foto garis emas tenggelam di dedaunan; putih terbaca di latar apa pun. */
+.bleed .cta { --cta-line: rgba(var(--on-photo-rgb), 0.7); color: var(--on-photo); }
+/* Perlu ditulis ulang: kekhususannya sama dengan .cta:hover tapi letaknya lebih
+   bawah, jadi tanpa baris ini labelnya tetap putih di atas isian emas. */
+.bleed .cta:hover { color: var(--ink-900); }
+
+/* Tombol terisi dipakai di dua ajakan utama yang melebar penuh di atas foto:
+   hero di atas halaman dan CTA penutup di bawahnya — keduanya membuka dan
+   menutup halaman dengan tampilan yang sama. CTA di tengah halaman tetap
+   bergaris supaya tidak ikut berebut perhatian.
+   WAJIB di bawah aturan .bleed di atas: ketiganya memakai kedua kelas sekaligus
+   (.hero.bleed, .closing.bleed) dan kekhususannya sama, jadi yang menang yang
+   terakhir. */
+.hero .cta,
+.closing .cta,
+.mitra-hero .cta {
+  --cta-line: var(--gold-500);
+  background: var(--gold-500);
+  color: var(--ink-900);
+}
+.hero .cta:hover,
+.closing .cta:hover,
+.mitra-hero .cta:hover {
+  --cta-line: var(--gold-600);
+  background: var(--gold-600);
+  color: var(--ink-900);
+}
+/* Lingkaran panahnya langsung putih dengan panah gelap, tidak ikut hitam
+   seperti CTA bergaris dan tidak menunggu disentuh kursor. */
+.hero .cta__arrow,
+.closing .cta__arrow,
+.mitra-hero .cta__arrow {
+  background: var(--surface-card);
+  border-color: var(--surface-card);
+  color: var(--ink-900);
+}
+
+.cta__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-btn); font-weight: 600;
+  white-space: nowrap;
+}
+/* Lingkarannya emas dengan panah putih, senada dengan garis pil di sekelilingnya.
+   Emasnya ditulis eksplisit, bukan var(--cta-line): di atas foto --cta-line
+   bernilai putih, dan lingkaran putih berpanah putih akan hilang sama sekali.
+   Warnanya berbalik saat disentuh kursor: lingkaran jadi putih dan panahnya
+   gelap, seiring pil di belakangnya terisi emas. */
+.cta__arrow {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold-600);
+  border: 1.5px solid var(--gold-600);
+  color: var(--surface-card);
+  border-radius: var(--r-full);
+  transition: transform var(--dur-base) var(--ease),
+              background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.cta__arrow svg { width: 18px; height: 18px; color: currentColor; }
+.cta:hover .cta__arrow {
+  transform: rotate(45deg);
+  background: var(--surface-card); border-color: var(--surface-card);
+  color: var(--ink-900);
+}
+
+@media (max-width: 640px) {
+  .cta { height: 54px; padding-left: var(--space-5); }
+  .cta__arrow { width: 40px; height: 40px; }
+}
+
+/* --- 6.2 Pil eyebrow ----------------------------------------------------- */
+.eyebrow {
+  display: inline-flex; align-items: center;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  color: var(--ink-700);
+  font-size: var(--fs-sm); font-weight: 500;
+  letter-spacing: 0.01em;   /* bukan huruf besar semua */
+  margin-bottom: var(--space-5);
+}
+.panel .eyebrow { border-color: var(--panel-line); color: var(--panel-muted); }
+
+/* Di atas foto, warna latarnya tidak bisa diramalkan — foto bisa cerah atau
+   gelap. --panel-muted di atas langit berkabut hanya 2,12:1. Teks putih plus
+   alas gelap tembus pandang membuatnya terbaca di foto mana pun. */
+.bleed .eyebrow {
+  color: var(--on-photo);
+  border-color: rgba(var(--on-photo-rgb), 0.45);
+  background: rgba(var(--ink-900-rgb), 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* --- 6.6 Kisi fitur dalam panel ------------------------------------------ */
+.feature-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 641px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Satu kartu — yang pertama — sudah beraksen emas sejak awal (DESIGN.md §6.6),
+   sisanya gelap dan baru menguning saat disentuh kursor. */
+.feature-card {
+  background: var(--panel-soft); color: var(--panel-text);
+  border-radius: var(--r-lg); padding: var(--space-5);
+  transition: background var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease);
+}
+.feature-card h3 { color: var(--panel-text); margin-bottom: var(--space-2); }
+/* Jarak bawah ikon dirapatkan khusus di kartu ini; .icon-chip di halaman lain
+   tetap memakai jarak bawaannya. */
+.feature-card .icon-chip { margin-bottom: var(--space-3); }
+.feature-card p { font-size: var(--fs-sm); color: var(--panel-muted); }
+
+.feature-card:hover { background: var(--gold-500); transform: translateY(-4px); }
+.feature-card:hover h3 { color: var(--ink-900); }
+.feature-card:hover p  { color: var(--ink-900); opacity: 0.82; }
+.feature-card:hover .icon-chip { background: var(--ink-900); color: var(--gold-500); }
+
+/* Kartu aksen: tampilannya sama persis dengan kartu lain saat disentuh kursor,
+   tapi permanen. Karena sudah emas, hover-nya cuma mengangkat dan menuakan
+   warnanya sedikit — kalau tidak, kartu ini satu-satunya yang mati rasa. */
+.feature-card--accent { background: var(--gold-500); }
+.feature-card--accent h3 { color: var(--ink-900); }
+.feature-card--accent p  { color: var(--ink-900); opacity: 0.82; }
+.feature-card--accent .icon-chip { background: var(--ink-900); color: var(--gold-500); }
+.feature-card--accent:hover { background: var(--gold-600); }
+
+.icon-chip {
+  width: 40px; height: 40px; margin-bottom: var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--gold-500); color: var(--ink-900);
+}
+.icon-chip svg { width: 20px; height: 20px; }
+.icon-chip { transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
+
+/* --- 6.7 Baris langkah --------------------------------------------------- */
+/* Daftar langkah: baris bertumpuk yang dipisah garis tipis, tanpa nomor.
+   Urutannya tetap terbaca dari markup-nya (<ol>). Dipakai halaman Jadi Mitra
+   dan Tentang Kami dengan tampilan yang sama. */
+.steps { list-style: none; margin: 0; padding: 0; }
+/* Padding kiri-kanan dipasang pada semua baris, bukan hanya yang disentuh
+   kursor: kalau tidak, teksnya bergeser setiap kali blok emasnya muncul. */
+.step {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border);
+  /* Saat diam sudutnya siku: garis pemisahnya lurus dari tepi ke tepi. Blok
+     emasnya yang membulat — radiusnya ikut ditransisikan supaya sudutnya
+     tumbuh bersamaan dengan warnanya, bukan melompat. */
+  border-radius: 0;
+  transition: background var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease),
+              border-radius var(--dur-base) var(--ease);
+}
+.step h3 { font-size: var(--fs-body-lg); margin-bottom: var(--space-1); }
+.step p { font-size: var(--fs-sm); color: var(--ink-500); }
+
+/* Baris yang disentuh kursor terisi emas seluruhnya. Garis pemisah di atas
+   baris ini dan baris sesudahnya disembunyikan supaya bloknya terbaca utuh. */
+.step:hover {
+  background: var(--gold-500); border-color: transparent;
+  /* Radius yang sama dengan .feature-card dan .product-card supaya blok emas
+     ini terbaca sebagai kartu, bukan sebagai pita yang memenuhi lebar. */
+  border-radius: var(--r-lg);
+}
+.step:hover + .step { border-top-color: transparent; }
+.step:hover h3 { color: var(--ink-900); }
+.step:hover p  { color: var(--ink-900); opacity: 0.82; }
+
+/* Baris pertama terisi emas permanen — tampilannya persis seperti baris yang
+   disentuh kursor, tapi tidak pernah lepas. Polanya sama dengan kartu pertama
+   di kisi alasan (.feature-card--accent, DESIGN.md §6.6): langkah awal jadi
+   titik masuk yang jelas, sekaligus memperlihatkan bahwa barisnya bisa
+   disentuh. Dulu ini digantung pada .steps:not(:hover), jadi emasnya justru
+   hilang begitu kursor masuk ke daftar — terbaca seperti kerusakan. */
+.step:first-child {
+  background: var(--gold-500); border-color: transparent;
+  border-radius: var(--r-lg);
+}
+.step:first-child + .step { border-top-color: transparent; }
+.step:first-child h3 { color: var(--ink-900); }
+.step:first-child p  { color: var(--ink-900); opacity: 0.82; }
+/* Karena sudah emas, hover-nya cuma menuakan warnanya sedikit — kalau tidak,
+   baris ini satu-satunya yang mati rasa. Sama seperti .feature-card--accent. */
+.step:first-child:hover { background: var(--gold-600); }
+
+/* --- 6.9 Strip statistik ------------------------------------------------- */
+.stat-strip { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (min-width: 769px) { .stat-strip { grid-template-columns: repeat(4, 1fr); } }
+
+.stat-cell { border-radius: var(--r-lg); overflow: hidden; min-height: 300px; }
+.stat-cell img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+
+.stat-card {
+  background: var(--surface-card); border: 1px solid var(--border);
+  padding: var(--space-8);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.stat-card--accent { background: var(--gold-500); border-color: var(--gold-500); }
+.stat-card__num {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--fs-display); line-height: 1;
+  letter-spacing: var(--tr-display);
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-4);
+}
+.stat-card__label { font-weight: 600; color: var(--ink-900); margin-bottom: var(--space-2); }
+.stat-card__note { font-size: var(--fs-sm); color: var(--ink-500); }
+.stat-card--accent .stat-card__note { color: var(--ink-900); opacity: 0.75; }
+
+/* Strip yang mendarat di panel gelap (halaman Tentang Kami). Kartunya memakai
+   permukaan panel, bukan putih: kartu putih di atas espresso memang mencolok,
+   tapi tidak ada satu pun kartu putih di panel gelap mana pun di situs ini,
+   dan angka sebesar ini tidak butuh bantuan itu untuk terbaca.
+   Kartu aksennya tetap emas — di sanalah emas memang bertugas. */
+.panel .stat-card { background: var(--panel-soft); border-color: var(--panel-line); }
+.panel .stat-card__num,
+.panel .stat-card__label { color: var(--panel-text); }
+.panel .stat-card__note { color: var(--panel-muted); }
+.panel .stat-card--accent { background: var(--gold-500); border-color: var(--gold-500); }
+.panel .stat-card--accent .stat-card__num,
+.panel .stat-card--accent .stat-card__label { color: var(--ink-900); }
+.panel .stat-card--accent .stat-card__note { color: var(--ink-900); opacity: 0.75; }
+
+/* --- 6.10 Akordeon ------------------------------------------------------- */
+.accordion { border-top: 1px solid var(--border); }
+.accordion__item { border-bottom: 1px solid var(--border); }
+.accordion__item.is-open {
+  background: var(--surface-sunk);
+  border-radius: var(--r-lg);
+  border-bottom-color: transparent;
+}
+.accordion__btn {
+  width: 100%; display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-5); text-align: left;
+}
+.accordion__btn h3 { flex: 1; }
+.accordion__icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border-strong); border-radius: var(--r-full);
+  color: var(--ink-900); font-size: var(--fs-body-lg); line-height: 1;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.accordion__item.is-open .accordion__icon {
+  background: var(--gold-500); border-color: var(--gold-500);
+}
+/* Buka-tutupnya dianimasikan lewat grid-template-rows 0fr -> 1fr. Tinggi
+   sebenarnya dihitung peramban sendiri, jadi panel tidak perlu diukur lewat JS
+   dan jawaban sepanjang apa pun tetap membuka mulus. Bantalannya pindah ke <p>
+   supaya ikut terlipat habis waktu panel tertutup. */
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Bantalan bawah ditaruh di sini, BUKAN di <p>. overflow: hidden membuat
+     tinggi minimum isi jadi nol, tapi bantalan <p> tetap ikut dihitung — dan
+     itu menyisakan 20px di tiap jawaban yang tertutup. */
+  padding-bottom: 0;
+  transition: grid-template-rows var(--dur-base) var(--ease),
+              padding-bottom var(--dur-base) var(--ease);
+}
+/* visibility ikut dimatikan supaya jawaban yang tertutup tidak ikut terbaca
+   pembaca layar — dulu itu tugas display: none. */
+.accordion__panel > * {
+  overflow: hidden;
+  visibility: hidden; opacity: 0;
+  transition: visibility var(--dur-base),
+              opacity var(--dur-base) var(--ease);
+}
+.accordion__item.is-open .accordion__panel {
+  grid-template-rows: 1fr;
+  padding-bottom: var(--space-5);
+}
+.accordion__item.is-open .accordion__panel > * { visibility: visible; opacity: 1; }
+/* Bantalan mendatar saja: yang tegak akan menahan tinggi saat terlipat. */
+.accordion__panel p {
+  color: var(--ink-700); max-width: 68ch;
+  padding: 0 var(--space-5);
+}
+
+/* --- 6.11 Kontrol carousel ----------------------------------------------- */
+.carousel-ctrl { display: inline-flex; gap: var(--space-2); }
+.carousel-ctrl button {
+  width: 48px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border-strong); border-radius: var(--r-full);
+  color: var(--ink-900);
+  transition: background var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.carousel-ctrl button svg { width: 20px; height: 20px; }
+.carousel-ctrl button:hover:not(:disabled) { background: var(--gold-500); border-color: var(--gold-500); }
+.carousel-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+.panel .carousel-ctrl button { border-color: var(--panel-line); color: var(--panel-text); }
+.panel .carousel-ctrl button:hover:not(:disabled) { color: var(--ink-900); }
+
+/* --- 6.15 Kartu produk (Gaya Tokopedia) -------------------------------- */
+.product-grid {
+  display: grid; gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+}
+@media (max-width: 480px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+
+.product-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease),
+              box-shadow var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease);
+}
+/* Sentuhan kursor: kartu terangkat sedikit dengan bayangan lembut khas Tokopedia */
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Bidang foto persegi 1:1 */
+.product-card__media {
+  position: relative; display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--surface-sunk);
+  overflow: hidden;
+}
+.product-card__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-base) var(--ease);
+}
+.product-card:hover .product-card__media img {
+  transform: scale(1.02);
+}
+
+.product-card__stok {
+  position: absolute; top: var(--space-2); left: var(--space-2);
+  font-size: 11px; padding: 2px 6px;
+}
+
+/* Isi kartu gaya Tokopedia:
+   1. Judul (2 baris seragam)
+   2. Harga tebal langsung di bawah judul
+   3. Ikon lokasi & asal petani
+   4. Rating & Terjual di baris bawah */
+.product-card__body {
+  padding: 8px 10px 12px;
+  display: flex; flex-direction: column; flex: 1;
+  gap: 2px;
+}
+
+/* Nama produk: 2 baris maksimum, tinggi tetap supaya letak harga sejajar lurus */
+.product-card__name {
+  margin-bottom: 0;
+  font-family: var(--font-body); font-weight: 500; color: var(--ink-900);
+  font-size: var(--fs-sm); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(14px * 1.35 * 2);
+}
+.product-card__name a { color: inherit; text-decoration: none; }
+.product-card__name a:hover { color: var(--gold-600); }
+
+/* Harga tebal langsung di bawah nama produk */
+.product-card__price {
+  margin-top: 4px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px;
+  color: var(--ink-900); font-variant-numeric: tabular-nums; line-height: 1.2;
+  display: flex; align-items: baseline; gap: var(--space-1); flex-wrap: wrap;
+}
+.product-card__weight {
+  font-weight: 400; font-size: 11px; color: var(--ink-400);
+}
+
+/* Baris lokasi dan petani */
+.product-card__farmer {
+  margin-top: 2px;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--ink-500); min-width: 0;
+}
+.product-card__farmer svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--ink-400); }
+.product-card__farmer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Baris rating & jumlah terjual di dasar kartu */
+.product-card__stats {
+  margin-top: auto; padding-top: 6px;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--ink-500);
+}
+.product-card__rating {
+  display: inline-flex; align-items: center; gap: 3px;
+  color: var(--ink-700); font-weight: 500;
+}
+.product-card__star {
+  width: 13px; height: 13px; color: #ffc400; flex-shrink: 0;
+}
+.product-card__separator {
+  color: var(--ink-300); font-size: 11px;
+}
+.product-card__terjual {
+  font-size: 12px; color: var(--ink-500); white-space: nowrap;
+}
+.product-card__stats--kosong {
+  color: var(--ink-400); font-size: 11px;
+}
+
+/* Tombol aksi (mis. rekomendasi keranjang) */
+.product-card__aksi { margin-top: var(--space-3); }
+
+/* Kompatibilitas mundur kaki kartu jika ada */
+.product-card__foot {
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+
+/* --- 6.14b Kotak centang -------------------------------------------------
+   Kotak bawaan sistem tidak bisa diwarnai bingkainya dan bentuknya berbeda di
+   tiap peramban. Ini menggantinya dengan kotak sendiri: bingkai seperti isian
+   lain, isi emas saat dicentang, dan centangnya digambar sebagai data URI
+   (warnanya heks, karena data URI tidak membaca custom property). */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 18px; height: 18px; flex-shrink: 0; margin: 0;
+  border: 1.5px solid var(--border-strong);
+  /* 6px, bukan --r-sm (8px): pada kotak 18px, radius token terkecil pun sudah
+     membulatkannya jadi lingkaran, dan kotak centang jadi terbaca sebagai
+     tombol radio. */
+  border-radius: 6px;
+  background: var(--surface-card);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+input[type="checkbox"]:hover { border-color: var(--gold-600); }
+input[type="checkbox"]:checked {
+  background-color: var(--gold-500); border-color: var(--gold-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314100A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-size: 12px 12px; background-position: center; background-repeat: no-repeat;
+}
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+input[type="checkbox"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- 6.14c Tab ------------------------------------------------------------
+   Dipakai halaman Profil dan Detail Produk. Tinggalnya di sini, bukan di CSS
+   salah satu halaman: detail produk tidak memuat auth.css. */
+.tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--border); margin-bottom: var(--space-8); }
+.tabs button {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-sm); font-weight: 600; color: var(--ink-500);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.tabs button:hover { color: var(--ink-900); }
+.tabs button[aria-selected="true"] { color: var(--ink-900); border-bottom-color: var(--gold-500); }
+
+/* --- 6.15c Blok kontak ---------------------------------------------------- */
+/* Keterangan kontak di kiri, formulir di kanan. Dipakai halaman Tentang Kami
+   dan Jadi Mitra dengan isi yang berbeda, tapi susunannya satu. */
+/* Dua kolom: keterangan kontak di kiri, formulir pesan di kanan. Kolom kiri
+   dibuat lebih sempit supaya formulirnya yang memimpin. */
+.kontak { display: grid; grid-template-columns: 1fr; gap: var(--space-10); }
+@media (min-width: 901px) {
+  .kontak { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--space-16); }
+}
+.kontak__lead { margin-top: var(--space-4); max-width: 42ch; color: var(--ink-500); }
+
+/* Baris kontak: satu lingkaran ikon di kiri, label dan isinya di kanan. */
+.kontak-list { display: grid; gap: var(--space-6); }
+/* Di kolom kiri daftarnya menggantung di bawah paragraf, jadi perlu jarak
+   atas; di dalam kartu jaraknya sudah datang dari padding kartu. */
+.kontak__info .kontak-list { margin-top: var(--space-10); }
+.kontak-item { display: flex; gap: var(--space-4); align-items: flex-start; }
+/* .icon-chip dipakai apa adanya, hanya jarak bawahnya yang tidak berlaku di
+   susunan menyamping seperti ini. */
+.kontak-item .icon-chip { margin-bottom: 0; flex-shrink: 0; }
+.kontak-item h3 { font-size: var(--fs-sm); margin-bottom: var(--space-1); }
+.kontak-item a, .kontak-item p { font-size: var(--fs-sm); color: var(--ink-500); }
+.kontak-item a:hover { color: var(--ink-900); text-decoration: underline; }
+
+/* Formulir duduk di kartu supaya kolom kanan punya bobot yang seimbang
+   dengan judul besar di kiri. */
+.kontak__panel {
+  background: var(--surface-card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--space-8);
+}
+@media (max-width: 640px) { .kontak__panel { padding: var(--space-6); } }
+.kontak__panel-judul { font-size: var(--fs-h3); }
+.kontak__panel-lead {
+  margin-block: var(--space-2) var(--space-8);
+  font-size: var(--fs-sm); color: var(--ink-500);
+}
+.kontak__baris { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-4); }
+@media (min-width: 481px) { .kontak__baris { grid-template-columns: 1fr 1fr; } }
+
+
+/* --- 6.16 Kartu petani --------------------------------------------------- */
+/* Jumlah kolomnya dipatok, bukan auto-fill seperti kisi produk: petani di
+   beranda selalu empat, jadi tidak boleh menyisakan kolom kosong. */
+.farmer-grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 901px) { .farmer-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 480px) { .farmer-grid { grid-template-columns: 1fr; } }
+
+.farmer-card { display: block; }
+.farmer-card__media {
+  aspect-ratio: 4 / 5; border-radius: var(--r-xl); overflow: hidden;
+  margin-bottom: var(--space-4); background: var(--gold-100);
+}
+.farmer-card__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease);
+}
+.farmer-card__region {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font-size: var(--fs-sm); color: var(--ink-500); margin-block: var(--space-1) var(--space-2);
+}
+.farmer-card__region svg { width: 14px; height: 14px; }
+.farmer-card__meta { margin-top: var(--space-2); }
+.farmer-card__quote {
+  font-size: var(--fs-sm); color: var(--ink-700);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* Avatar berinisial untuk petani yang belum punya foto (DESIGN.md §10.3) */
+.avatar-initial {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold-100); color: var(--ink-900);
+  font-family: var(--font-display); font-weight: 800; font-size: var(--fs-display);
+}
+
+/* --- 6.18 Isian form ----------------------------------------------------- */
+.field { margin-bottom: var(--space-5); }
+.field label, .field .label {
+  display: block; margin-bottom: var(--space-2);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--ink-700);
+}
+.field .req { color: var(--danger); }
+.input, .textarea, .select {
+  width: 100%; height: 44px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--ink-900);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.textarea { height: auto; min-height: 120px; resize: vertical; line-height: var(--lh-body); }
+.input::placeholder, .textarea::placeholder { color: var(--ink-300); }
+
+/* Panah bawaan sistem diganti chevron milik set ikon kami: yang bawaan tampil
+   sebagai dua segitiga kecil yang gayanya asing di antara isian lain. Warnanya
+   ditulis sebagai heks, bukan var(--ink-500), karena data URI tidak membaca
+   custom property. */
+.select {
+  appearance: none; -webkit-appearance: none;
+  /* Padding atas-bawah dilepas: tinggi isian dipatok 44px sementara satu baris
+     teks setinggi 1,65 em plus padding 12px dua sisi melebihi itu, dan
+     teksnya terpotong di bagian bawah. */
+  padding-block: 0;
+  line-height: normal;
+  padding-right: var(--space-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B5844' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 18px 18px;
+  cursor: pointer;
+}
+/* Selagi belum dipilih, teksnya dibaca sebagai placeholder. */
+.select:has(option[value=""]:checked) { color: var(--ink-300); }
+.select option { color: var(--ink-900); }
+
+/* --- 6.19b Dropdown sendiri ----------------------------------------------
+   Dipasang js/ui.js: <select> aslinya disembunyikan (tetap mengurus nilai dan
+   validasi), tombol dan daftar di bawah ini yang tampil. Daftar pilihan bawaan
+   sistem tidak bisa diwarnai lewat CSS, ini jalan keluarnya. */
+.pilih { position: relative; }
+.pilih__tombol {
+  width: 100%; height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding-inline: var(--space-4);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border); border-radius: var(--r-md);
+  color: var(--ink-900); font-size: var(--fs-body); text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.pilih__tombol:hover { border-color: var(--border-strong); }
+.pilih.is-open .pilih__tombol,
+.pilih__tombol:focus-visible { border-color: var(--gold-500); outline: none; }
+.pilih__nilai { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pilih__nilai.is-kosong { color: var(--ink-300); }
+.pilih__panah { display: inline-flex; color: var(--ink-500); flex-shrink: 0; }
+.pilih__panah svg { width: 18px; height: 18px; }
+.pilih.is-open .pilih__panah { transform: rotate(180deg); }
+.pilih__panah { transition: transform var(--dur-fast) var(--ease); }
+
+/* Bingkai merah saat Validator menandai isiannya kosong. */
+.pilih:has(select[aria-invalid="true"]) .pilih__tombol { border-color: var(--danger); }
+
+.pilih__menu {
+  position: absolute; z-index: 20; top: calc(100% + var(--space-2)); left: 0; right: 0;
+  margin: 0; padding: var(--space-2); list-style: none;
+  background: var(--surface-card);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  animation: pilih-masuk var(--dur-fast) var(--ease);
+}
+@keyframes pilih-masuk { from { opacity: 0; transform: translateY(-4px); } }
+.pilih__opsi {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body); color: var(--ink-700); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pilih__opsi:hover, .pilih__opsi:focus-visible { background: var(--surface-sunk); color: var(--ink-900); outline: none; }
+.pilih__opsi[aria-selected="true"] { background: var(--gold-500); color: var(--ink-900); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .pilih__menu { animation: none; }
+}
+.input:focus, .textarea:focus, .select:focus {
+  outline: none; border-color: var(--gold-500);
+  box-shadow: var(--ring-gold);
+}
+.input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field__hint { margin-top: var(--space-2); font-size: var(--fs-caption); color: var(--ink-500); }
+.field__error {
+  display: none; align-items: center; gap: var(--space-1);
+  margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--danger);
+}
+.field__error.is-visible { display: flex; }
+.field__error svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.input-group { position: relative; }
+.input-group .input { padding-right: var(--space-12); }
+.input-group__btn {
+  position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full); color: var(--ink-500);
+}
+.input-group__btn:hover { background: var(--surface-sunk); color: var(--ink-900); }
+.input-group__btn svg { width: 18px; height: 18px; }
+
+fieldset { border: none; margin: 0 0 var(--space-8); padding: 0; }
+legend {
+  padding: 0; margin-bottom: var(--space-5);
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--fs-h3); color: var(--ink-900);
+}
+.radio-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--border); border-radius: var(--r-md);
+  cursor: pointer; margin-bottom: var(--space-3);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.radio-row:hover { border-color: var(--border-strong); }
+.radio-row:has(input:checked) { border-color: var(--gold-500); background: var(--gold-100); }
+.radio-row input { accent-color: var(--gold-600); width: 18px; height: 18px; }
+
+/* --- 6.19 Rating bintang ------------------------------------------------- */
+.stars { display: inline-flex; align-items: center; gap: 2px; }
+.stars svg { width: 16px; height: 16px; color: var(--border-strong); }
+.stars svg.is-filled { color: var(--star); }
+.rating-line { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); }
+.rating-line .t-muted { color: var(--ink-500); }
+
+.stars-input { display: inline-flex; gap: var(--space-1); }
+.stars-input button {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm);
+}
+.stars-input svg { width: 32px; height: 32px; color: var(--border-strong); transition: color var(--dur-fast) var(--ease); }
+.stars-input button.is-on svg { color: var(--star); }
+
+/* --- 6.20 Badge dan pil -------------------------------------------------- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--r-full);
+  font-size: var(--fs-caption); font-weight: 500;
+}
+.badge svg { width: 12px; height: 12px; }
+.badge--mitra   { background: var(--gold-100); color: var(--ink-900); }
+.badge--low     { background: var(--danger-bg); color: var(--danger); }
+.badge--neutral { background: var(--surface-sunk); color: var(--ink-700); }
+.badge--success { background: var(--success-bg); color: var(--success); }
+
+/* --- 6.22 Stepper kuantitas ---------------------------------------------- */
+.qty {
+  display: inline-flex; align-items: center;
+  height: 40px;
+  border: 1.5px solid var(--border); border-radius: var(--r-full);
+  overflow: hidden;
+}
+.qty button {
+  width: 40px; height: 100%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-900);
+  transition: background var(--dur-fast) var(--ease);
+}
+/* Ikon +/- WAJIB diberi ukuran: icon() menghasilkan <svg> tanpa atribut
+   width/height, jadi tanpa aturan ini peramban memakai ukuran bawaan 300x150,
+   lalu .qty { overflow: hidden } memotongnya sampai tombolnya tampak kosong. */
+.qty button svg { width: 16px; height: 16px; }
+.qty button:hover:not(:disabled) { background: var(--surface-sunk); }
+.qty button:disabled { color: var(--ink-300); cursor: not-allowed; }
+.qty input {
+  width: 44px; height: 100%; text-align: center;
+  border: none; background: none; color: var(--ink-900);
+  font-weight: 600; font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+/* Outline bawaan dilepas karena .qty { overflow: hidden } memotongnya jadi
+   sepotong garis. Gantinya cincin yang sama dengan .input, dipasang di pil
+   luarnya supaya utuh — bukan dihilangkan begitu saja (DESIGN.md §6). */
+.qty input:focus { outline: none; }
+.qty:focus-within { border-color: var(--gold-500); box-shadow: var(--ring-gold); }
+
+/* Varian ringkas untuk kartu produk: setinggi .btn--sm di sebelahnya. */
+.qty--sm { height: 36px; }
+.qty--sm button { width: 30px; }
+.qty--sm input { width: 30px; font-size: var(--fs-sm); }
+
+/* --- 6.21 Baris keranjang ------------------------------------------------ */
+/* Foto di kiri, sisanya satu kolom yang isinya tersusun tiga baris: nama dan
+   subtotal sebaris (subtotal rata kanan), keterangan di bawahnya, lalu kendali
+   jumlah dan tombol hapus di baris terakhir. Susunan yang sama dipakai di
+   halaman keranjang. Mini keranjang di header punya barisnya sendiri
+   (.mini-line) karena isinya cuma ringkasan, tanpa stepper dan tombol hapus. */
+.cart-line {
+  /* align-items: stretch — fotonya ikut setinggi kolom teks di sebelahnya,
+     bukan kotak 80x80 yang menggantung di atas. */
+  display: grid; align-items: stretch; gap: var(--space-4);
+  /* Kolom pertama: centang "ikut dibayar", di kiri foto. */
+  grid-template-columns: auto 80px minmax(0, 1fr);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border);
+}
+/* Baris yang centangnya dilepas tetap terbaca, tapi mundur satu langkah supaya
+   sekilas terlihat mana yang ikut dibayar dan mana yang ditinggal. Foto dan
+   teksnya yang diredupkan, bukan seluruh barisnya: kotak centang dan tombol
+   hapusnya harus tetap tegas supaya bisa ditemukan lagi. */
+.cart-line.is-unpicked .cart-line__img,
+.cart-line.is-unpicked .cart-line__main { opacity: 0.55; }
+
+/* Kotak centang pilih-barang. <label> yang membungkusnya dibuat selebar
+   kolomnya supaya seluruh bidang itu bisa diklik, bukan cuma kotak 18px. */
+.cart-pick {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  cursor: pointer; user-select: none;
+}
+.cart-pick input {
+  width: 18px; height: 18px; flex-shrink: 0;
+  accent-color: var(--gold-500);
+  cursor: pointer;
+}
+/* Centang baris rata tengah terhadap tinggi fotonya, bukan menempel di atas. */
+.cart-line__pick { align-self: center; }
+.cart-head__all { font-size: var(--fs-sm); color: var(--ink-500); }
+.cart-head__all b { color: var(--ink-900); }
+.cart-line__img {
+  /* min-height menjaga tingginya saat nama produknya pendek dan kolom teksnya
+     lebih ceking dari fotonya sendiri; max-height menahannya saat nama produk
+     yang panjang membuat kolom teksnya menjulur. Ukuran dan sudutnya sama
+     dengan foto barang di checkout (.co-barang__img) — dua halaman itu
+     menampilkan daftar yang sama, jadi bentuknya tidak boleh berbeda. */
+  width: 80px; height: 100%; min-height: 80px; max-height: 128px;
+  object-fit: cover; background: var(--surface-sunk);
+  border-radius: var(--r-md);
+}
+.cart-line__main { min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+/* align-items: start — nama yang membungkus dua baris tidak boleh menggeser
+   subtotalnya turun; keduanya rata di garis atas. */
+.cart-line__top {
+  display: flex; align-items: start; justify-content: space-between;
+  gap: var(--space-4);
+}
+.cart-line__top h3 { margin: 0; }
+/* Keterangan di kiri, kendalinya di kanan — satu baris, bukan dua. Boleh
+   membungkus: di kolom sempit kendalinya turun ke bawah keterangannya. */
+.cart-line__bottom {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+.cart-line__ctrl {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin-left: auto;
+}
+.cart-line__meta { font-size: var(--fs-sm); color: var(--ink-500); }
+.cart-line__sub {
+  font-weight: 600; color: var(--ink-900);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cart-line__del {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full); color: var(--ink-500);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cart-line__del:hover { background: var(--danger-bg); color: var(--danger); }
+.cart-line__del svg { width: 18px; height: 18px; }
+
+@media (max-width: 640px) {
+  .cart-line { grid-template-columns: auto 64px minmax(0, 1fr); gap: var(--space-3); }
+  .cart-line__img { width: 64px; min-height: 64px; max-height: 96px; }
+  /* Nama dan subtotal menumpuk supaya nama panjang punya lebar penuh. */
+  .cart-line__top { flex-direction: column; gap: var(--space-1); }
+}
+
+/* --- 6.23 Mini keranjang di header --------------------------------------- */
+/* Panel yang turun dari ikon keranjang. Menggantikan drawer samping: isinya
+   ringkasan singkat, bukan tempat mengubah pesanan. */
+.nav__cart { position: relative; }
+
+/* Tirai peredup di belakang panel. pointer-events dimatikan supaya halaman di
+   bawahnya tetap bisa diklik — ini panel gantung, bukan dialog yang mengunci. */
+.mini-cart-scrim {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(var(--ink-900-rgb), 0.45);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease), visibility var(--dur-base);
+}
+.mini-cart-scrim.is-open { opacity: 1; visibility: visible; }
+
+.mini-cart {
+  position: absolute; top: calc(100% + var(--space-3)); right: 0;
+  /* Nama produk gaya lapak itu panjang; di 360px hampir semuanya terpotong di
+     baris kedua. 420px memberi napas tanpa menutupi terlalu banyak halaman. */
+  width: min(420px, calc(100vw - var(--space-8)));
+  background: var(--surface-card);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  /* Tersingkap dari atas ke bawah: tingginya dijepit ke nol lalu dilepas, dan
+     isinya ikut bergeser turun sedikit supaya terasa terbit dari ikonnya —
+     bukan sekadar muncul. */
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: clip-path var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease),
+              opacity var(--dur-fast) var(--ease);
+}
+.nav__cart.is-open .mini-cart {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-cart { transition: none; clip-path: none; transform: none; opacity: 1; }
+  .mini-cart-scrim { transition: none; }
+}
+/* Jembatan tak terlihat menutup celah antara ikon dan panel, supaya panel tidak
+   keburu tertutup saat kursor menyeberanginya. */
+.mini-cart::before {
+  content: ''; position: absolute; left: 0; right: 0;
+  top: calc(var(--space-3) * -1); height: var(--space-3);
+}
+.mini-cart__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.mini-cart__head h2 { font-size: var(--fs-body-lg); margin: 0; }
+.mini-cart__count { color: var(--ink-500); font-weight: 400; }
+.mini-cart__lihat { font-size: var(--fs-sm); font-weight: 600; color: var(--gold-600); }
+.mini-cart__lihat:hover { text-decoration: underline; }
+
+.mini-cart__list { list-style: none; margin: 0; padding: 0; }
+.mini-line {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+}
+.mini-line + .mini-line { border-top: 1px solid var(--border); }
+.mini-line__img {
+  width: 56px; height: 56px; object-fit: cover;
+  background: var(--surface-sunk);
+}
+.mini-line__info { min-width: 0; }
+/* Nama produk gaya lapak itu panjang; dipotong di baris kedua supaya tinggi
+   tiap barisnya tetap seragam. */
+.mini-line__nama {
+  font-size: var(--fs-sm); font-weight: 600; color: var(--ink-900);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-line__meta { font-size: var(--fs-caption); color: var(--ink-500); }
+.mini-line__harga {
+  font-size: var(--fs-sm); font-weight: 600; color: var(--ink-900);
+  white-space: nowrap;
+}
+.mini-cart__sisa {
+  font-size: var(--fs-caption); color: var(--ink-500);
+  padding: 0 var(--space-5) var(--space-3);
+}
+.mini-cart__kosong {
+  padding: var(--space-8) var(--space-6); text-align: center;
+  display: grid; gap: var(--space-3); justify-items: center;
+}
+.mini-cart__kosong-judul { font-size: var(--fs-body-lg); margin: 0; }
+.mini-cart__kosong-teks {
+  font-size: var(--fs-sm); color: var(--ink-500); max-width: 34ch;
+}
+
+/* --- 6.24 Keadaan kosong ------------------------------------------------- */
+/* Keadaan kosong yang berdiri di dalam .product-grid harus melebar penuh,
+   kalau tidak ia menyempit jadi selebar satu kartu. */
+.empty--grid { grid-column: 1 / -1; }
+.empty {
+  text-align: center;
+  padding-block: var(--space-24);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+}
+.empty__icon {
+  width: 88px; height: 88px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-sunk); border-radius: var(--r-full);
+  color: var(--ink-500);
+}
+.empty__icon svg { width: 36px; height: 36px; }
+/* Judulnya disamakan ukurannya, apa pun tingkat headingnya: di sebagian
+   tempat ia h1 (judul halaman), di tempat lain h3 (judul bagian). */
+.empty h1, .empty h2, .empty h3 {
+  font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--tr-h2);
+}
+.empty p { color: var(--ink-500); max-width: 42ch; }
+/* Angka besar di halaman 404. */
+.empty__kode { color: var(--ink-300); line-height: 1; }
+
+/* Baris tombol di bawah/di samping formulir dan kartu profil. */
+.form-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+/* --- 6.25 Toast ---------------------------------------------------------- */
+.toast-wrap {
+  position: fixed; z-index: 200;
+  right: var(--space-6); bottom: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--panel); color: var(--panel-text);
+  border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm); max-width: 340px;
+  animation: toast-in var(--dur-base) var(--ease);
+}
+.toast svg { width: 18px; height: 18px; flex-shrink: 0; }
+.toast--success svg { color: var(--gold-500); }
+.toast--error svg { color: var(--danger-soft); }
+.toast.is-out { animation: toast-out var(--dur-base) var(--ease) forwards; }
+@keyframes toast-in  { from { opacity: 0; transform: translateY(12px); } }
+@keyframes toast-out { to   { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 640px) {
+  .toast-wrap { left: var(--space-4); right: var(--space-4); align-items: stretch; }
+  .toast { max-width: none; }
+}
+
+/* --- 6.26 Pelacak status pesanan ----------------------------------------- */
+.tracker { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.tracker__step { position: relative; text-align: center; padding-top: var(--space-10); }
+/* Garis penghubung: tiap tahap memiliki ruas MASUK-nya sendiri — dari titik
+   tahap sebelumnya ke titik tahap ini (left: -50% sampai right: 50%, dan kolom
+   trackernya sama lebar, jadi -50% jatuh persis di titik sebelumnya).
+
+   Dulu ruasnya selebar selnya sendiri (left: 0; right: 0), jadi satu garis
+   antara dua titik dirakit dari DUA potongan milik dua tahap berbeda. Tahap
+   yang sedang berjalan bukan .is-done, jadi potongan miliknya tetap putus-putus
+   — dan garis yang MENUJU titik yang sedang aktif tergambar separuh utuh,
+   separuh putus. Di tahap 'selesai' pun masih tersisa separuh garis putus-putus,
+   padahal seluruh perjalanannya sudah terjadi.
+
+   Dengan ruas masuk, syaratnya jadi sederhana dan benar: garis menuju sebuah
+   tahap utuh kalau tahap itu SUDAH DICAPAI — entah sudah lewat (.is-done) atau
+   sedang berjalan (.is-current). Yang putus-putus hanya yang menuju tahap yang
+   belum terjadi. */
+/* Ruasnya berhenti di TEPI kedua titik, bukan menembusnya: titiknya berjari-jari
+   20px (lebar 40px), jadi 20px dipangkas dari masing-masing ujung. Tanpa ini
+   garisnya melintasi wajah titik — dan justru terlihat, karena ruas milik satu
+   tahap membentang mundur sampai ke titik tahap SEBELUMNYA. Tahap itu saudara
+   yang lebih awal di DOM, jadi pseudo-elemen milik tahap sesudahnya tergambar
+   DI ATAS titiknya, menutupi tanda centang di dalamnya. */
+.tracker__step::before {
+  content: ""; position: absolute; top: 19px;
+  left: calc(-50% + 20px); right: calc(50% + 20px); height: 2px;
+  border-top: 2px dashed var(--border-strong);
+}
+/* Tahap pertama tidak punya ruas masuk: tidak ada titik sebelumnya. */
+.tracker__step:first-child::before { display: none; }
+.tracker__step.is-done::before,
+.tracker__step.is-current::before { border-top: 2px solid var(--gold-500); }
+/* z-index: titiknya selalu di atas garis. Pemangkasan 20px di atas sudah
+   membuat keduanya tidak bersentuhan, tapi lingkaran sorot .is-current
+   (box-shadow 6px) masih menjorok melewatinya — dan urutan gambar bawaan
+   memenangkan saudara yang lebih akhir, bukan titiknya. */
+.tracker__dot {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1;
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border-strong); border-radius: var(--r-full);
+  background: var(--surface); color: var(--ink-300);
+}
+.tracker__dot svg { width: 18px; height: 18px; }
+.tracker__step.is-done .tracker__dot,
+.tracker__step.is-current .tracker__dot {
+  background: var(--gold-500); border-color: var(--gold-500); color: var(--ink-900);
+}
+.tracker__step.is-current .tracker__dot { box-shadow: 0 0 0 6px var(--gold-100); }
+.tracker__label { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-300); }
+.tracker__step.is-done .tracker__label { color: var(--ink-700); }
+.tracker__step.is-current .tracker__label { color: var(--ink-900); font-weight: 600; }
+.tracker__date { font-size: var(--fs-caption); color: var(--ink-500); margin-top: var(--space-1); }
+
+@media (max-width: 640px) {
+  .tracker { grid-auto-flow: row; grid-auto-columns: auto; gap: var(--space-6); }
+  .tracker__step { text-align: left; padding: 0 0 0 var(--space-12); }
+  /* Saat menumpuk, ruasnya KELUAR, bukan masuk: ia turun dari titik tahap ini
+     ke titik tahap berikutnya. Diukur begitu karena titik awalnya diketahui
+     pasti (40px = tinggi titiknya), sedangkan jarak ke titik di ATAS bergantung
+     pada tinggi label dan tanggal tahap sebelumnya yang tidak tetap.
+
+     Kepemilikan yang terbalik itu membalik syaratnya juga: ruas milik tahap ini
+     menuju tahap BERIKUTNYA, jadi ia utuh hanya kalau tahap berikutnya sudah
+     dicapai — dan itu tepat berarti tahap ini sudah lewat (.is-done). Tahap yang
+     sedang berjalan menunjuk ke tahap yang belum terjadi, jadi putus-putus. */
+  .tracker__step::before { top: 40px; bottom: -24px; left: 19px; right: auto; width: 2px; height: auto;
+    border-top: none; border-left: 2px dashed var(--border-strong); }
+  .tracker__step.is-done::before { border-top: none; border-left: 2px solid var(--gold-500); }
+  .tracker__step.is-current::before { border-top: none; border-left: 2px dashed var(--border-strong); }
+  .tracker__step:last-child::before { display: none; }
+  /* Tahap pertama justru PUNYA ruas di sini — miliknya menuju ke bawah. */
+  .tracker__step:first-child::before { display: block; top: 40px; }
+  .tracker__dot { left: 0; transform: none; }
+}
+
+/* --- 6.27 Breadcrumb ----------------------------------------------------- */
+.crumbs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-sm); color: var(--ink-500);
+  padding-block: var(--page-top) var(--space-6);
+}
+.crumbs a:hover { color: var(--ink-900); text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-900); font-weight: 500; }
+
+/* --- Modal (DESIGN.md §11) -----------------------------------------------
+   z-index 200: di atas navbar (100) dan bar checkout menempel (90), karena
+   selama dialog terbuka tidak ada apa pun di halaman yang boleh diklik. */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-4);
+}
+.modal__tirai { position: absolute; inset: 0; background: rgba(var(--ink-900-rgb), 0.45); }
+.modal__panel {
+  position: relative; width: 100%; max-width: 520px;
+  max-height: calc(100vh - var(--space-8)); overflow-y: auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border); border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+}
+/* Dialog formulir: lebih lebar supaya isiannya muat dua kolom, jadi panelnya
+   tidak berubah jadi kolom panjang yang harus digulir. */
+.modal__panel--lebar { max-width: 760px; }
+.modal__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-5);
+}
+.modal__head h2 { font-size: var(--fs-h3); }
+.modal__aksi {
+  display: flex; gap: var(--space-3); justify-content: flex-end;
+  margin-top: var(--space-6);
+}
+@media (max-width: 640px) {
+  .modal { align-items: flex-end; padding: 0; }
+  .modal__panel {
+    max-width: none; max-height: 92vh;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+  .modal__aksi .btn { flex: 1; }
+}
+
+/* --- Panel ringkasan (keranjang, checkout) ------------------------------- */
+.summary {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--space-6);
+}
+.summary h2 { font-size: var(--fs-h3); margin-bottom: var(--space-5); }
+.summary__row {
+  display: flex; justify-content: space-between; gap: var(--space-4);
+  margin-bottom: var(--space-3); font-size: var(--fs-sm);
+}
+.summary__row span:last-child { font-variant-numeric: tabular-nums; color: var(--ink-900); font-weight: 500; }
+.summary__total {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+  padding-top: var(--space-4); margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  margin-bottom: var(--space-5);
+}
+.summary__total strong {
+  font-family: var(--font-display); font-size: var(--fs-h2);
+  color: var(--ink-900); font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1025px) { .summary--sticky { position: sticky; top: calc(var(--header-h) + var(--space-6)); } }
+
+/* --- Kisi dua kolom umum (detail, keranjang, checkout) ------------------- */
+.split { display: grid; grid-template-columns: 1fr; gap: var(--space-10); }
+@media (min-width: 1025px) {
+  .split { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-16); align-items: start; }
+}
+
+/* --- Halaman 404 --------------------------------------------------------- */
+.nf-search { width: 100%; max-width: 420px; margin-top: var(--space-4); }
+.nf-links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-top: var(--space-4); }
+@media (max-width: 640px) {
+  .nf-links { flex-direction: column; align-self: stretch; width: 100%; }
+  .nf-links .btn { width: 100%; }
+}

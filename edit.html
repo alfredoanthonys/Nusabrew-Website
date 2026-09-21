@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profil · NusaBrew</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=264">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/layout.css?v=264">
+  <link rel="stylesheet" href="css/components.css?v=264">
+  <link rel="stylesheet" href="css/pages/cart.css?v=264">
+  <link rel="stylesheet" href="css/pages/auth.css?v=264">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> ›
+      <a href="profile.html">Profil</a> ›
+      <span aria-current="page">Edit Profil</span>
+    </nav>
+
+    <section class="page-head">
+      <h1 class="t-display">Edit Profil</h1>
+      <p class="t-lead">Perubahan langsung tersimpan di peramban ini.</p>
+    </section>
+
+    <div id="guard"></div>
+
+    <form id="edit-form" class="container--narrow edit-form" novalidate hidden>
+      <fieldset>
+        <legend>Data Diri</legend>
+        <div class="field">
+          <label for="nama">Nama Lengkap <span class="req">*</span></label>
+          <input class="input" type="text" id="nama" name="nama" autocomplete="name" data-rules="wajib">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" data-rules="wajib|email">
+        </div>
+        <div class="field">
+          <label for="telepon">Nomor Telepon</label>
+          <input class="input" type="tel" id="telepon" name="telepon" autocomplete="tel"
+            placeholder="0812 3456 7890" data-rules="telepon">
+        </div>
+        <div class="field">
+          <label for="lahir">Tanggal Lahir</label>
+          <input class="input" type="date" id="lahir" name="lahir">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Alamat Pengiriman</legend>
+        <div class="field">
+          <label for="alamat">Alamat</label>
+          <textarea class="textarea" id="alamat" name="alamat" rows="3"
+            placeholder="Nama jalan, nomor rumah, RT/RW"></textarea>
+        </div>
+        <div class="field">
+          <label for="kota">Kota / Kabupaten</label>
+          <input class="input" type="text" id="kota" name="kota" autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label for="provinsi">Provinsi</label>
+          <input class="input" type="text" id="provinsi" name="provinsi" autocomplete="address-level1">
+        </div>
+        <div class="field">
+          <label for="kodepos">Kode Pos</label>
+          <input class="input" type="text" id="kodepos" name="kodepos" inputmode="numeric"
+            autocomplete="postal-code" data-rules="kodePos">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ganti Kata Sandi</legend>
+        <p class="field__hint field__hint--renggang">
+          Kosongkan kalau kamu tidak ingin menggantinya.
+        </p>
+        <div class="field">
+          <label for="sandi-baru">Kata Sandi Baru</label>
+          <div class="input-group">
+            <input class="input" type="password" id="sandi-baru" name="sandiBaru"
+              autocomplete="new-password" placeholder="Minimal 8 karakter" data-rules="sandi">
+            <button type="button" class="input-group__btn js-toggle-pw" data-for="sandi-baru"
+              aria-label="Tampilkan kata sandi"></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sandi-konfirmasi">Konfirmasi Kata Sandi Baru</label>
+          <input class="input" type="password" id="sandi-konfirmasi" name="sandiKonfirmasi"
+            autocomplete="new-password" placeholder="Ulangi kata sandi baru" data-match="sandi-baru">
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="btn btn--primary btn--lg" type="submit">Simpan Perubahan</button>
+        <a class="btn btn--secondary btn--lg" href="profile.html">Batal</a>
+      </div>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js?v=264"></script>
+  <script src="js/api.js?v=264"></script>
+  <script src="js/store.js?v=264"></script>
+  <script src="js/storage.js?v=264"></script>
+  <script src="js/cart.js?v=264"></script>
+  <script src="js/ui.js?v=264"></script>
+  <script src="js/forms.js?v=264"></script>
+  <script src="js/edit.js?v=264"></script>
+</body>
+</html>

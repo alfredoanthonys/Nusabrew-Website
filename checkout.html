@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout · NusaBrew</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=264">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/layout.css?v=264">
+  <link rel="stylesheet" href="css/components.css?v=264">
+  <link rel="stylesheet" href="css/pages/cart.css?v=264">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <div class="steps-bar" id="steps"></div>
+    <!-- Judulnya jadi baris pertama kolom kiri kisi, supaya kartu Ringkasan di
+         kanan rata dengan tepi atasnya (pola yang sama dengan halaman keranjang). -->
+    <form class="checkout-grid" id="order-form" novalidate>
+      <h1 class="t-display checkout-title">Checkout</h1>
+      <div class="checkout-col">
+        <!-- Alamat dan daftar barang dirender js/checkout.js dari buku alamat
+             dan keranjang; keduanya butuh sesi, jadi halaman ini hanya terbuka
+             untuk pembeli yang sudah masuk. -->
+        <section class="co-blok">
+          <h2 class="co-blok__judul">Alamat Pengiriman</h2>
+          <div id="alamat-box"></div>
+        </section>
+
+        <section class="co-blok">
+          <h2 class="co-blok__judul">Barang &amp; Pengiriman</h2>
+          <div id="produk-box"></div>
+        </section>
+
+        <fieldset class="pay-fieldset">
+          <legend>Metode Pembayaran</legend>
+
+          <label class="radio-row pay-row">
+            <input type="radio" name="bayar" value="qris" checked>
+            <img class="pay-row__logo" src="assets/pembayaran/qris.svg?v=264" alt="QRIS">
+            <span><strong>QRIS</strong><br>
+              <span class="t-sm t-muted">Scan satu kode dari aplikasi bank atau dompet digital mana pun.</span></span>
+          </label>
+          <!-- Panel tiap metode berada di luar <label>: mengklik isinya tidak
+               boleh ikut memindahkan pilihan radio di atasnya. -->
+          <div class="pay-panel" id="pay-qris" hidden>
+            <img class="pay-panel__qr" src="assets/pembayaran/qris-kode.png?v=264"
+              alt="Kode QRIS pembayaran NusaBrew" width="320" height="320">
+            <div>
+              <p><strong>Bayar dengan scan</strong></p>
+              <!-- Tenggatnya diisi js/checkout.js dari aturan yang dikirim server,
+                   bukan ditulis di sini: angka yang tertulis di halaman ini harus
+                   sama dengan angka yang benar-benar dipakai membatalkan pesanan.
+                   Sebelumnya tertulis "24 jam" sementara tenggat sesungguhnya
+                   10 menit — pembeli membaca janji yang tidak ditepati sistem. -->
+              <p class="t-sm t-muted">Buka aplikasi pembayaranmu, pilih menu scan QRIS,
+                lalu arahkan ke kode ini. Kode berlaku
+                <b id="qris-tenggat">10 menit</b> sejak pesanan dibuat.</p>
+            </div>
+          </div>
+
+          <label class="radio-row pay-row">
+            <input type="radio" name="bayar" value="transfer-bank">
+            <span class="pay-row__ikon">
+              <img src="assets/pembayaran/bca.svg?v=264" alt="">
+              <img src="assets/pembayaran/mandiri.svg?v=264" alt="">
+            </span>
+            <span><strong>Transfer Bank</strong><br>
+              <span class="t-sm t-muted">Transfer ke rekening virtual atas namamu.</span></span>
+          </label>
+          <div class="pay-panel pay-panel--kolom" id="pay-bank" hidden>
+            <p class="t-sm t-muted">Pilih bank tujuan transfer:</p>
+            <label class="radio-row pay-bank">
+              <input type="radio" name="bank" value="bca">
+              <img class="pay-bank__logo" src="assets/pembayaran/bca.svg?v=264" alt="BCA">
+              <span>BCA Virtual Account</span>
+            </label>
+            <label class="radio-row pay-bank">
+              <input type="radio" name="bank" value="mandiri">
+              <img class="pay-bank__logo" src="assets/pembayaran/mandiri.svg?v=264" alt="Mandiri">
+              <span>Mandiri Virtual Account</span>
+            </label>
+            <label class="radio-row pay-bank">
+              <input type="radio" name="bank" value="bri">
+              <img class="pay-bank__logo" src="assets/pembayaran/bri.svg?v=264" alt="BRI">
+              <span>BRI Virtual Account</span>
+            </label>
+            <label class="radio-row pay-bank">
+              <input type="radio" name="bank" value="bni">
+              <img class="pay-bank__logo" src="assets/pembayaran/bni.svg?v=264" alt="BNI">
+              <span>BNI Virtual Account</span>
+            </label>
+            <p class="t-sm t-muted" id="pay-bank-va" hidden></p>
+          </div>
+
+          <label class="radio-row pay-row">
+            <input type="radio" name="bayar" value="kartu-kredit">
+            <span class="pay-row__ikon">
+              <img src="assets/pembayaran/visa.svg?v=264" alt="">
+              <img src="assets/pembayaran/mastercard.svg?v=264" alt="">
+              <img src="assets/pembayaran/jcb.svg?v=264" alt="">
+            </span>
+            <span><strong>Kartu Kredit</strong><br>
+              <span class="t-sm t-muted">Visa, Mastercard, atau JCB.</span></span>
+          </label>
+          <!-- Hanya tampil bila kartu kredit dipilih -->
+          <div id="kartu-detail" class="pay-panel pay-panel--kartu" hidden>
+            <div class="field co-form__penuh">
+              <label for="kartu-no">Nomor Kartu <span class="req">*</span></label>
+              <input class="input" type="text" id="kartu-no" inputmode="numeric"
+                autocomplete="cc-number" placeholder="1234 5678 9012 3456" data-rules="wajib|kartu">
+            </div>
+            <div class="field">
+              <label for="kartu-exp">Masa Berlaku <span class="req">*</span></label>
+              <!-- Teks MM/YY, bukan <input type="month">: pemilih bulan bawaan
+                   peramban menampilkan kalender lengkap dengan tanggal, jauh
+                   dari bentuk yang tercetak di kartunya sendiri. -->
+              <input class="input" type="text" id="kartu-exp" inputmode="numeric"
+                autocomplete="cc-exp" maxlength="5" placeholder="09/28"
+                data-rules="wajib|masaBerlaku">
+            </div>
+            <div class="field">
+              <label for="kartu-cvc">CVC <span class="req">*</span></label>
+              <input class="input" type="text" id="kartu-cvc" inputmode="numeric"
+                autocomplete="cc-csc" maxlength="4" placeholder="123" data-rules="wajib|cvc">
+            </div>
+          </div>
+
+          <label class="radio-row pay-row">
+            <input type="radio" name="bayar" value="cod">
+            <img class="pay-row__logo" src="assets/pembayaran/cod.svg?v=264" alt="">
+            <span><strong>Bayar di Tempat (COD)</strong><br>
+              <span class="t-sm t-muted">Bayar tunai ke kurir saat pesanan diterima.</span></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <aside class="summary summary--sticky" id="summary" aria-label="Ringkasan pesanan"></aside>
+
+      <div class="sticky-bar">
+        <div>
+          <p class="t-caption t-muted">Total</p>
+          <strong class="t-num co-total-hp" id="mobile-total"></strong>
+        </div>
+        <button class="btn btn--primary btn--lg" type="submit">Buat Pesanan</button>
+      </div>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js?v=264"></script>
+  <script src="js/api.js?v=264"></script>
+  <script src="js/store.js?v=264"></script>
+  <script src="js/storage.js?v=264"></script>
+  <script src="js/cart.js?v=264"></script>
+  <script src="js/ui.js?v=264"></script>
+  <script src="js/forms.js?v=264"></script>
+  <script src="js/checkout.js?v=264"></script>
+</body>
+</html>

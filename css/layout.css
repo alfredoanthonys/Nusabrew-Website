@@ -1,0 +1,360 @@
+/* ==========================================================================
+   NusaBrew — Layout
+   Container, ritme bagian, panel gelap, navbar, footer.
+   Acuan: DESIGN.md §5, §6.14, §7
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--narrow { max-width: var(--container-narrow); }
+
+/* Tiap bagian punya jarak atas-bawah sendiri; dua bagian berurutan tidak
+   menumpuk jaraknya. Ini menghilangkan kebutuhan style="padding-top:0" inline
+   yang sebelumnya ditempel di banyak halaman. */
+.section { padding-block: var(--section-gap); }
+.section + .section { padding-top: 0; }
+/* Bagian terakhir sebelum pita full-bleed kehilangan padding bawahnya: kalau
+   tidak, ada garis putih menyelip antara panel gelap dan foto CTA penutup.
+   Sepupu aturan main:has(> .bleed:last-child) di bawah, yang menghapus celah
+   yang sama antara pita terakhir dan footer. */
+.section:has(+ .bleed) { padding-bottom: 0; }
+
+main { min-height: 50vh; }
+
+/* --- Header bagian dua kolom (DESIGN.md §6.3) --- */
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-20);
+}
+.section-head__title { margin: 0; }
+/* Kepala bagian yang cuma berisi judul — tanpa eyebrow dan tanpa paragraf
+   pendamping.
+
+   Angkanya dipilih dari hasil ukur, bukan dari selera: tinggi baris judul
+   menyumbang ~20px ruang kosong di bawah huruf terakhirnya, jadi margin 32px
+   di sini terbaca sebagai celah ~52px — sepadan dengan celah di atas judul
+   yang datang dari padding bawah bagian sebelumnya (.section--rapat, 40px)
+   plus ~20px ruang di atas hurufnya. */
+.section-head--ringkas { margin-bottom: var(--space-8); }
+
+/* Bagian yang menyusul bagian lain secara langsung: tanpa jarak atas, dan
+   jarak bawahnya dipendekkan supaya judul berikutnya tidak terlempar jauh. */
+.section--rapat { padding-top: 0; padding-bottom: var(--space-10); }
+/* Bagian sebelum kepala ringkas ikut dipendekkan. Tanpa ini judul pertama
+   dari rangkaian bagian ringkas menggantung jauh di bawah isi sebelumnya:
+   celahnya jadi --section-gap (96px) plus ~20px ruang di atas huruf. */
+.section:has(+ .section--rapat) { padding-bottom: var(--space-10); }
+.section-head__aside { color: var(--ink-500); max-width: 46ch; }
+.section-head__actions { margin-top: var(--space-8); }
+
+@media (min-width: 769px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: var(--space-16);
+    /* Rata bawah: baris terakhir paragraf pendamping sejajar dengan dasar
+       judulnya. */
+    align-items: end;
+  }
+  /* Paragraf & tombol di kiri, eyebrow & judul di kanan. Ditukar lewat order,
+     bukan lewat urutan markup, supaya saat menumpuk di layar sempit judulnya
+     tetap terbaca lebih dulu. Lebar kolomnya ikut bertukar agar judul besar
+     tetap kebagian ruang yang lebih lapang. */
+  .section-head--swap { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); }
+  /* Eyebrow & judul rata kanan, menempel ke tepi kolomnya. Pil eyebrow ikut
+     terdorong karena ia elemen inline-flex, jadi tunduk pada text-align. */
+  .section-head--swap > :first-child { order: 2; text-align: right; }
+  .section-head--swap > :last-child  { order: 1; }
+}
+
+/* --- Panel gelap espresso (DESIGN.md §6.5) --- */
+/* Melebar penuh dari tepi kiri ke tepi kanan; isinya tetap dibatasi
+   .container di dalamnya. Sudut dibiarkan siku — pita cokelatnya rata tepi. */
+.panel {
+  background: var(--panel);
+  color: var(--panel-text);
+  padding-block: var(--space-16);
+  overflow: hidden;
+}
+.panel h1, .panel h2, .panel h3 { color: var(--panel-text); }
+.panel .section-head__aside { color: var(--panel-muted); }
+.panel .t-muted { color: var(--panel-muted); }
+
+@media (max-width: 640px) {
+  .panel { padding-block: var(--space-10); }
+}
+
+/* --- Pita full-bleed dengan sudut membulat (hero, CTA penutup) --- */
+.bleed {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.bleed__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.bleed__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(var(--ink-900-rgb), 0.88) 0%,
+    rgba(var(--ink-900-rgb), 0.55) 45%,
+    rgba(var(--ink-900-rgb), 0.25) 100%
+  );
+}
+
+/* ==========================================================================
+   Navbar (DESIGN.md §6.14)
+   ========================================================================== */
+
+/* Yang menempel adalah #site-header, bukan .nav di dalamnya: elemen sticky
+   hanya bisa bergerak di dalam kotak induknya, dan #site-header tingginya
+   sama persis dengan navbar — jadi .nav tidak punya ruang untuk menempel. */
+#site-header {
+  min-height: var(--header-h);
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.nav.is-stuck { box-shadow: var(--shadow-sm); }
+
+.nav__inner {
+  height: var(--header-h);
+  display: flex; align-items: center; gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  /* Bobot 600, bukan 800: judul bagian pun sudah turun ke 500 (base.css),
+     dan 800 membuat wordmark-nya terasa berat di sebelah tautan nav (500). */
+  font-family: var(--font-display); font-weight: 600;
+  font-size: var(--fs-h3); letter-spacing: -0.02em;
+  color: var(--ink-900); flex-shrink: 0;
+}
+.brand__mark { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
+
+/* --- Wordmark "nusabrew" -------------------------------------------------
+   Gambar, bukan teks: bentuk hurufnya bukan dari keluarga font yang dimuat
+   halaman ini, jadi ia tidak bisa ditiru dengan Plus Jakarta Sans. Tingginya
+   dipatok dan lebarnya ikut — rasio bawaan berkasnya (620x126) yang menghitung,
+   sehingga tidak ada lonjakan tata letak saat gambarnya belum termuat. */
+.brand__word {
+  height: 22px; width: auto; flex-shrink: 0;
+  /* Koreksi optis. Daun di atas huruf w memakan bagian atas kanvas, jadi blok
+     hurufnya sendiri tidak duduk di tengah berkas: hurufnya menempati baris
+     20-123 dari 126, yang titik tengahnya 9px di bawah titik tengah gambar.
+     Tanpa koreksi ini wordmark-nya terbaca melorot di sebelah logo bundar.
+
+     Persen, bukan px: translateY persen dihitung dari tinggi elemennya sendiri
+     (9/126 = 7,1%), jadi koreksinya ikut benar kalau tinggi di atas diubah.
+     transform tidak mengubah tata letak, hanya tempat ia digambar. */
+  transform: translateY(-7.1%);
+}
+
+/* margin-inline: auto — sisa ruang di baris navbar dibagi rata ke kiri dan
+   kanan kelompok tautan, jadi menunya melayang di tengah antara logo dan ikon
+   keranjang/akun. Pencariannya sendiri sudah pindah ke halaman Belanja. */
+.nav__links { display: flex; align-items: center; gap: var(--space-2); margin-inline: auto; }
+.nav__link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink-500);
+  font-size: var(--fs-sm); font-weight: 500;
+  transition: color var(--dur-fast) var(--ease);
+}
+/* Tanpa pil dan tanpa garis bawah: teks saja yang menghitam.
+   aria-current tetap dipasang untuk pembaca layar. */
+.nav__link:hover,
+.nav__link[aria-current="page"] { color: var(--ink-900); }
+
+.nav__actions { display: flex; align-items: center; gap: var(--space-2); }
+/* Belum ada sesi: garis pemisah, lalu Masuk dan Daftar menggantikan ikon akun.
+   Keduanya tidak boleh ikut menyusut saat nav-nya sempit. */
+.nav__auth { flex-shrink: 0; }
+.nav__sep {
+  width: 1px; height: 24px; flex-shrink: 0;
+  background: var(--border); margin-inline: var(--space-1);
+}
+
+.search {
+  position: relative; display: flex; align-items: center;
+}
+.search__icon {
+  position: absolute; left: var(--space-4);
+  width: 18px; height: 18px; color: var(--ink-500); pointer-events: none;
+}
+.search__input {
+  width: 100%; height: 44px;
+  padding: 0 var(--space-4) 0 var(--space-10);
+  background: var(--surface-sunk);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-full);
+  color: var(--ink-900);
+}
+.search__input::placeholder { color: var(--ink-300); }
+.search__input:focus {
+  outline: none;
+  background: var(--surface-card);
+  border-color: var(--gold-500);
+  box-shadow: var(--ring-gold);
+}
+
+/* Tombol ikon bundar di navbar */
+.icon-btn {
+  position: relative;
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full);
+  color: var(--ink-900);
+  transition: background var(--dur-fast) var(--ease);
+}
+.icon-btn:hover { background: var(--surface-sunk); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+.cart-badge {
+  position: absolute; top: 4px; right: 2px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  display: none; align-items: center; justify-content: center;
+  background: var(--gold-500); color: var(--ink-900);
+  border-radius: var(--r-full);
+  font-size: var(--fs-micro); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cart-badge.is-visible { display: inline-flex; }
+
+.nav__account {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full);
+  color: var(--ink-900);
+  transition: background var(--dur-fast) var(--ease);
+}
+.nav__account:hover { background: var(--surface-sunk); }
+.nav__account svg { width: 22px; height: 22px; }
+
+.nav__toggle { display: none; }
+
+@media (max-width: 1024px) {
+  .nav__inner { gap: var(--space-4); }
+}
+
+/* Mobile: link pindah ke panel hamburger */
+@media (max-width: 860px) {
+  /* Menu keluar dari alur (position: fixed), jadi margin-right:auto pada
+     .nav__links tidak lagi mendorong apa pun. Aksi didorong ke kanan di sini,
+     tombol menu diletakkan paling kanan lewat order. */
+  .nav__toggle { display: inline-flex; order: 3; }
+  .nav__actions { margin-left: auto; order: 2; }
+
+  .nav__links {
+    position: fixed; inset: var(--header-h) 0 auto 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-8px);
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--dur-fast) var(--ease),
+                transform var(--dur-fast) var(--ease),
+                visibility var(--dur-fast);
+  }
+  .nav__links.is-open { opacity: 1; visibility: visible; transform: none; }
+  .nav__links { margin-inline: 0; }
+  .nav__link { padding: var(--space-4); border-radius: var(--r-md); font-size: var(--fs-body); }
+}
+
+/* Di layar paling sempit ruangnya habis dipakai logo, keranjang, dan tombol
+   menu: cukup Masuk yang tampil, karena halaman masuk sendiri sudah menautkan
+   pendaftaran di bawah formulirnya. */
+@media (max-width: 640px) {
+  .nav__sep, .nav__auth--daftar { display: none; }
+}
+
+/* ==========================================================================
+   Footer (DESIGN.md §6.13)
+   ========================================================================== */
+
+.site-footer {
+  /* Footer terang: token panel dipetakan ulang ke padanan permukaan terang
+     supaya seluruh aturan .footer__* di bawah ikut membalik warnanya. */
+  --panel:       var(--surface);
+  --panel-text:  var(--ink-900);
+  --panel-muted: var(--ink-500);
+  --panel-line:  var(--border);
+
+  background: var(--panel);
+  color: var(--panel-muted);
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--border);
+}
+/* Bagian terakhir halaman tidak perlu padding bawah: jaraknya ke footer sudah
+   datang dari margin-top footer di atas. Tanpa ini celahnya dobel — 96px dari
+   bagian terakhir ditambah 96px dari footer. Pola ini dulu hanya dipasang
+   satu-satu per halaman (#kontak di about.css); sekarang berlaku di semua
+   halaman sekaligus.
+
+   Pita foto full-bleed dikecualikan: footer memang menempel langsung ke
+   bawahnya lewat aturan berikutnya, jadi padding bawahnya tetap dipakai
+   sebagai ruang napas di dalam pita — ini yang dipakai beranda. */
+main > .section:last-child:not(.bleed) { padding-bottom: 0; }
+
+/* Kalau halaman ditutup pita foto full-bleed, footer menempel langsung
+   tanpa celah putih di antaranya. */
+main:has(> .bleed:last-child) + .site-footer { margin-top: 0; }
+.site-footer a { color: var(--panel-muted); }
+.site-footer a:hover { color: var(--panel-text); }
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  padding-block: var(--space-20) var(--space-12);
+}
+@media (min-width: 769px) {
+  .footer__grid { grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--space-16); }
+}
+
+.footer__brand .brand { color: var(--panel-text); margin-bottom: var(--space-4); }
+.footer__brand .brand__mark { color: var(--gold-500); }
+.footer__blurb { max-width: 34ch; font-size: var(--fs-sm); }
+
+.footer__col h3 {
+  color: var(--panel-text);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-4);
+}
+.footer__col li + li { margin-top: var(--space-3); }
+.footer__col a { font-size: var(--fs-sm); }
+
+.footer__bar {
+  display: flex; flex-wrap: wrap; gap: var(--space-4);
+  justify-content: space-between; align-items: center;
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--panel-line);
+  font-size: var(--fs-sm);
+}
+
+/* Tombol "muat lebih banyak" di bawah sebuah grid: berdiri sendiri di tengah,
+   dengan jarak ke kartu terakhir sepadan dengan celah antar kartu. */
+.section-more {
+  display: flex; justify-content: center;
+  margin-top: var(--space-8);
+}

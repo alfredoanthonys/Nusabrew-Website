@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petani Mitra — NusaBrew</title>
+  <meta name="description" content="Kenali petani kopi dan teh mitra NusaBrew: daerah, cara bertani, dan produk mereka.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/shop.css">
+  <link rel="stylesheet" href="css/pages/petani.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <section class="shop-head">
+      <span class="eyebrow">Petani Mitra</span>
+      <h1 class="t-display">Orang di Balik Setiap Cangkir</h1>
+      <p class="t-lead t-measure" style="margin-top:var(--space-4)">
+        Mereka bukan pemasok anonim. Setiap petani punya nama, daerah, dan cara
+        bertani yang bisa kamu baca sendiri sebelum membeli.
+      </p>
+    </section>
+
+    <div class="shop-layout">
+      <aside class="filters" id="filters">
+        <button class="btn btn--secondary filters__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-body">
+          Filter Daerah
+        </button>
+        <div class="filters__body" id="filters-body">
+          <div class="filters__group">
+            <h3>Provinsi</h3>
+            <div id="f-provinsi"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section aria-label="Daftar petani">
+        <div class="results-bar">
+          <p class="results-bar__count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="farmer-grid" id="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/petani.js"></script>
+</body>
+</html>

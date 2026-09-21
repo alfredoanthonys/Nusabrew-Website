@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami · NusaBrew</title>
+  <meta name="description" content="NusaBrew menghubungkan konsumen langsung dengan petani kopi dan teh lokal Indonesia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=264">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/layout.css?v=264">
+  <link rel="stylesheet" href="css/components.css?v=264">
+  <link rel="stylesheet" href="css/pages/about.css?v=264">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- Judul di atas, foto sebagai pita rata tepi di bawahnya. -->
+    <section class="ab-hero">
+      <div class="container">
+        <h1 class="t-display-xl ab-hero__title">Tentang Kami</h1>
+      </div>
+
+      <figure class="ab-hero__media">
+        <img src="assets/kebun/tim-petani-kebun.jpg?v=264"
+          alt="Beberapa petani mitra bekerja bersama menjemur dan menyortir hasil panen di kebun"
+          width="2000" height="666" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="section container">
+      <div class="ab-story">
+        <div class="ab-story__teks">
+          <span class="eyebrow">Perjalanan Kami</span>
+          <h2 class="t-display ab-story__judul">Memotong Jarak, Bukan Harga Petani</h2>
+          <p>Di banyak daerah, petani kopi dan teh menjual hasil panennya ke pengepul dengan
+          harga yang ditentukan sepihak. Margin terbesar diambil di sepanjang rantai distribusi,
+          bukan di kebun tempat kerja sesungguhnya terjadi.</p>
+          <p>Di sisi lain, konsumen sulit menemukan produk lokal yang benar-benar bisa
+          dilacak asal-usulnya. Nama daerah dicetak di kemasan, tapi nama petaninya tidak
+          pernah ada.</p>
+          <p>NusaBrew menghubungkan keduanya secara langsung. Petani menetapkan harganya
+          sendiri dan tampil dengan nama serta ceritanya. Pembeli tahu persis dari kebun
+          siapa produknya berasal, di ketinggian berapa ditanam, dan bagaimana diproses.</p>
+        </div>
+        <div class="ab-story__media">
+          <img src="assets/orang/tim-kantor-rapat.jpg?v=264"
+            alt="Tim NusaBrew berdiskusi mengelilingi meja rapat di kantor"
+            loading="lazy" width="1800" height="1200">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel">
+        <div class="container">
+          <div class="misi-head">
+            <span class="eyebrow">Misi Kami</span>
+            <h2 class="t-display">Tiga Hal yang Kami Perjuangkan</h2>
+          </div>
+          <div class="misi-grid" id="misi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara kerja: teks di kiri, kisi empat foto di kanan -->
+    <section class="section container">
+      <div class="ab-kerja">
+        <div class="ab-kerja__grid" id="kerja-grid"></div>
+        <div class="ab-kerja__teks">
+          <span class="eyebrow">Cara Kami Bekerja</span>
+          <h2 class="t-display section-head__title">Empat Hal yang Tidak Kami Serahkan ke Orang Lain</h2>
+          <p class="section-head__aside">Jalur langsung hanya berarti kalau setiap
+          tahapnya benar-benar diawasi. Empat hal ini kami kerjakan sendiri bersama
+          petani mitra, bukan dititipkan ke pengepul atau pihak ketiga.</p>
+          <ol class="steps ab-kerja__list" id="kerja-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Angka-angka kami, tanpa judul sendiri: dibaca sebagai hasil dari cara
+         kerja tepat di atasnya. Kartunya lebih pendek dari strip di beranda.
+         Pita gelap, bukan putih: di latar putih kartunya juga putih, jadi yang
+         memisahkannya dari halaman cuma garis setipis satu piksel dan angkanya
+         nyaris tidak terbaca sebagai blok tersendiri. -->
+    <section class="section">
+      <div class="panel">
+        <div class="container">
+          <div class="stat-strip stat-strip--ringkas" id="stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tim: teks + kendali di kiri, deret potret yang bisa digulir di kanan -->
+    <section class="section container">
+      <div class="tim">
+        <div class="tim__intro">
+          <span class="eyebrow">Tim Kami</span>
+          <h2 class="t-display section-head__title">Orang di Balik NusaBrew</h2>
+          <p class="section-head__aside">Tim kecil yang mengurus kemitraan petani, kurasi
+          mutu, dan operasi harian, supaya jalur dari kebun ke cangkirmu tetap pendek.</p>
+          <div class="carousel-ctrl tim__ctrl">
+            <button type="button" id="tim-prev" aria-label="Anggota tim sebelumnya"></button>
+            <button type="button" id="tim-next" aria-label="Anggota tim berikutnya"></button>
+          </div>
+        </div>
+        <div class="tim__track" id="tim-track" tabindex="0" aria-label="Daftar anggota tim"></div>
+      </div>
+    </section>
+
+    <!-- Keterangan di kiri, jalur kontak di kanan. Halaman ini tidak memuat
+         formulir: pendaftaran mitra punya formulirnya sendiri di mitra.html,
+         dan pertanyaan umum lebih cepat lewat WhatsApp atau email. -->
+    <section class="section container" id="kontak">
+      <div class="kontak">
+        <div class="kontak__info">
+          <span class="eyebrow">Hubungi Kami</span>
+          <h2 class="t-display kontak__judul">Ada Pertanyaan?</h2>
+          <p class="kontak__lead">Kami terbuka untuk pertanyaan pembeli maupun
+          petani yang ingin bergabung sebagai mitra. WhatsApp paling cepat kami balas.</p>
+        </div>
+
+        <div class="kontak__panel">
+          <h3 class="kontak__panel-judul">Jalur Kontak</h3>
+          <p class="kontak__panel-lead">Pilih yang paling gampang buat kamu.</p>
+          <ul class="kontak-list" id="kontak-list"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js?v=264"></script>
+  <script src="js/api.js?v=264"></script>
+  <script src="js/store.js?v=264"></script>
+  <script src="js/storage.js?v=264"></script>
+  <script src="js/cart.js?v=264"></script>
+  <script src="js/ui.js?v=264"></script>
+  <script src="js/about.js?v=264"></script>
+</body>
+</html>

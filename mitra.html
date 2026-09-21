@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabung Jadi Mitra Petani · NusaBrew</title>
+  <meta name="description" content="Punya kebun kopi atau teh? Jual langsung ke pembeli lewat NusaBrew, tentukan harganya sendiri, dan tampilkan nama serta ceritamu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=264">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/layout.css?v=264">
+  <link rel="stylesheet" href="css/components.css?v=264">
+  <link rel="stylesheet" href="css/pages/mitra.css?v=264">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="mitra-hero bleed">
+      <img class="bleed__img" src="assets/kebun/hero-mitra-panen-kopi.jpg?v=264" alt=""
+        width="2400" height="1591" fetchpriority="high">
+      <div class="bleed__scrim"></div>
+      <div class="container">
+        <div class="mitra-hero__grid">
+          <div>
+            <h1 class="t-display-xl mitra-hero__title">Kebunmu Layak Dikenal</h1>
+          </div>
+          <div class="mitra-hero__aside">
+            <p>Punya kebun kopi atau teh, sendiri maupun lewat kelompok tani? Jual
+            langsung ke pembeli di seluruh Indonesia tanpa perantara, dan biarkan
+            nama serta ceritamu tampil bersama produknya.</p>
+            <a class="cta" href="#kontak">
+              <span class="cta__label">Hubungi Kami</span>
+              <span class="cta__arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara gabung -->
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Prosesnya</span>
+          <h2 class="t-display section-head__title">Empat Langkah, Tanpa Ribet</h2>
+        </div>
+        <p class="section-head__aside">Tidak ada berkas rumit yang harus disiapkan.
+        Cukup hubungi kami, lalu kita bicara langsung soal kebun dan produkmu.</p>
+      </div>
+      <div class="mitra-how">
+        <figure class="mitra-foto">
+          <img src="assets/kebun/mitra-ngobrol-kopi.jpg?v=264"
+            alt="Beberapa orang berbincang mengelilingi meja sambil menyeduh kopi"
+            loading="lazy" width="1800" height="2699">
+        </figure>
+        <ol class="steps" id="langkah-mitra"></ol>
+      </div>
+    </section>
+
+    <!-- Yang dibutuhkan: penjelasan di kiri, dua foto berdampingan di kanan -->
+    <section class="section container">
+      <div class="mitra-syarat">
+        <div class="mitra-syarat__teks">
+          <span class="eyebrow">Syarat</span>
+          <h2 class="t-display section-head__title">Yang Kami Butuhkan dari Kamu</h2>
+          <p>Syaratnya sedikit. Produk yang dijual harus biji kopi atau daun teh dari
+          kebun sendiri, bukan barang dagangan yang dibeli dari pihak lain. Kebunnya
+          boleh milik pribadi, boleh juga dikelola bersama lewat kelompok tani.</p>
+          <p>Satu lagi yang kami minta: keterbukaan soal asal-usul. Daerah, ketinggian,
+          dan cara pascapanen kami tulis apa adanya di halaman produkmu, karena itulah
+          inti NusaBrew. Kalau ada yang belum terpenuhi, bisa kita bahas bersama.</p>
+        </div>
+
+        <div class="mitra-syarat__foto">
+          <figure class="mitra-foto">
+            <img src="assets/kebun/mitra-kebun-teh.jpg?v=264"
+              alt="Dua petani memetik daun teh berdampingan di petak kebun yang sama"
+              loading="lazy" width="2400" height="1596">
+          </figure>
+          <figure class="mitra-foto">
+            <img src="assets/kebun/mitra-kebun-gunung.jpg?v=264"
+              alt="Kebun teh berundak memenuhi lembah, dengan puncak gunung berawan di kejauhan"
+              loading="lazy" width="1600" height="1066">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kenapa gabung -->
+    <section class="section">
+      <div class="panel">
+        <div class="container">
+          <div class="section-head section-head--swap">
+            <div>
+              <span class="eyebrow">Kenapa Gabung</span>
+              <h2 class="t-display section-head__title">Yang Kamu Dapat</h2>
+            </div>
+            <p class="section-head__aside">Kami bukan pengepul. Kami platform tempat kamu
+            menjual sendiri, dengan harga yang kamu tentukan sendiri.</p>
+          </div>
+          <div class="untung" id="untung-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak: judul di tengah, formulir pendaftaran tepat di bawahnya, lalu
+         jalur cepat buat yang lebih suka bicara langsung. -->
+    <section class="section container" id="kontak">
+      <div class="mitra-cta">
+        <div class="mitra-cta__head">
+          <h2 class="t-display">Ngobrol Dulu, Yuk</h2>
+        </div>
+
+        <div class="kontak__panel mitra-cta__panel">
+          <form id="mitra-form" novalidate>
+            <div class="kontak__baris">
+              <div class="field">
+                <label for="m-nama">Nama Lengkap <span class="req">*</span></label>
+                <input class="input" type="text" id="m-nama" name="nama"
+                  autocomplete="name" placeholder="Nama lengkapmu" data-rules="wajib">
+              </div>
+              <div class="field">
+                <label for="m-telepon">Nomor WhatsApp <span class="req">*</span></label>
+                <input class="input" type="tel" id="m-telepon" name="telepon"
+                  autocomplete="tel" placeholder="0812 3456 7890" data-rules="wajib|telepon">
+              </div>
+            </div>
+            <div class="kontak__baris">
+              <div class="field">
+                <label for="m-daerah">Daerah Kebun <span class="req">*</span></label>
+                <input class="input" type="text" id="m-daerah" name="daerah"
+                  placeholder="Kecamatan, kabupaten" data-rules="wajib">
+              </div>
+              <div class="field">
+                <label id="m-tanaman-label" for="m-tanaman">Yang Ditanam <span class="req">*</span></label>
+                <select class="select" id="m-tanaman" name="tanaman" data-rules="wajib">
+                  <option value="">Pilih salah satu</option>
+                  <option value="kopi">Kopi</option>
+                  <option value="teh">Teh</option>
+                  <option value="keduanya">Kopi dan teh</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-cerita">Cerita Singkat Kebunmu <span class="req">*</span></label>
+              <textarea class="textarea" id="m-cerita" name="cerita" rows="5"
+                placeholder="Luas kebun, perkiraan hasil panen, dan cara pascapanennya."
+                data-rules="wajib|minTeks:20"></textarea>
+              <p class="field__hint">Minimal 20 karakter supaya kami paham konteksnya.</p>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Kirim</button>
+          </form>
+        </div>
+
+        <p class="mitra-cta__tanya">Lebih suka bicara langsung? WhatsApp paling cepat kami balas.</p>
+        <ul class="kontak-list mitra-cta__jalur" id="kontak-jalur"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js?v=264"></script>
+  <script src="js/api.js?v=264"></script>
+  <script src="js/store.js?v=264"></script>
+  <script src="js/storage.js?v=264"></script>
+  <script src="js/cart.js?v=264"></script>
+  <script src="js/ui.js?v=264"></script>
+  <script src="js/forms.js?v=264"></script>
+  <script src="js/mitra.js?v=264"></script>
+</body>
+</html>

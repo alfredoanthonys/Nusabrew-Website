@@ -1,0 +1,134 @@
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fefefe;
+}
+
+nav {
+  background-color: white;
+  padding: 20px 40px;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 50px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.product-detail {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.product {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.product-image {
+  width: 50%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-info h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.price {
+  font-size: 1.5rem;
+  color: #d4aa27;
+  margin-bottom: 20px;
+}
+
+.description {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background-color: #d4aa27;
+  color: #fff;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #b88e12;
+}
+
+.reviews {
+  background-color: #f8f8f8;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.reviews h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.review {
+  margin-bottom: 20px;
+  padding: 15px;
+  border-left: 4px solid #d4aa27;
+  background-color: #fff;
+  border-radius: 6px;
+}
+
+.review h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.review p {
+  font-size: 0.95rem;
+  color: #555;
+}

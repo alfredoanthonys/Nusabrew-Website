@@ -1,0 +1,190 @@
+/* ==========================================================================
+   NusaBrew — Gabung Jadi Mitra Petani
+   Halaman untuk petani, bukan pembeli. Konversinya diarahkan ke blok kontak
+   di bawah: formulir pendaftaran, dengan WhatsApp dan telepon sebagai jalur
+   cepat di sebelahnya.
+   ========================================================================== */
+
+/* Tingginya disamakan dengan pita pembuka halaman Belanja supaya kedua
+   halaman terbuka dengan bobot yang sama. */
+.mitra-hero {
+  min-height: min(46vh, 380px);
+  display: flex; align-items: flex-end;
+  padding: var(--space-20) 0 var(--space-12);
+  color: var(--panel-text);
+}
+@media (max-width: 640px) {
+  .mitra-hero { min-height: 300px; padding: var(--space-16) 0 var(--space-10); }
+}
+/* Bingkai foto digeser ke atas: dengan hero sependek ini, potongan bawaan
+   (tengah) memenggal kepala pemetik di tepi atas. */
+.mitra-hero .bleed__img { object-position: 50% 22%; }
+
+/* Kalau bagian setelah hero berlatar gelap, ia menempel langsung ke foto:
+   tanpa ini ada pita putih tipis yang memisahkan keduanya. */
+.mitra-hero + .section:has(> .panel) { padding-top: 0; }
+
+/* Bagian "Prosesnya" dirapatkan ke hero.
+
+   Alasannya bukan selera. Diukur di Chrome pada layar 1440x820 (tinggi halaman
+   yang terlihat 733px): baris langkah pertama dulu mulai di 723px — persis di
+   tepi bawah layar, jadi yang terlihat cuma sepuluh piksel teratasnya. Bagian
+   ini menjelaskan cara bergabung, dan halaman ini memang ada untuk itu; kalau
+   petani harus menggulir dulu untuk tahu bahwa ada langkah-langkahnya, satu
+   layar pertama terbuang.
+
+   Yang dipotong SEMUANYA ruang kosong, bukan isi: jarak antarbagian dan jarak
+   di bawah judul. Tinggi hero, ukuran judul, dan bentuk barisnya tidak
+   disentuh sama sekali.
+
+   Dibatasi ke .mitra-hero + .section, jadi hanya bagian pertama halaman ini
+   yang terpengaruh — jarak antarbagian di halaman lain tetap apa adanya. */
+@media (min-width: 769px) {
+  .mitra-hero + .section { padding-top: var(--space-10); }
+  .mitra-hero + .section .section-head { margin-bottom: var(--space-6); }
+}
+.mitra-hero__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-8); width: 100%; }
+/* Bobot 500 seperti judul hero di halaman lain, bukan 800 bawaan
+   .t-display-xl: yang membedakan tingkatannya cukup ukurannya. */
+.mitra-hero__title {
+  color: var(--panel-text); max-width: 16ch;
+  font-weight: 500; letter-spacing: -0.025em;
+}
+.mitra-hero__aside { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; }
+/* Putih penuh, bukan --panel-muted: hero-nya sekarang lebih pendek, jadi
+   paragraf ini jatuh di bagian foto yang masih terang. Sama seperti paragraf
+   di pita penutup beranda. */
+.mitra-hero__aside p { color: var(--on-photo); max-width: 46ch; }
+
+@media (min-width: 901px) {
+  .mitra-hero__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: var(--space-16); align-items: end;
+  }
+}
+
+/* Foto di kiri, daftar langkah di kanan. Kolom fotonya lebih sempit: yang
+   dibaca di sini langkahnya, fotonya cuma memberi konteks. Tingginya mengikuti
+   kolom teks (align-items bawaan grid: stretch), bukan rasio tetap, supaya
+   tidak ada ruang kosong menganga di bawah daftar yang lebih pendek. */
+.mitra-how { display: grid; grid-template-columns: 1fr; gap: var(--space-10); }
+@media (min-width: 901px) {
+  .mitra-how { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-16); }
+}
+
+/* Syarat: penjelasan di kiri, dua foto berdampingan di kanan. Isinya cuma
+   beberapa kalimat, jadi ditulis sebagai paragraf biasa, bukan kartu. */
+.mitra-syarat { display: grid; grid-template-columns: 1fr; gap: var(--space-10); }
+@media (min-width: 901px) {
+  .mitra-syarat {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-12); align-items: center;
+  }
+}
+.mitra-syarat__teks .section-head__title { margin-top: var(--space-2); }
+.mitra-syarat__teks p { color: var(--ink-500); max-width: 48ch; margin-top: var(--space-5); }
+
+/* Dua foto sama lebar, sama tinggi. Rasio potret dipakai supaya keduanya
+   tetap tinggi walaupun kolomnya dibagi dua. */
+.mitra-syarat__foto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.mitra-syarat__foto .mitra-foto img { aspect-ratio: 3 / 4; }
+
+/* Foto bagian: mengisi penuh tinggi kolomnya, jadi tepi atas dan bawahnya
+   selalu rata dengan teks di sebelahnya. */
+.mitra-foto { margin: 0; border-radius: var(--r-xl); overflow: hidden; background: var(--surface-sunk); }
+.mitra-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Di bagian Prosesnya fotonya dipasang mutlak di dalam bingkainya. Tanpa ini,
+   tinggi barisnya ikut rasio asli foto (yang potret) dan kolom daftar langkah
+   di sebelahnya menyisakan ruang kosong sepanjang setengah layar. */
+@media (min-width: 901px) {
+  .mitra-how .mitra-foto { position: relative; align-self: stretch; }
+  .mitra-how .mitra-foto img {
+    position: absolute; inset: 0;
+    object-position: 50% 35%;
+  }
+}
+/* Saat kolomnya menumpuk, tinggi ikut isi tidak berlaku lagi: rasio lanskap
+   dipakai supaya fotonya tidak jadi pita tipis. */
+@media (max-width: 900px) { .mitra-foto img { aspect-ratio: 16 / 9; } }
+
+/* --- Kenapa gabung: pita foto --------------------------------------------
+   Empat ubin foto tegak berjajar, judulnya di atas fotonya sendiri dan
+   keterangannya di bawah bingkai — tanpa kotak, tanpa permukaan kartu.
+
+   Bentuk ini dipilih justru karena tidak ada bentuk lain di halaman ini yang
+   memakainya: hero satu foto lebar, Prosesnya satu foto tegak di samping
+   daftar, Syarat dua foto berdampingan. Ini satu-satunya tempat fotonya
+   berbaris sebagai deret.
+
+   Ubin genap turun satu takik di lebar penuh. Tanpa itu keempatnya kembali
+   terbaca sebagai kisi kartu — persis yang tidak diinginkan — dan pergeseran
+   itulah yang membuat deretnya terbaca sebagai pita, bukan tabel.
+
+   Tanpa chip ikon: fotonya sudah membawa bagiannya masing-masing, dan lingkaran
+   emas di pojok tiap gambar mengembalikan tampilan kartu yang justru dihindari
+   bentuk ini. Lambang tetap dipakai di tempat lain (.icon-chip), bukan di sini. */
+.untung { display: grid; grid-template-columns: 1fr; gap: var(--space-8) var(--space-5); }
+@media (min-width: 641px)  { .untung { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1001px) { .untung { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1001px) { .untung__item:nth-child(even) { margin-top: var(--space-10); } }
+
+.untung__bingkai {
+  position: relative; overflow: hidden;
+  border-radius: var(--r-lg);
+  aspect-ratio: 3 / 4;
+}
+.untung__bingkai img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Kerudung gelap dari bawah, sama resepnya dengan .bleed__scrim: judulnya
+   duduk di atas foto, dan foto kebun terlalu terang untuk teks putih tanpa
+   ini. Naik sampai 62% saja supaya bagian atas fotonya tetap foto. */
+.untung__bingkai::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(var(--ink-900-rgb), 0.88) 0%,
+    rgba(var(--ink-900-rgb), 0.40) 38%,
+    rgba(var(--ink-900-rgb), 0) 62%
+  );
+}
+
+.untung__judul {
+  position: absolute; z-index: 1;
+  left: var(--space-5); right: var(--space-5); bottom: var(--space-5);
+  color: var(--on-photo);
+  font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.015em;
+}
+.untung__teks {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm); color: var(--panel-muted);
+}
+
+/* Satu kolom: ubin setinggi 3:4 jadi setinggi layar sendiri, jadi rasionya
+   dilandaikan — cara yang sama dipakai .mitra-foto saat kolomnya menumpuk. */
+@media (max-width: 640px) {
+  .untung__bingkai { aspect-ratio: 16 / 10; }
+  .untung__judul { font-size: var(--fs-body-lg); }
+}
+
+/* --- Ajakan penutup ------------------------------------------------------
+   Judul di tengah, formulir tepat di bawahnya, lalu jalur kontak cepat.
+   Satu kolom, bukan dua seperti blok kontak di Tentang Kami: di halaman ini
+   formulirnya yang jadi tujuan utama, jadi ia ditaruh di tengah pandangan. */
+.mitra-cta { display: grid; justify-items: center; }
+.mitra-cta__head { text-align: center; margin-bottom: var(--space-10); }
+/* Lebih lebar dari kartu formulir biasa: berdiri sendiri di tengah halaman,
+   jadi ada ruang untuk dua isian sebaris tanpa terasa sesak. */
+.mitra-cta__panel { width: 100%; max-width: 760px; }
+
+.mitra-cta__tanya {
+  margin-top: var(--space-12); text-align: center;
+  font-size: var(--fs-sm); color: var(--ink-500);
+}
+/* Jalur kontak berjajar mendatar di bawah formulir, bukan menumpuk seperti
+   di kolom sempit halaman Tentang Kami. */
+.mitra-cta__jalur {
+  margin-top: var(--space-6);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--space-6) var(--space-10);
+}

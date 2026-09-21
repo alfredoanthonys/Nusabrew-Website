@@ -1,0 +1,229 @@
+/* ==========================================================================
+   NusaBrew — Belanja (DESIGN.md §7.2)
+   ========================================================================== */
+
+/* --- Bilah cari: kategori + kolom + tombol dalam satu pil ----------------- */
+.searchbar {
+  display: flex; align-items: center; gap: var(--space-2);
+  /* Tanpa max-width: lebarnya mengikuti kolom, jadi tepinya sejajar dengan
+     kisi produk di bawahnya.
+
+     Jaraknya ke kisi dinaikkan sejak baris "Urutkan" dilepas: dulu ada satu
+     pil lagi di antara keduanya, dan 16px sudah cukup karena celahnya dibagi
+     dua baris. Sekarang bilah cari langsung berbatasan dengan kisi, dan celah
+     sesempit itu membuat keduanya terbaca menempel. */
+  margin-bottom: var(--space-6);
+  padding: var(--space-2);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-full);
+}
+.searchbar__field { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+/* Ikon kaca pembesar di kiri kolom, menggantikan tombol "Cari": pencariannya
+   berjalan saat diketik, jadi tidak ada yang perlu ditekan. */
+.searchbar__icon {
+  position: absolute; left: var(--space-4);
+  width: 20px; height: 20px; color: var(--ink-500); pointer-events: none;
+}
+.searchbar__input {
+  width: 100%; height: 44px;
+  padding-inline: var(--space-12) var(--space-4);
+  border: none; background: none; color: var(--ink-900);
+}
+.searchbar__input::placeholder { color: var(--ink-300); }
+/* Isiannya tidak berbingkai sendiri — bingkainya milik pil .searchbar di
+   luarnya. Jadi outline-nya dilepas dan cincin fokusnya dipindah ke pil itu,
+   memakai cincin yang sama dengan .input (DESIGN.md §6.18). */
+.searchbar__input:focus { outline: none; }
+.searchbar:focus-within { border-color: var(--gold-500); box-shadow: var(--ring-gold); }
+/* Silang bawaan peramban untuk input[type=search] ikut dimatikan supaya tidak
+   muncul tombol hapus kedua di sebelah kanan. */
+.searchbar__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+@media (max-width: 640px) {
+  .searchbar { border-radius: var(--r-xl); }
+}
+
+/* --- Tata letak: sidebar menempel tepi kiri layar ------------------------- */
+/* --- Pita pembuka --------------------------------------------------------
+   Lebih pendek dari hero halaman lain: yang dicari pengunjung di sini adalah
+   katalognya, jadi foto tidak boleh mendorong produk terlalu jauh ke bawah. */
+.shop-hero {
+  min-height: min(46vh, 380px);
+  display: flex; align-items: flex-end;
+  padding: var(--space-20) 0 var(--space-12);
+  color: var(--panel-text);
+}
+/* Bobot 500, bukan 800 bawaan .t-display-xl: sama seperti judul hero di
+   beranda, Tentang Kami, dan pita penutup. Yang membedakan tingkatannya
+   cukup ukurannya. */
+.shop-hero__title {
+  color: var(--on-photo); max-width: 18ch;
+  font-weight: 500; letter-spacing: -0.025em;
+}
+.shop-hero__lead {
+  margin-top: var(--space-4); max-width: 52ch;
+  color: rgba(var(--on-photo-rgb), 0.82);
+}
+@media (max-width: 640px) {
+  .shop-hero { min-height: 300px; padding: var(--space-16) 0 var(--space-10); }
+}
+
+.container--wide { max-width: 1380px; }
+
+.shop-layout {
+  display: grid; grid-template-columns: 1fr; gap: var(--space-10);
+  align-items: start;
+  padding-block: var(--page-top) var(--space-16);
+}
+
+/* Kisi produk halaman Belanja:
+   - Mobile: 2 kolom
+   - Tablet & desktop sedang (saat 5 kolom belum muat): 4 kolom
+   - Layar lebar (>= 1360px): 5 kolom seukuran Tokopedia (~185-195px) */
+.shop-layout .product-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .shop-layout .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1025px) {
+  .shop-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+}
+
+@media (min-width: 1360px) {
+  .shop-layout .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* --- Sidebar filter ------------------------------------------------------
+   Polos, bukan kartu: tanpa latar, bingkai, atau sudut membulat, dan ikut
+   tergulir bersama halaman. Kelompoknya dipisah garis tipis saja. */
+.filters { background: none; border: none; border-radius: 0; padding: 0; }
+
+/* Kepala panel: judul kiri, "Bersihkan" kanan — muncul hanya saat ada filter.
+   Tingginya disamakan dengan bilah cari di kolom sebelah (8px padding + input
+   44px + 1,5px garis, dua sisi) dan isinya dipusatkan, jadi tulisan FILTER
+   duduk di garis yang sama dengan teks di dalam bilah cari. */
+.filters__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-3);
+  min-height: calc(44px + var(--space-2) * 2 + 3px);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.filters__judul {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-sm); font-family: var(--font-body); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-900);
+}
+.filters__judul svg { width: 16px; height: 16px; color: var(--ink-500); }
+.filters__clear {
+  font-size: var(--fs-sm); color: var(--ink-500);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.filters__clear:hover { color: var(--ink-900); }
+
+/* Kotak centang jenis */
+.filters__group { padding-block: var(--space-5); }
+.filters__group + .filters__group { border-top: 1px solid var(--border); }
+.filters__group h3 {
+  font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-500); margin-bottom: var(--space-3);
+}
+/* Seluruh baris bisa diklik dan menyala saat disentuh kursor, bukan cuma
+   kotak centangnya: sasaran kliknya jadi jauh lebih lapang. */
+.filters__opt {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-2); margin-inline: calc(var(--space-2) * -1);
+  border-radius: var(--r-sm);
+  cursor: pointer; font-size: var(--fs-sm);
+  transition: background var(--dur-fast) var(--ease);
+}
+.filters__opt:hover { background: var(--surface-sunk); }
+/* Baris yang jenisnya sedang dipilih ditebalkan supaya terbaca sekilas. */
+.filters__opt:has(input:checked) span { color: var(--ink-900); font-weight: 600; }
+.filters__opt span { flex: 1; }
+.filters__count { color: var(--ink-300); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+
+/* Panel filter bisa dilipat di layar kecil */
+.filters__toggle { display: none; width: 100%; margin-bottom: var(--space-4); }
+
+@media (max-width: 1024px) {
+  .filters__toggle { display: inline-flex; }
+  .filters__body { display: none; }
+  .filters.is-open .filters__body { display: block; }
+}
+
+/* --- Bar hasil --- */
+.results-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
+  justify-content: space-between;
+  /* Celah atasnya datang dari margin bawah elemen di atasnya (.searchbar atau
+     .chips), jadi baris ini tidak menambah margin atas sendiri — kalau
+     ditambah, celahnya jadi dobel (16 + 16). */
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+/* Tanpa filter aktif barisnya kosong, dan marginnya dimatikan
+   supaya tidak menyisakan celah menganga di atas kisi produk.
+
+   Kelasnya dipasang js/shop.js, bukan lewat :has(> .results-bar__count:empty)
+   seperti dulu: isian <p>-nya datang dari innerHTML, dan tidak semua peramban
+   menghitung ulang kecocokan :has(:empty) setelah isinya berubah. Kelas biasa
+   berperilaku sama di semua peramban. */
+.results-bar--kosong { margin-block: 0; }
+.results-bar__count { font-size: var(--fs-sm); color: var(--ink-500); }
+.results-bar__count strong { color: var(--ink-900); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+/* Tanpa filter aktif deretan chip kosong: marginnya dimatikan supaya tidak
+   menyisakan celah menganga seperti .results-bar di atas. */
+.chips:empty { margin-bottom: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 32px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  background: var(--gold-100); color: var(--ink-900);
+  border-radius: var(--r-full); font-size: var(--fs-sm); font-weight: 500;
+}
+.chip button {
+  width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full); color: var(--ink-900);
+}
+.chip button:hover { background: rgba(var(--ink-900-rgb), 0.12); }
+.chip svg { width: 12px; height: 12px; }
+
+
+/* Panah pindah kelompok produk. Tombolnya sendiri ikut komponen
+   .carousel-ctrl; di sini hanya penempatan dan baris keterangan halaman. */
+.pager {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: var(--space-4) var(--space-6); margin-top: var(--space-12);
+}
+.pager__status { font-size: var(--fs-sm); color: var(--ink-500); }
+/* Pindah halaman berlangsung dua tahap: kisi lama memudar keluar, isinya
+   diganti sambil pandangan dilompatkan ke atas kisi (lompatan, bukan gulir
+   beranimasi, supaya tidak memusingkan), lalu kisi baru memudar masuk. */
+@keyframes kisi-keluar {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes kisi-masuk {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.product-grid.is-keluar { animation: kisi-keluar 170ms var(--ease) forwards; }
+.product-grid.is-ganti  { animation: kisi-masuk 280ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .product-grid.is-keluar,
+  .product-grid.is-ganti { animation: none; }
+}

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   NusaBrew — Halaman Pembayaran
+
+   Dua kolom seperti halaman detail pesanan: cara membayarnya di kiri (kode
+   QRIS atau nomor virtual account), jumlah yang harus dibayar dan hitungan
+   mundurnya di kanan. Kerangkanya memakai .split dan .order-card yang sudah
+   ada; yang ditulis di sini cuma yang memang belum pernah ada di situs ini.
+   ========================================================================== */
+
+.bayar-grid { margin-block: var(--space-6) var(--space-16); }
+
+/* --- Hitungan mundur -------------------------------------------------------
+   Angka terbesar di halaman ini, dan memang harus begitu: inilah satu-satunya
+   hal yang berubah sendiri selagi pembeli menatapnya. */
+.bayar-mundur {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--surface-sunk);
+  border-radius: var(--r-lg);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+.bayar-mundur__label { font-size: var(--fs-sm); color: var(--ink-500); }
+.bayar-mundur__jam {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--fs-display); line-height: 1;
+  letter-spacing: var(--tr-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-900);
+}
+/* Menit terakhir: angkanya jadi merah. Bukan animasi berkedip — pembeli sedang
+   membaca nomor rekening di halaman yang sama, dan sesuatu yang berkedip di
+   sudut mata membuat itu lebih sulit, bukan lebih mudah. */
+.bayar-mundur.is-genting .bayar-mundur__jam { color: var(--danger); }
+.bayar-mundur.is-habis   .bayar-mundur__jam { color: var(--ink-300); }
+
+/* --- Jumlah tagihan --- */
+.bayar-total {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--space-4); flex-wrap: wrap;
+  padding-bottom: var(--space-5); margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.bayar-total__label { color: var(--ink-500); }
+.bayar-total__nilai {
+  font-size: var(--fs-h2); font-weight: 700; color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Kode QRIS --- */
+.bayar-qr { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.bayar-qr__kode {
+  width: 100%; max-width: 300px; aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--surface-card);
+  padding: var(--space-4);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+}
+/* Deretan logo dompet digital di bawah kode: menjawab "aplikasi saya bisa
+   dipakai tidak?" tanpa perlu satu paragraf pun. */
+.bayar-qr__logo { display: flex; align-items: center; gap: var(--space-3); }
+.bayar-qr__logo img { height: 24px; width: auto; }
+
+/* --- Nomor virtual account --- */
+.bayar-va {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-sunk);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+}
+.bayar-va__nomor {
+  font-size: var(--fs-h3); font-weight: 700; color: var(--ink-900);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  word-break: break-all;
+}
+.bayar-va__bank { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.bayar-va__bank img { height: 24px; width: auto; }
+
+/* --- Langkah membayar ---
+   Nomornya dihidupkan lagi di sini: base.css mematikan list-style untuk SEMUA
+   ul dan ol (situs ini hampir seluruhnya memakai daftar sebagai kerangka, bukan
+   sebagai daftar), jadi tanpa aturan ini urutannya hilang dan empat langkahnya
+   terbaca sebagai empat kalimat lepas. Di sini urutannya justru isinya. */
+.bayar-cara {
+  margin: var(--space-6) 0 0;
+  padding-left: var(--space-6);
+  list-style: decimal;
+}
+.bayar-cara li {
+  margin-bottom: var(--space-3); padding-left: var(--space-1);
+  color: var(--ink-700); font-size: var(--fs-sm);
+}
+.bayar-cara li::marker { color: var(--ink-500); font-weight: 600; }
+.bayar-cara li:last-child { margin-bottom: 0; }
+
+/* --- Tombol penutup ---
+   "Saya Sudah Bayar" penuh selebar kartu; "Bayar Nanti" di bawahnya, bergaris
+   saja — keduanya sah dilakukan, tapi hanya satu yang jadi tujuan halaman. */
+.bayar-aksi { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.bayar-nota { margin: var(--space-4) 0 0; font-size: var(--fs-caption); color: var(--ink-500); text-align: center; }

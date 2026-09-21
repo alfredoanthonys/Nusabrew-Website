@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belanja · NusaBrew</title>
+  <meta name="description" content="Katalog kopi dan teh dari petani lokal Indonesia. Cari berdasarkan jenis, daerah asal, dan harga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=264">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/layout.css?v=264">
+  <link rel="stylesheet" href="css/components.css?v=264">
+  <link rel="stylesheet" href="css/pages/shop.css?v=264">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+
+    <!-- Pita pembuka katalog: foto rata tepi dengan judul di atasnya, mengikuti
+         pola hero di halaman Tentang Kami dan Jadi Mitra. -->
+    <section class="shop-hero bleed">
+      <img class="bleed__img" src="assets/produk/hero-belanja-biji-kopi.jpg?v=264"
+        alt="" width="2000" height="1333" fetchpriority="high">
+      <div class="bleed__scrim"></div>
+      <div class="container">
+        <h1 class="t-display-xl shop-hero__title">Kopi &amp; Teh Nusantara</h1>
+        <p class="shop-hero__lead">Semua produk di sini datang langsung dari kebun
+        petani mitra, lengkap dengan nama petani, daerah asal, dan cara prosesnya.</p>
+      </div>
+    </section>
+
+    <!-- .container supaya tepi kiri panel filter lurus dengan logo di navbar. -->
+    <div class="container container--wide">
+      <div class="shop-layout">
+        <!-- Sidebar filter -->
+        <aside class="filters" id="filters">
+          <button class="btn btn--secondary filters__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-body">
+            Filter
+          </button>
+          <div class="filters__body" id="filters-body">
+            <div class="filters__bar">
+              <h2 class="filters__judul">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                Filter
+              </h2>
+              <button type="button" class="filters__clear" id="clear-all" hidden>Bersihkan</button>
+            </div>
+            <!-- Kotak centang jenis, dikelompokkan per kategori. Boleh dicentang
+                 lebih dari satu. Diisi js/shop.js dari PRODUK. -->
+            <div id="f-jenis"></div>
+          </div>
+        </aside>
+
+        <!-- Hasil -->
+        <section aria-label="Daftar produk">
+          <form class="searchbar" id="search-form" role="search">
+            <div class="searchbar__field">
+              <label class="sr-only" for="q">Cari produk, petani, atau daerah</label>
+              <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <input class="searchbar__input" type="search" id="q"
+                placeholder="Cari kopi, teh, petani, atau daerah...">
+            </div>
+          </form>
+
+        <div class="chips" id="chips"></div>
+        <div class="results-bar">
+          <p class="results-bar__count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="product-grid" id="grid"></div>
+        <!-- Katalog dipindah per kelompok, bukan ditumpuk: panah maju-mundur
+             memakai kontrol yang sama dengan carousel di halaman Tentang. -->
+        <div class="pager" id="pager" hidden>
+          <p class="pager__status" id="pager-status" aria-live="polite"></p>
+          <div class="carousel-ctrl">
+            <button type="button" id="prev" aria-label="Kelompok produk sebelumnya"></button>
+            <button type="button" id="next" aria-label="Kelompok produk berikutnya"></button>
+          </div>
+        </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js?v=264"></script>
+  <script src="js/api.js?v=264"></script>
+  <script src="js/store.js?v=264"></script>
+  <script src="js/storage.js?v=264"></script>
+  <script src="js/cart.js?v=264"></script>
+  <script src="js/ui.js?v=264"></script>
+  <script src="js/shop.js?v=264"></script>
+</body>
+</html>

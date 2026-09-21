@@ -1,0 +1,266 @@
+/* ==========================================================================
+   NusaBrew — Konsol Admin
+
+   Konsol ini sengaja TIDAK terlihat seperti tokonya.
+
+   Versi sebelumnya memakai navbar toko (hanya keranjangnya diganti lencana)
+   di atas .pf-layout dan .pf-menu pinjaman dari halaman profil. Hasilnya
+   sudah benar secara fungsi tapi salah secara tempat: yang membuka
+   /admin.html melihat chrome yang sama persis dengan etalase, lengkap dengan
+   Beranda / Belanja / Tentang Kami / Jadi Mitra di tengah navbarnya.
+
+   Yang ditiru di sini pola konsol penjual — Seller Centre, Seller Hub, Seller
+   Central, admin Shopify. Semuanya sepakat pada empat hal yang sama:
+
+     1. bilah atas yang jelas bukan warna pemasaran (di sini --panel, token
+        espresso yang sudah dipakai footer — bukan palet kedua),
+     2. nol navigasi etalase dan nol keranjang di dalam konsol,
+     3. sisi kiri yang tetap, berisi navigasi saja, identitas di bilah atas,
+     4. satu jalan keluar yang diberi nama — "Lihat Toko".
+
+   Yang TIDAK ditiru: kerapatan Shopify. Skala huruf, warna, radius, dan jarak
+   tetap milik tokens.css. Konsol empat layar tidak sepadan dengan biaya
+   merawat sistem desain kedua; yang perlu berbeda cuma kerangkanya.
+
+   Semua pemilih di berkas ini berawalan .adm-. Tidak ada satu pun yang bisa
+   menyentuh halaman lain, dan sejak profile.css dilepas dari admin.html,
+   halaman lain juga tidak bisa lagi menyentuh yang ini.
+   ========================================================================== */
+
+/* --- Bilah atas konsol ---------------------------------------------------
+   Menempel di #site-header (layout.css) persis seperti navbar toko, jadi
+   tingginya --header-h yang sama dan .is-stuck dari initChrome() tetap
+   berlaku. Yang berbeda cuma warnanya — dan itulah intinya. */
+.adm-topbar {
+  background: var(--panel);
+  color: var(--panel-text);
+  border-bottom: 1px solid var(--panel-line);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.adm-topbar.is-stuck { box-shadow: var(--shadow-md); }
+
+.adm-topbar__inner {
+  height: var(--header-h);
+  display: flex; align-items: center; gap: var(--space-6);
+}
+
+.adm-topbar__brand {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--panel-text); flex-shrink: 0;
+}
+.adm-topbar__brand .brand__mark { width: 30px; height: 30px; object-fit: contain; }
+
+/* Wordmark versi latar gelap (logoWordmarkPanel() di js/ui.js). Berkasnya
+   sudah dipotong pas ke kotak tintanya, jadi tingginya dipatok dan lebarnya
+   ikut rasio bawaannya (616x122) — tidak ada lonjakan tata letak sebelum
+   gambarnya termuat.
+
+   Koreksi optis, sama seperti .brand__word di navbar toko: daun di atas huruf
+   w menambah 18px di atas blok hurufnya, jadi titik tengah huruf jatuh 8,5px
+   di bawah titik tengah gambar. Persen, bukan px — translateY persen dihitung
+   dari tinggi elemennya sendiri (8,5/122 = 7,0%), jadi koreksinya tetap benar
+   kalau tinggi di bawah diubah. */
+.adm-topbar__word {
+  height: 20px; width: auto; flex-shrink: 0;
+  transform: translateY(-7%);
+}
+
+/* Nama modenya ditulis penuh, bukan disingkat jadi lencana "Admin". Satu kata
+   di dalam pil kecil terlalu mudah dilewatkan — itu justru yang gagal di versi
+   sebelumnya. */
+.adm-topbar__mode {
+  padding: 3px var(--space-3);
+  border: 1px solid var(--panel-line); border-radius: var(--r-full);
+  font-size: var(--fs-caption); font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--gold-300);
+  white-space: nowrap;
+}
+
+.adm-topbar__aksi {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin-left: auto;
+}
+
+.adm-topbar__toko,
+.adm-topbar__akun,
+.adm-topbar__keluar {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm); font-weight: 500;
+  color: var(--panel-muted);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.adm-topbar__toko:hover,
+.adm-topbar__akun:hover,
+.adm-topbar__keluar:hover { background: var(--panel-hover); color: var(--panel-text); }
+
+.adm-topbar__toko svg,
+.adm-topbar__akun svg,
+.adm-topbar__keluar svg { width: 16px; height: 16px; flex-shrink: 0; }
+/* Panah keluar sedikit lebih kecil dari ikon lain: ia penanda arah, bukan ikon
+   yang berdiri sendiri. */
+.adm-topbar__toko svg { width: 14px; height: 14px; }
+
+.adm-topbar__pisah {
+  width: 1px; height: 22px; flex-shrink: 0;
+  background: var(--panel-line); margin-inline: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .adm-topbar__inner { gap: var(--space-3); }
+  /* Yang pertama dilepas teksnya, bukan tombolnya: keduanya tetap bisa
+     dijangkau, ikonnya sudah cukup jelas di lebar ini. */
+  .adm-topbar__keluar-teks { display: none; }
+  .adm-topbar__akun span { display: none; }
+  .adm-topbar__pisah { display: none; }
+}
+@media (max-width: 520px) {
+  .adm-topbar__mode { display: none; }
+  .adm-topbar__toko span { display: none; }
+}
+
+/* --- Kerangka halaman ----------------------------------------------------
+   Latar abu netral, bukan putih. Kartu dan tabel di dalamnya tetap putih, jadi
+   ada pemisah yang terbaca di antara keduanya — dan halaman konsol tidak lagi
+   punya latar yang sama dengan halaman toko. */
+.adm-page { background: var(--surface-sunk); }
+
+.adm-layout {
+  display: grid; grid-template-columns: 1fr; gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-16);
+}
+@media (min-width: 901px) {
+  .adm-layout { grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-10); align-items: start; }
+  .adm-side { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+/* Tamu yang salah alamat tidak punya menu; kotak penolakannya memakai
+   seluruh lebar. */
+.adm-layout--tamu { grid-template-columns: 1fr; }
+.adm-layout--tamu .adm-side { display: none; }
+
+.adm-judul { font-size: var(--fs-h2); margin-bottom: var(--space-2); }
+.adm-sub { color: var(--ink-500); margin: 0 0 var(--space-8); }
+
+/* --- Navigasi samping ---------------------------------------------------- */
+.adm-nav { display: flex; flex-direction: column; gap: var(--space-1); }
+.adm-nav__judul {
+  margin: 0 0 var(--space-2); padding-inline: var(--space-3);
+  font-size: var(--fs-caption); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-300);
+}
+.adm-nav__item {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm); font-weight: 600;
+  color: var(--ink-700);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.adm-nav__item:hover { background: var(--surface); color: var(--ink-900); }
+/* Yang aktif diberi permukaan penuh, bukan cuma teks emas seperti di menu
+   profil: di atas latar abu, kartu putih inilah yang menandai posisi — cara
+   yang sama dipakai sidebar Shopify dan Seller Center. */
+.adm-nav__item.is-active {
+  background: var(--surface); color: var(--ink-900);
+  box-shadow: var(--shadow-sm);
+}
+.adm-nav__item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Angka pekerjaan yang menunggu, mis. berapa pesanan yang belum ditandai
+   dikirim. Didorong ke ujung kanan barisnya. */
+.adm-nav__antre {
+  margin-left: auto;
+  min-width: 20px; padding: 1px var(--space-2);
+  border-radius: var(--r-full);
+  background: var(--danger); color: #FFFFFF;
+  font-size: var(--fs-caption); font-weight: 700; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kartu angka di ringkasan. .stat-card aslinya dirancang untuk blok besar di
+   halaman Tentang Kami — di sini isinya cuma satu angka dan satu label, jadi
+   bantalannya dirapatkan dan angkanya diturunkan satu tingkat. */
+.adm-stats { margin-bottom: var(--space-10); }
+.adm-stats .stat-card {
+  padding: var(--space-6);
+  border-radius: var(--r-lg);
+}
+.adm-stats .stat-card__num {
+  font-size: var(--fs-h1); margin-bottom: var(--space-2);
+}
+.adm-stats .stat-card__label { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-500); }
+
+/* --- Tabel data -----------------------------------------------------------
+   Satu-satunya komponen yang benar-benar baru. Situs pembeli tidak punya tabel
+   sama sekali — di sana data selalu berbentuk kartu, karena yang dibaca
+   pengunjung selalu satu barang pada satu waktu. Panel admin justru sebaliknya:
+   yang dicari selalu satu baris di antara banyak baris, dan kolom yang sejajar
+   jauh lebih cepat dipindai daripada kartu yang berjajar. */
+.adm-tabel-bungkus {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  /* Tabelnya lebih lebar dari layar ponsel. Yang menggulir kotaknya sendiri,
+     bukan seluruh halaman. */
+  overflow-x: auto;
+}
+.adm-tabel { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.adm-tabel th, .adm-tabel td {
+  padding: var(--space-4) var(--space-5);
+  text-align: left; vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.adm-tabel thead th {
+  font-size: var(--fs-caption); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ink-500);
+  background: var(--surface-sunk);
+  position: sticky; top: 0; z-index: 1;
+}
+.adm-tabel tbody tr:last-child td { border-bottom: none; }
+.adm-tabel tbody tr:hover { background: var(--surface-sunk); }
+.adm-tabel__num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Satu kolom saja yang boleh melipat dan memakan sisa lebarnya: nama barang
+   di sini panjang-panjang (nama produk lengkap dengan berat dan prosesnya). */
+.adm-tabel__lebar { white-space: normal; min-width: 260px; }
+.adm-tabel__aksi { text-align: right; }
+.adm-tabel__aksi .btn + .btn { margin-left: var(--space-2); }
+
+/* Baris ringkas di dalam sel: gambar kecil + teks. */
+.adm-sel { display: flex; align-items: center; gap: var(--space-3); }
+.adm-sel img {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: var(--r-sm); object-fit: cover; background: var(--gold-100);
+}
+.adm-sel__sub { display: block; font-size: var(--fs-caption); color: var(--ink-500); }
+
+/* Bilah alat di atas tabel: pencarian di kiri, tombol tambah di kanan. */
+.adm-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.adm-bar .search { flex: 1; min-width: 220px; }
+
+/* Formulir di dalam dialog: dua kolom, sama seperti formulir alamat di
+   checkout — jumlah isiannya sebanding, dan yang ditumpuk satu kolom membuat
+   dialognya lebih tinggi dari layar. */
+.adm-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-5); }
+.adm-form__penuh { grid-column: 1 / -1; }
+@media (max-width: 640px) { .adm-form { grid-template-columns: 1fr; } }
+
+/* Daftar kartu praktik petani di dalam dialog: barisnya bisa ditambah dan
+   dibuang, jadi tiap baris punya tombol hapusnya sendiri di ujung kanan. */
+.adm-praktik { display: grid; gap: var(--space-3); }
+.adm-praktik__baris {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: var(--space-3); align-items: start;
+}
+@media (max-width: 640px) {
+  .adm-praktik__baris { grid-template-columns: minmax(0, 1fr) auto; }
+  .adm-praktik__baris textarea { grid-column: 1 / -1; }
+}
+.js-praktik-tambah { margin-top: var(--space-3); }

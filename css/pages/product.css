@@ -1,0 +1,198 @@
+/* ==========================================================================
+   NusaBrew — Detail Produk (DESIGN.md §7.3)
+   ========================================================================== */
+
+.pd { display: grid; grid-template-columns: 1fr; gap: var(--space-10); align-items: start; }
+@media (min-width: 901px) {
+  /* align-items: stretch (bawaan grid) menggantikan `start` di aturan atas:
+     kolom fotonya jadi setinggi kolom keterangan di sebelahnya, bukan setinggi
+     rasio 4:3-nya sendiri. Fotonya memanjang dan dipotong `cover`, jadi tidak
+     ada pita kosong di bawah gambar. */
+  .pd {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-16); align-items: stretch;
+  }
+  .pd__galeri, .pd__media { height: 100%; }
+  .pd__media img { height: 100%; aspect-ratio: auto; }
+}
+
+/* --- Galeri -------------------------------------------------------------- */
+.pd__media { position: relative; border-radius: var(--r-md); overflow: hidden; background: var(--surface-sunk); }
+.pd__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+/* --- Keterangan & tombol ------------------------------------------------- */
+/* Tanpa margin atas: badge jenis di atasnya sudah dilepas, jadi judulnya
+   yang membuka kolom ini dan harus rata dengan tepi atas fotonya.
+
+   Ukurannya sengaja diturunkan ke --fs-h3 (20px), separuh dari harga di
+   bawahnya: nama produk gaya marketplace itu panjang dan penuh kata kunci,
+   jadi kalau dipasang sebesar h1 bawaan ia menelan seluruh kolom. Yang harus
+   ditemukan mata lebih dulu adalah harganya. Tetap <h1> — yang berubah cuma
+   tampilannya, bukan urutan judulnya. */
+.pd__title {
+  margin-block: 0 var(--space-4);
+  font-size: var(--fs-h3); line-height: var(--lh-h3);
+}
+.pd__harga-baris {
+  display: flex; align-items: baseline; gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.pd__price {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--fs-h1);
+  /* Emas tua, bukan --gold-500. Ini satu-satunya tempat emas dipakai sebagai
+     warna teks (bandingkan aturan 1 di README), dan --gold-500 di atas latar
+     terang cuma punya rasio kontras ~2,1:1 — terlalu tipis untuk dibaca.
+     --gold-600 mencapai ~3:1, ambang WCAG AA untuk teks berukuran besar
+     seperti harga ini. */
+  color: var(--gold-600);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.pd__weight { font-size: var(--fs-sm); color: var(--ink-500); }
+
+/* Baris ukuran: satu produk satu berat, jadi cuma ada satu pilihan yang sudah
+   terpilih. Bentuknya tetap chip supaya jelas ini keterangan kemasannya. */
+/* Jarak atasnya dulu datang dari .pd__desc yang kini dilepas; tanpa ini
+   baris ukuran menempel ke harga. */
+.pd__opsi {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-block: var(--space-5) var(--space-6);
+}
+.pd__opsi-label { font-size: var(--fs-sm); color: var(--ink-500); }
+.pd__chip {
+  padding: var(--space-2) var(--space-4); border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); font-size: var(--fs-sm);
+}
+.pd__chip.is-active { border-color: var(--gold-500); background: var(--gold-100); font-weight: 600; }
+
+/* Stepper menyesuaikan isinya, kedua tombol berbagi sisa lebar sama rata. */
+.pd__buy {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 560px) {
+  .pd__buy { grid-template-columns: auto minmax(0, 1fr); }
+  .pd__buy .js-buy-now { grid-column: 1 / -1; }
+}
+.pd__stock {
+  display: flex; flex-wrap: wrap; align-items: center;
+  /* Stok di kiri, catatan ongkir didorong ke tepi kanan kolom supaya rata
+     dengan tombol di atasnya — susunan yang sama dipakai kaki kartu produk. */
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm); color: var(--ink-500);
+  margin-block: var(--space-4) var(--space-6);
+}
+/* Tiap keterangan jadi satu blok utuh. Tanpa ini keduanya menyusut supaya muat
+   satu baris, dan yang mengalah adalah isi di dalamnya: teks "Gratis ongkir"
+   turun ke baris berikutnya sementara ikon truknya tertinggal sendirian di
+   atas. Dengan flex-shrink: 0 masing-masing memakai lebar aslinya, dan kalau
+   tidak muat yang pindah baris adalah keterangannya secara utuh. */
+.pd__stock > span {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  flex-shrink: 0;
+}
+.pd__stock svg { width: 14px; height: 14px; flex-shrink: 0; }
+@media (max-width: 640px) { .pd__buy .btn { flex: 1; } }
+
+/* Keterangan kecil di bawah tombol: SKU, catatan rasa, petani, bagikan. */
+.pd__meta {
+  margin: 0; padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  display: grid; gap: var(--space-3); font-size: var(--fs-sm);
+}
+.pd__meta > div { display: flex; gap: var(--space-3); align-items: baseline; }
+.pd__meta dt { color: var(--ink-500); min-width: 110px; flex-shrink: 0; }
+.pd__meta dd { margin: 0; color: var(--ink-900); }
+.pd__meta a { text-decoration: underline; }
+.pd__bagikan dd { display: flex; gap: var(--space-2); }
+.pd__share {
+  width: 32px; height: 32px; border-radius: var(--r-full);
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); color: var(--ink-700); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pd__share:hover { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
+.pd__share svg { width: 15px; height: 15px; }
+
+/* --- Tab deskripsi / informasi / ulasan ---------------------------------- */
+/* Jarak bawahnya dulu diisi bagian profil petani yang berdiri sendiri. Sejak
+   ceritanya pindah ke dalam panel Deskripsi, bagian berikutnya menempel ke
+   paragraf terakhir — jadi jaraknya dikembalikan di sini. */
+.pd-tabs { padding-bottom: var(--space-16); }
+.pd-panel__judul { margin-block: var(--space-8) var(--space-3); }
+
+
+.pd-info { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; max-width: 640px; }
+.pd-info > div {
+  display: flex; gap: var(--space-4); justify-content: space-between;
+  padding-block: var(--space-4); border-bottom: 1px solid var(--border);
+}
+.pd-info dt { color: var(--ink-500); font-size: var(--fs-sm); }
+.pd-info dd { margin: 0; color: var(--ink-900); text-align: right; }
+
+/* --- Ulasan -------------------------------------------------------------
+   Ringkasan di kiri (rata-rata besar), sebaran bintang di kanannya, lalu
+   daftar ulasannya di bawah. */
+.rv {
+  display: grid; grid-template-columns: 1fr; gap: var(--space-8);
+  align-items: center;
+  background: var(--surface-sunk); border-radius: var(--r-md);
+  padding: var(--space-8); margin-bottom: var(--space-10);
+}
+@media (min-width: 769px) { .rv { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-12); } }
+.rv__summary { text-align: center; }
+.rv__stars { margin-block: var(--space-2); }
+
+/* Batang sebaran: satu baris per tingkat bintang. */
+.rv__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.rv__bars li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 28px; gap: var(--space-3); align-items: center; }
+.rv__bars-label { font-size: var(--fs-caption); color: var(--ink-500); }
+.rv__bars-num { font-size: var(--fs-caption); color: var(--ink-500); text-align: right; }
+.rv__bar { height: 8px; border-radius: var(--r-full); background: var(--border); overflow: hidden; }
+.rv__bar span { display: block; height: 100%; background: var(--gold-500); }
+
+.rv__bar-atas {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-6);
+}
+.rv__sort { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); color: var(--ink-500); }
+.rv__sort .pilih, .rv__sort .select { width: 190px; }
+
+.rv__item { padding-block: var(--space-6); border-top: 1px solid var(--border); }
+.rv__avatar { width: 40px; height: 40px; font-size: var(--fs-body); }
+.rv__verif {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font-size: var(--fs-caption); color: var(--success);
+}
+.rv__verif svg { width: 13px; height: 13px; }
+
+.rv__summary {
+  background: var(--surface-sunk); border-radius: var(--r-xl);
+  padding: var(--space-8); text-align: center;
+}
+.rv__avg {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--fs-display); line-height: 1; color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+}
+.rv__list { list-style: none; margin: 0; padding: 0; }
+.rv__item p { margin-top: var(--space-3); color: var(--ink-700); }
+.rv__item .stars svg { width: 14px; height: 14px; }
+.rv__head {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3);
+}
+.rv__head .rv__name { display: block; }
+.rv__name { font-weight: 600; color: var(--ink-900); }
+.rv__date { font-size: var(--fs-sm); color: var(--ink-500); margin-left: auto; }
+
+/* ==========================================================================
+   Latar belakang petani (§7.3 "Di Balik Produk Ini")
+   Aturan di bawah sebelumnya ada di css/pages/petani.css. Halaman profil
+   petani dihapus dan isinya pindah ke halaman detail produk, jadi gaya
+   kutipan dan kartu praktik bertani ikut pindah ke sini.
+   ========================================================================== */
+

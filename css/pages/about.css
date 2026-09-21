@@ -1,0 +1,162 @@
+/* ==========================================================================
+   NusaBrew — Tentang Kami
+   ========================================================================== */
+
+/* --- Hero: judul di atas, pita foto rata tepi di bawahnya ----------------- */
+.ab-hero { padding-top: var(--page-top); }
+/* Judul halaman memakai .t-display-xl (4,5rem) — satu setengah kali judul
+   bagian (.t-display, 3rem), jadi jelas terbaca sebagai tingkat di atasnya.
+   Bobotnya tetap 500 seperti judul lain, bukan 800 bawaan .t-display-xl:
+   yang membedakan cukup ukurannya, sama seperti judul hero beranda. */
+.ab-hero__title {
+  font-weight: 500;
+  margin-bottom: var(--space-8);
+}
+/* Rata tepi kiri-kanan layar, tanpa sudut membulat: fotonya melebar penuh
+   walaupun berada di dalam .container-nya sendiri. */
+.ab-hero__media {
+  margin: 0;
+  background: var(--surface-sunk);   /* warna dasar selagi foto dimuat */
+}
+.ab-hero__media img {
+  /* 8/3 — di antara 3/1 yang tadi terlalu pendek dan 5/2 yang terlalu tinggi.
+     Rasio tetap, bukan tinggi yang dihitung dari layar: gambarnya selalu
+     mengisi kotaknya persis, jadi tidak pernah ada sisa latar di bawahnya. */
+  width: 100%; aspect-ratio: 8 / 3; object-fit: cover;
+  /* Potong dari bawah, bukan dari atas: wajah petani ada di bagian atas foto. */
+  object-position: 50% 30%;
+}
+@media (max-width: 640px) { .ab-hero__media img { aspect-ratio: 16 / 9; } }
+
+
+/* Gambar di kiri, teks di kanan. align-items: stretch (bawaan grid, jadi tidak
+   ditulis) membuat kolom gambar setinggi kolom teks di sebelahnya; gambarnya
+   lalu mengisi kolom itu dengan object-fit: cover. */
+.ab-story__judul { margin-bottom: var(--space-6); }
+.ab-story { display: grid; grid-template-columns: 1fr; gap: var(--space-10); }
+@media (min-width: 901px) {
+  .ab-story { grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: var(--space-16); }
+}
+.ab-story__media { border-radius: var(--r-xl); overflow: hidden; }
+/* height: 100% mengambil tinggi dari kolomnya — tanpa aspect-ratio, supaya
+   tingginya benar-benar mengikuti teks, bukan lebar gambarnya. */
+.ab-story__media img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+  /* Ditumpuk: tanpa kolom yang menentukan tinggi, rasio tetap dipakai. */
+  .ab-story__media img { aspect-ratio: 4 / 3; }
+}
+.ab-story__teks p + p { margin-top: var(--space-4); }
+
+/* --- Cara kerja: teks kiri, kisi 2x2 kanan --------------------------------- */
+.ab-kerja { display: grid; grid-template-columns: 1fr; gap: var(--space-10); align-items: center; }
+@media (min-width: 901px) {
+  .ab-kerja { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-16); }
+}
+.ab-kerja__teks .section-head__aside { margin-top: var(--space-4); }
+
+/* Daftar bernomor tanpa penanda bawaan: nomornya digambar sendiri lewat
+   counter supaya bentuk dan warnanya ikut sistem, bukan bawaan peramban. */
+/* Tampilannya datang dari komponen .steps di components.css; di sini hanya
+   jaraknya ke paragraf pengantar di atasnya. */
+.ab-kerja__list { margin-top: var(--space-8); }
+
+.ab-kerja__grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4);
+  /* align-items: start — tanpa ini sel di baris yang sama ikut meninggi
+     mengikuti tetangganya yang digeser turun, dan latar --surface-sunk-nya
+     mengintip sebagai pita abu di bawah foto. */
+  align-items: start;
+}
+.ab-kerja__sel {
+  margin: 0; border-radius: var(--r-xl); overflow: hidden;
+  background: var(--surface-sunk);
+}
+.ab-kerja__sel img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+/* Kolom kanan digeser turun supaya kisinya tidak terbaca sebagai kotak kaku.
+   Dipakai transform, bukan margin: transform tidak ikut menghitung tinggi
+   baris, jadi jarak antar foto tetap sama persis di kedua kolom. Dengan margin,
+   baris yang ditinggikan oleh sel yang digeser membuat jarak di kolom sebelah
+   melar sendiri. */
+@media (min-width: 901px) {
+  .ab-kerja__sel:nth-child(even) { transform: translateY(var(--space-8)); }
+  /* Ruang di bawah untuk geseran itu, supaya tidak menabrak bagian berikutnya. */
+  .ab-kerja__grid { margin-bottom: var(--space-8); }
+}
+
+/* Strip statistik versi pendek: dipakai menempel di bawah bagian Tim, tanpa
+   judul sendiri, jadi kartunya tidak perlu setinggi yang di beranda. */
+/* Jaraknya sekarang datang dari bantalan .panel yang membungkusnya. */
+.stat-strip--ringkas .stat-cell { min-height: 0; }
+.stat-strip--ringkas .stat-card { padding: var(--space-5) var(--space-6); }
+.stat-strip--ringkas .stat-card__num {
+  font-size: var(--fs-h1); margin-bottom: var(--space-2);
+}
+.stat-strip--ringkas .stat-card__label { margin-bottom: var(--space-1); }
+.stat-strip--ringkas .stat-card__note { font-size: var(--fs-caption); }
+
+/* --- Tim -----------------------------------------------------------------
+   Deret potret digulir mendatar di kiri, teks + panah menetap di kanan. */
+.tim { display: grid; grid-template-columns: 1fr; gap: var(--space-8); align-items: center; }
+@media (min-width: 901px) {
+  .tim { grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr); gap: var(--space-12); }
+  /* Urutan kolom dibalik lewat CSS, bukan lewat markup: di layar sempit
+     judulnya tetap dibaca lebih dulu, sebelum deret potretnya. */
+  .tim__track { order: 1; }
+  .tim__intro { order: 2; }
+}
+.tim__intro .section-head__aside { margin-top: var(--space-4); }
+.tim__ctrl { margin-top: var(--space-8); }
+
+/* Lintasan digulir, bukan kisi: kartunya berlebar tetap, jadi menambah anggota
+   tidak pernah menyempitkan kartu yang sudah ada. */
+.tim__track {
+  display: flex; gap: var(--space-4);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* Bilah gulir disembunyikan — panah di sebelahnya yang jadi kendalinya. */
+  scrollbar-width: none;
+  padding-bottom: var(--space-1);
+}
+.tim__track::-webkit-scrollbar { display: none; }
+.tim__track:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; border-radius: var(--r-lg); }
+
+.tim-card {
+  position: relative; flex: 0 0 clamp(200px, 22vw, 260px);
+  scroll-snap-align: start;
+  border-radius: var(--r-xl); overflow: hidden;
+  background: var(--surface-sunk);
+}
+.tim-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Gradien dari bawah supaya nama tetap terbaca di atas potret apa pun. */
+.tim-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(var(--ink-900-rgb), 0.86) 0%,
+    rgba(var(--ink-900-rgb), 0.35) 34%, transparent 62%);
+}
+.tim-card__isi {
+  position: absolute; inset: auto 0 0 0; z-index: 1;
+  padding: var(--space-5);
+}
+.tim-card__peran {
+  display: block; font-size: var(--fs-caption);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--panel-muted); margin-bottom: var(--space-1);
+}
+.tim-card__nama { color: var(--panel-text); font-size: var(--fs-h3); }
+
+/* Lencana panah di pojok kanan atas, emas sebagai permukaan seperti CTA lain. */
+.tim-card__tanda {
+  position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1;
+  width: 36px; height: 36px; border-radius: var(--r-full);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold-500); color: var(--ink-900);
+}
+.tim-card__tanda svg { width: 16px; height: 16px; }
+
+/* Judul bagian Misi ditaruh di tengah, di atas tiga kartunya. */
+.misi-head { text-align: center; margin-bottom: var(--space-12); }
+
+.misi-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+@media (min-width: 769px) { .misi-grid { grid-template-columns: repeat(3, 1fr); } }
+

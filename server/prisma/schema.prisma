@@ -1,0 +1,374 @@
+// =============================================================================
+// NusaBrew — Skema Basis Data
+//
+// Diturunkan dari js/data.js (produk, petani, ulasan awal, opsi pengiriman) dan
+// js/storage.js (sesi, alamat, pesanan, ulasan) — bentuk objeknya dipertahankan
+// supaya modul halaman di js/*.js tidak perlu diubah saat pindah ke API.
+//
+// Empat aturan yang dipegang skema ini:
+//
+//   1. Id produk dan petani tetap slug ('kopi-gayo', 'ridwan'), bukan angka.
+//      Seluruh tautan ?id= , ?petani= , dan remah roti di situs memakainya.
+//   2. Uang selalu Int rupiah utuh. Tidak ada sen di rupiah, dan Float tidak
+//      pernah dipakai untuk uang.
+//   3. Baris pesanan adalah SALINAN, bukan sambungan ke produk. Harga yang
+//      berubah atau produk yang dihapus tidak boleh menulis ulang riwayat.
+//   4. Nilai enum di basis data ditulis persis seperti yang dipakai front-end
+//      ('belum-bayar'), lewat @map — jadi isi tabel terbaca sama dengan yang
+//      muncul di layar.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Sejak Prisma 7, URL koneksi tidak lagi ditulis di sini melainkan di
+// prisma.config.ts, dan aplikasi menyambung lewat driver adapter. Yang tersisa
+// di blok ini cuma jenis basis datanya.
+datasource db {
+  provider = "postgresql"
+}
+
+// --- Enum --------------------------------------------------------------------
+
+enum Role {
+  BUYER @map("buyer")
+  ADMIN @map("admin")
+}
+
+enum Kategori {
+  KOPI @map("kopi")
+  TEH  @map("teh")
+}
+
+enum Kelamin {
+  PRIA    @map("pria")
+  WANITA  @map("wanita")
+  LAINNYA @map("lainnya")
+}
+
+/// Jalur normal: belum-bayar → dikemas → dikirim → selesai.
+/// Dua jalur keluar: dibatalkan dan pengembalian.
+/// Catatan: 'dikirim' hanya bisa diberikan admin (atau tugas terjadwal) —
+/// di versi localStorage transisi itu tidak pernah ada, jadi pesanan mentok
+/// di 'dikemas' dan fitur ulasan tidak pernah bisa dijangkau.
+enum StatusPesanan {
+  BELUM_BAYAR  @map("belum-bayar")
+  DIKEMAS      @map("dikemas")
+  DIKIRIM      @map("dikirim")
+  SELESAI      @map("selesai")
+  DIBATALKAN   @map("dibatalkan")
+  PENGEMBALIAN @map("pengembalian")
+}
+
+enum MetodeBayar {
+  QRIS          @map("qris")
+  TRANSFER_BANK @map("transfer-bank")
+  KARTU_KREDIT  @map("kartu-kredit")
+  COD           @map("cod")
+}
+
+// --- Pengguna ----------------------------------------------------------------
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  nama         String
+  telepon      String?
+  lahir        DateTime? @db.Date
+  kelamin      Kelamin?
+  /// Jalur berkas, bukan data URL. Versi lama menyimpan seluruh foto di dalam
+  /// objek sesi di localStorage dan gampang melewati kuotanya.
+  fotoUrl      String?
+  role         Role      @default(BUYER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  alamat    Address[]
+  keranjang CartItem[]
+  pesanan   Order[]
+  ulasan    Review[]
+
+  @@map("users")
+}
+
+/// Tabel sesi milik connect-pg-simple. Bentuknya ditentukan pustaka itu, bukan
+/// kita — didaftarkan di sini supaya `prisma db push` tidak menganggapnya
+/// sebagai tabel liar dan menghapusnya.
+model Session {
+  sid    String   @id
+  /// @db.Json, bukan jsonb bawaan Prisma: connect-pg-simple membuat kolom ini
+  /// bertipe json, dan tabelnya harus sama persis dengan yang pustaka itu
+  /// harapkan.
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
+}
+
+// --- Katalog -----------------------------------------------------------------
+
+model Farmer {
+  id         String @id
+  /// Urutan tampil, mengikuti urutan aslinya di js/data.js.
+  ///
+  /// Bukan hiasan: beranda menampilkan EMPAT petani pertama, jadi urutan
+  /// menentukan siapa yang muncul di sana. Tanpa kolom ini, urutannya
+  /// bergantung pada urutan baris yang kebetulan dikembalikan Postgres — dan
+  /// itu berubah sendiri setelah tabelnya ditulis ulang.
+  urutan     Int    @default(0)
+  nama       String
+  foto       String
+  daerah     String
+  provinsi   String
+  sejakTahun Int
+  praktik    String
+  kutipan    String @db.Text
+  cerita     String @db.Text
+
+  praktikDetail FarmerPractice[]
+  produk        Product[]
+
+  @@map("farmers")
+}
+
+/// Kartu "cara bertani" di halaman detail produk. Tabel sendiri, bukan Json,
+/// supaya admin bisa menyuntingnya satu per satu lewat form biasa.
+model FarmerPractice {
+  id       Int    @id @default(autoincrement())
+  farmerId String
+  judul    String
+  teks     String @db.Text
+  urutan   Int    @default(0)
+
+  petani Farmer @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+
+  @@index([farmerId])
+  @@map("farmer_practices")
+}
+
+model Product {
+  id       String   @id
+  /// Urutan tampil, mengikuti urutan aslinya di js/data.js. Menentukan produk
+  /// mana yang muncul di deretan unggulan beranda, di "produk serupa", dan di
+  /// rekomendasi halaman keranjang — semuanya mengambil beberapa yang pertama.
+  urutan   Int      @default(0)
+  nama     String
+  kategori Kategori
+  /// 'Arabika', 'Teh Melati', ... Sengaja String, bukan enum: sidebar Belanja
+  /// menyusun daftar filternya sendiri dari data (getJenisList()), jadi jenis
+  /// baru cukup ditambah sebagai baris produk — tanpa migrasi.
+  jenis    String
+
+  harga Int
+  berat String
+
+  gambar     String
+  farmerId   String
+  asal       String
+  ketinggian String
+  proses     String
+  panen      String
+
+  stok     Int     @default(0)
+  terjual  Int     @default(0)
+  unggulan Boolean @default(false)
+
+  ringkas   String
+  deskripsi String   @db.Text
+  seduh     String   @db.Text
+  /// Catatan rasa. Array asli Postgres — cukup untuk daftar kata pendek yang
+  /// selalu dibaca utuh dan tidak pernah dicari sendiri.
+  catatan   String[]
+
+  /// Penghapusan lunak. Produk yang ditarik dari katalog tetap harus terbaca di
+  /// riwayat pesanan lama, jadi barisnya tidak pernah benar-benar dihapus.
+  aktif     Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  petani     Farmer      @relation(fields: [farmerId], references: [id])
+  keranjang  CartItem[]
+  ulasan     Review[]
+  barisOrder OrderItem[]
+
+  @@index([kategori, aktif])
+  @@index([farmerId])
+  @@index([urutan])
+  @@map("products")
+}
+
+/// Opsi pengiriman (hemat / reguler / ekspres). Tarif reguler adalah angka yang
+/// dipakai halaman keranjang untuk menebak ongkir sebelum checkout memilihnya
+/// per barang — satu sumber, jadi tebakan itu tidak pernah meleset.
+model ShippingOption {
+  id       String  @id
+  nama     String
+  estimasi String
+  tarif    Int
+  urutan   Int     @default(0)
+  aktif    Boolean @default(true)
+
+  @@map("shipping_options")
+}
+
+// --- Alamat & keranjang ------------------------------------------------------
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  nama      String
+  telepon   String
+  alamat    String   @db.Text
+  patokan   String?
+  kota      String
+  provinsi  String
+  kodepos   String
+  /// Tepat satu alamat per pengguna bernilai true. Postgres tidak bisa
+  /// memaksakan itu lewat @@unique biasa (butuh partial index), jadi aturannya
+  /// dijaga di lapisan aplikasi — sama seperti Alamat.update() sekarang.
+  utama     Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  qty       Int
+  /// Centang "ikut dibayar" di halaman keranjang. Hanya baris tercentang yang
+  /// masuk ke checkout dan yang dihitung di ringkasan.
+  pilih     Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produk Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Menambah produk yang sudah ada menaikkan qty, bukan membuat baris kedua —
+  /// dijamin basis data, bukan cuma oleh kode yang memanggilnya.
+  @@unique([userId, productId])
+  @@index([userId])
+  @@map("cart_items")
+}
+
+// --- Pesanan -----------------------------------------------------------------
+
+model Order {
+  id       String        @id
+  userId   String
+  status   StatusPesanan @default(BELUM_BAYAR)
+  tanggal  DateTime      @db.Date
+  subtotal Int
+  ongkir   Int
+  total    Int
+
+  pembayaran MetodeBayar
+  bank       String?
+  /// Tenggat bayar QRIS dan transfer bank. Lewat tenggat, pesanan dibatalkan
+  /// tugas terjadwal di server — bukan saat kebetulan ada klien yang membacanya.
+  batasBayar DateTime?
+  dibayar    DateTime?
+
+  alasanBatal   String?
+  alasanKembali String?
+
+  // --- Salinan alamat pengiriman ---
+  // Bukan relasi ke Address: menyunting alamat tidak boleh menulis ulang ke mana
+  // paket yang sudah terkirim dulu dialamatkan.
+  kirimNama     String
+  kirimEmail    String
+  kirimTelepon  String
+  kirimAlamat   String  @db.Text
+  kirimPatokan  String?
+  kirimKota     String
+  kirimProvinsi String
+  kirimKodepos  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User        @relation(fields: [userId], references: [id])
+  items  OrderItem[]
+  ulasan Review[]
+
+  @@index([userId, status])
+  /// Dipakai tugas terjadwal yang memburu pesanan lewat tenggat bayar.
+  @@index([status, batasBayar])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   String
+  /// Boleh null: produknya bisa dihapus permanen suatu saat, dan barisnya tetap
+  /// harus terbaca lengkap dari salinan di bawah.
+  productId String?
+
+  // --- Salinan saat dibeli ---
+  nama       String
+  harga      Int
+  qty        Int
+  gambar     String
+  petaniId   String?
+  petaniNama String
+
+  kirim         String
+  kirimEstimasi String
+  kirimTarif    Int
+
+  order  Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  produk Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+// --- Ulasan ------------------------------------------------------------------
+
+model Review {
+  id        String  @id @default(cuid())
+  productId String
+  /// null = ulasan bawaan katalog (ULASAN_AWAL), bukan dari pembelian nyata.
+  /// Halaman produk sudah memakai ada-tidaknya orderId untuk memutuskan lencana
+  /// "Pembeli terverifikasi", jadi ulasan seed tampil benar tanpa ubah kode.
+  orderId   String?
+  userId    String?
+
+  nama      String
+  rating    Int
+  teks      String   @db.Text
+  tanggal   DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  produk Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  order  Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  /// Satu produk dalam satu pesanan hanya boleh diulas sekali. Di Postgres dua
+  /// NULL dianggap berbeda, jadi aturan ini mengikat ulasan pembelian saja dan
+  /// membiarkan ulasan seed (orderId null) sebanyak apa pun.
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("reviews")
+}
+
+// --- Penghitung nomor pesanan ------------------------------------------------
+
+/// Nomor pesanan NB-xxxxx. Di versi localStorage nomornya dihitung klien dari
+/// pesanan miliknya sendiri (max + 1) — begitu ada dua pembeli, keduanya bisa
+/// mendapat nomor yang sama. Di sini nomornya diambil dengan satu UPDATE
+/// ... RETURNING atomik di dalam transaksi pembuatan pesanan.
+model Counter {
+  name  String @id
+  value Int
+
+  @@map("counters")
+}

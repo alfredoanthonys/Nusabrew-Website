@@ -1,0 +1,81 @@
+/* ==========================================================================
+   NusaBrew — Konfirmasi & Detail Pesanan (DESIGN.md §7.8)
+   ========================================================================== */
+
+.ok-hero {
+  text-align: center; padding-block: var(--page-top) var(--space-12);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+}
+.ok-hero__icon {
+  width: 88px; height: 88px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold-500); color: var(--ink-900); border-radius: var(--r-full);
+}
+.ok-hero__icon svg { width: 40px; height: 40px; stroke-width: 2.4; }
+.ok-hero p { color: var(--ink-500); max-width: 48ch; }
+.ok-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-top: var(--space-4); }
+
+.order-card {
+  background: var(--surface-card); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: var(--space-8);
+}
+.order-card + .order-card { margin-top: var(--space-6); }
+.order-card__head {
+  display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+.order-card h2 { font-size: var(--fs-h3); }
+/* Judul telanjang di dalam kartu — beda dari .order-card__head yang sudah
+   berpasangan dengan pil status dan punya jarak bawahnya sendiri. */
+.order-card__judul        { margin-bottom: var(--space-6); }
+.order-card__judul--rapat { margin-bottom: var(--space-4); }
+/* Rincian biaya yang menutup kartu konfirmasi, dipisah dari daftar barang. */
+.order-card__biaya { margin-top: var(--space-6); }
+/* Kartu terakhir sebelum footer. */
+.order-card--akhir { margin-bottom: var(--space-16); }
+/* Kartu pertama di dalam .split: jarak antar-kartu tidak berlaku di sini.
+   Ditulis dua kelas supaya menang atas .order-card + .order-card di atas. */
+.order-card.order-card--flush { margin-top: 0; }
+
+/* Nomor pesanan dan pil statusnya duduk sebaris di kepala halaman detail. */
+.order-judul { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+/* Blok pengiriman + rincian biaya di halaman detail pesanan. */
+.split--pesanan { margin-block: var(--space-6) var(--space-16); }
+
+.order-line {
+  display: grid; grid-template-columns: 64px 1fr auto;
+  gap: var(--space-4); align-items: center;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.order-line:last-child { border-bottom: none; }
+.order-line img { width: 64px; height: 64px; border-radius: var(--r-md); object-fit: cover; }
+.order-line__meta { font-size: var(--fs-sm); color: var(--ink-500); }
+/* Baris jenis pengiriman: ikon lalu teks. svg global-nya display:block dan
+   tanpa ukuran (base.css), jadi keduanya diatur di sini — kalau tidak, ikonnya
+   melar selebar kolom dan teksnya terdorong ke baris berikutnya. */
+.order-line__kirim { display: flex; align-items: center; gap: var(--space-2); }
+.order-line__kirim svg { width: 14px; height: 14px; flex-shrink: 0; }
+.order-line__price { font-weight: 600; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.order-line__act { grid-column: 1 / -1; }
+@media (min-width: 641px) { .order-line__act { grid-column: auto; } }
+
+.tracker-wrap { padding: var(--space-8) 0 var(--space-4); }
+
+/* Keterangan pengganti pelacak untuk pesanan yang keluar jalur (dibatalkan,
+   pengembalian). Di sini, bukan di profile.css: pelacaknya dirender
+   orders-ui.js dan dipakai halaman detail pesanan juga. */
+.order-luar {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--surface-sunk); border-radius: var(--r-md);
+  padding: var(--space-4); margin: 0; color: var(--ink-700);
+}
+.order-luar svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--ink-500); }
+
+.info-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+@media (min-width: 641px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+.info-grid dt { font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-500); margin-bottom: var(--space-1); }
+.info-grid dd { margin: 0; color: var(--ink-900); }
+/* Baris yang isinya panjang (alamat lengkap) memakai kedua kolom. */
+.info-grid__penuh { grid-column: 1 / -1; }

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   NusaBrew — Design Tokens
+   Satu-satunya tempat nilai warna, huruf, jarak, radius, bayangan, dan gerak
+   didefinisikan. Tidak ada berkas lain yang boleh menulis nilai mentah.
+   Acuan: DESIGN.md §2, §3, §4
+   ========================================================================== */
+
+:root {
+  /* --- Emas: warna PERMUKAAN, tidak pernah warna teks (DESIGN.md §1.1) --- */
+  --gold-100: #FBF1D4;
+  --gold-300: #E6C857;
+  --gold-500: #D4AA27;
+  --gold-600: #B88E12;
+  --gold-700: #A47C0F;
+
+  /* --- Ink: teks di permukaan terang --- */
+  --ink-900: #14100A;   /* judul        18,18:1 di --surface */
+  --ink-700: #4A382A;   /* teks isi     10,66:1 */
+  --ink-500: #6B5844;   /* meta          6,49:1 */
+  --ink-300: #9C8C7A;   /* placeholder   3,13:1 — nonaktif saja */
+
+  /* --- Permukaan terang --- */
+  --surface:       #FFFFFF;  /* latar halaman & navbar — putih */
+  --surface-card:  #FFFFFF;
+  --surface-sunk:  #F4F4F5;  /* pita bagian, isian form — abu netral, bukan krem */
+  --border:        #E6DCC8;
+  --border-strong: #D3C4A6;
+
+  /* --- Panel gelap espresso --- */
+  --panel:       #211A11;
+  --panel-soft:  #2C2317;
+  --panel-text:  #FDFAF3;  /* 16,51:1 di --panel */
+  --panel-muted: #C9BCA8;  /*  9,21:1 di --panel */
+  --panel-line:  rgba(253, 250, 243, 0.16);
+  --panel-hover: rgba(253, 250, 243, 0.08);  /* tombol sekunder di panel gelap */
+
+  /* --- Di atas foto ---------------------------------------------------
+     Teks yang duduk di atas hero dan pita full-bleed memakai putih murni,
+     bukan --panel-text: krem hangat itu dirancang untuk panel espresso yang
+     rata warnanya, dan di atas foto ia terbaca kotor. Tripletnya disediakan
+     supaya varian beralpha (garis CTA, keterangan) tidak menuliskan
+     255, 255, 255 lagi di berkas lain. */
+  --on-photo:     #FFFFFF;
+  --on-photo-rgb: 255, 255, 255;
+
+  /* Triplet --ink-900 (#14100A) untuk yang butuh alpha: scrim di atas foto
+     dan tirai modal. Warnanya sama, cuma bentuknya yang bisa diberi alpha. */
+  --ink-900-rgb: 20, 16, 10;
+
+  /* --- Semantik --- */
+  --success:    #4A7C59;
+  --success-bg: #EAF2EC;
+  --danger:     #B3261E;
+  --danger-bg:  #FBEAE9;
+  --star:       #E0A82E;
+  --danger-soft: #F09B95;  /* teks/ikon error di panel gelap & toast */
+
+  /* --- Huruf --- */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* --- Skala tipografi --- */
+  --fs-display-xl: 4.5rem;
+  --fs-display:    3rem;
+  --fs-h1:         2.5rem;
+  --fs-h2:         2rem;
+  --fs-h3:         1.25rem;
+  --fs-body-lg:    1.125rem;
+  --fs-body:       1rem;
+  --fs-sm:         0.875rem;
+  --fs-caption:    0.75rem;
+  --fs-micro:      0.6875rem;
+  --fs-btn:        0.9375rem;
+
+  --lh-display-xl: 1.02;
+  --lh-display:    1.08;
+  --lh-h1:         1.12;
+  --lh-h2:         1.2;
+  --lh-h3:         1.35;
+  --lh-body:       1.65;
+
+  --tr-display-xl: -0.03em;
+  --tr-display:    -0.025em;
+  --tr-h1:         -0.02em;
+  --tr-h2:         -0.015em;
+  --tr-h3:         -0.01em;
+
+  /* --- Jarak (basis 4px) --- */
+  --space-1: 4px;    --space-2: 8px;    --space-3: 12px;   --space-4: 16px;
+  --space-5: 20px;   --space-6: 24px;   --space-8: 32px;   --space-10: 40px;
+  --space-12: 48px;  --space-16: 64px;  --space-20: 80px;  --space-24: 96px;
+
+  /* --- Radius (marketplace-grade: Shopee/Tokopedia level) --- */
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-2xl:  20px;
+  --r-full: 999px;
+
+  /* --- Bayangan: berona cokelat, bukan hitam --- */
+  --shadow-sm: 0 1px 2px rgba(20, 16, 10, 0.06);
+  --shadow-md: 0 4px 16px rgba(20, 16, 10, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 16, 10, 0.14);
+
+  /* Cincin fokus isian form (DESIGN.md §6.18). Satu definisi: sebelumnya
+     ditulis ulang di layout.css dan components.css, dan dua salinan itu
+     bisa berjalan sendiri-sendiri saat salah satunya diubah. */
+  --ring-gold: 0 0 0 3px rgba(212, 170, 39, 0.2);
+
+  /* --- Gerak --- */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Tata letak --- */
+  --container:        1240px;
+  --container-narrow: 760px;
+  --gutter:           var(--space-6);
+  --header-h:         76px;
+  /* Jarak dari navbar ke komponen pertama sebuah halaman. Satu nilai untuk
+     semua halaman berkonten (Belanja, Tentang, Keranjang, Produk, dst.) supaya
+     bagian atasnya terasa seragam. Hero foto full-bleed tidak memakainya —
+     gambarnya memang harus menempel navbar. */
+  --page-top:         var(--space-8);
+  --section-gap:      var(--space-24);
+}
+
+/* Mobile: skala judul diturunkan, jarak dirapatkan (DESIGN.md §3.2, §4.1) */
+@media (max-width: 640px) {
+  :root {
+    --fs-display-xl: 2.75rem;
+    --fs-display:    2rem;
+    --fs-h1:         1.75rem;
+    --fs-h2:         1.5rem;
+    --gutter:        var(--space-4);
+    --header-h:      64px;
+    --section-gap:   var(--space-12);
+  }
+}

@@ -1,0 +1,256 @@
+/* Base & Container */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Navbar reuse */
+nav {
+  background-color: white;
+  padding: 20px 40px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+}
+
+.logo-text {
+  font-size: 28px;
+  font-weight: 600;
+  color: #000;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+}
+
+.profile-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #d4aa27;
+}
+
+/* Checkout Section */
+.checkout-section {
+  margin: 40px auto;
+  background-color: #fff5e1;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  color: #333;
+}
+
+.checkout-section h1 {
+  font-size: 2.5rem;
+  color: #b88e12;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Order form layout */
+.order-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Left side form inputs */
+.form-left {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Fieldset styling */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #b88e12;
+  margin-bottom: 15px;
+}
+
+/* Form labels and inputs */
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="month"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #d4aa27;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="month"]:focus {
+  border-color: #b88e12;
+  outline: none;
+}
+
+/* Payment method radios */
+fieldset label input[type="radio"] {
+  margin-right: 10px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Credit card detail inputs only show if credit card selected - can be enhanced with JS */
+.credit-card-details {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.credit-card-details label {
+  flex-basis: 100%;
+  margin-bottom: 6px;
+}
+
+.credit-card-details input[type="text"],
+.credit-card-details input[type="month"] {
+  flex-grow: 1;
+  max-width: 300px;
+}
+
+/* Order Summary Box */
+.order-summary {
+  flex: 1;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+  font-weight: 600;
+  color: #444;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-left: 2rem;
+}
+
+.order-summary h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #b88e12;
+  text-align: center;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+hr {
+  border: none;
+  border-top: 1.5px solid #eee;
+  margin: 10px 0;
+}
+
+.summary-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+/* Button */
+.btn.checkout-btn {
+  padding: 14px 28px;
+  background-color: #d4aa27;
+  color: white;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn.checkout-btn:hover {
+  background-color: #b88e12;
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .order-form {
+    flex-direction: column;
+  }
+
+  .form-left,
+  .order-summary {
+    flex: 1 1 100%;
+  }
+
+  .credit-card-details {
+    flex-direction: column;
+  }
+}
