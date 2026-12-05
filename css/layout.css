@@ -283,7 +283,9 @@ main { min-height: 50vh; }
    menu: cukup Masuk yang tampil, karena halaman masuk sendiri sudah menautkan
    pendaftaran di bawah formulirnya. */
 @media (max-width: 640px) {
-  .nav__sep, .nav__auth--daftar { display: none; }
+  /* Diawali .nav__actions supaya mengalahkan .btn { display: inline-flex } di
+     components.css, yang dimuat sesudah berkas ini dengan bobot yang sama. */
+  .nav__actions .nav__sep, .nav__actions .nav__auth--daftar { display: none; }
 }
 
 /* ==========================================================================

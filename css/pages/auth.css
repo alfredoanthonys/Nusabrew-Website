@@ -49,6 +49,24 @@
 .auth-form__alt { margin-top: var(--space-6); text-align: center; font-size: var(--fs-sm); color: var(--ink-500); }
 .auth-form__alt a { color: var(--ink-900); font-weight: 600; text-decoration: underline; }
 
+/* Kotak akun demo di bawah formulir masuk. Tombolnya mengisi email dan sandi,
+   bukan langsung masuk — penilai tetap melihat alurnya berjalan. */
+.auth-demo {
+  margin-top: var(--space-5); padding: var(--space-4);
+  border: 1px dashed var(--border-strong); border-radius: 12px;
+  background: var(--surface-sunk); font-size: var(--fs-caption);
+}
+.auth-demo__judul { color: var(--ink-500); margin-bottom: var(--space-2); }
+.auth-demo__akun {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+  width: 100%; padding: var(--space-2) var(--space-3); border-radius: 8px;
+  background: none; border: 0; cursor: pointer; text-align: left; color: var(--ink-900);
+  font: inherit;
+}
+.auth-demo__akun:hover, .auth-demo__akun:focus-visible { background: var(--surface-card); }
+.auth-demo__akun span { font-weight: 600; }
+.auth-demo__akun code { color: var(--ink-700); font-size: var(--fs-caption); }
+
 /* Baris "ingat saya" dan tautan bantuan, sebaris di kanan-kiri. */
 .auth-form__bar {
   display: flex; align-items: center; justify-content: space-between;

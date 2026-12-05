@@ -59,6 +59,10 @@ const NB = {
 
   isStaticMode: false,
 
+  /** Alamat versi lengkap (server + basis data) di Render. Ganti di sini saja
+   *  kalau Render memberi nama lain. Dipakai banner mode demo di ui.js. */
+  URL_LIVE: 'https://nusabrew.onrender.com',
+
   async _muat() {
     let d;
     try {
@@ -71,12 +75,17 @@ const NB = {
         if (fallbackRes.ok) {
           d = await fallbackRes.json();
           this.isStaticMode = true;
-          d.keranjang = Storage.get('nusabrew.demo_keranjang', []);
-          d.alamat = Storage.get('nusabrew.demo_alamat', [
+          /* Sama seperti server: pengunjung datang sebagai tamu, dan keranjang,
+             alamat, serta pesanan milik masing-masing akun. Tidak ada yang
+             dimasukkan otomatis — masuk lewat halaman Masuk dengan akun demo. */
+          d.user = DemoLokal.sesiSah();
+          Session.terapkan(d.user);   /* buang sesi lama yang akunnya tidak ada */
+          d.keranjang = DemoLokal.baca('keranjang', []);
+          d.alamat = DemoLokal.baca('alamat', d.user ? [
             {
               id: 'demo-addr-1',
-              nama: 'Budi Santoso',
-              telepon: '08123456789',
+              nama: d.user.nama || 'Budi Santoso',
+              telepon: d.user.telepon || '08123456789',
               alamat: 'Jl. Melati No. 12, RT 01 / RW 04',
               patokan: 'Pagar hitam depan pos satpam',
               kota: 'Jakarta Selatan',
@@ -84,16 +93,8 @@ const NB = {
               kodepos: '12190',
               utama: true
             }
-          ]);
-          d.pesanan = Storage.get('nusabrew.demo_pesanan', []);
-          if (!Session.get()) {
-            Session.simpan({
-              id: 'demo-buyer',
-              nama: 'Tamu / Reviewer Portofolio',
-              email: 'portfolio@nusabrew.id',
-              role: 'buyer'
-            });
-          }
+          ] : []);
+          d.pesanan = DemoLokal.baca('pesanan', []);
         } else {
           throw e;
         }
@@ -126,9 +127,7 @@ const NB = {
 
     /* Sesi ikut datang di jawaban yang sama, jadi tidak perlu permintaan
        /auth/me terpisah — dan header tidak perlu digambar dua kali. */
-    if (!this.isStaticMode) {
-      Session.terapkan(d.user || null);
-    }
+    Session.terapkan(d.user || null);
 
     this.siap = true;
     return true;
@@ -152,7 +151,7 @@ const NB = {
 
     if (this.isStaticMode) {
       // Dalam mode statis tanpa server, simpan langsung ke localStorage demo
-      Storage.set('nusabrew.demo_' + kunci, this.data[kunci]);
+      DemoLokal.simpan(kunci, this.data[kunci]);
       return { [kunci]: this.data[kunci] };
     }
 

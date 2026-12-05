@@ -1,0 +1,26 @@
+# Render Blueprint — satu web service yang menyajikan API dan seluruh situs.
+# Render: New > Blueprint > pilih repo ini. DATABASE_URL dan DIRECT_URL
+# ditanyakan saat membuat (salin dari server/.env.neon-backup); SESSION_SECRET
+# dibuatkan Render sendiri.
+#
+# Perintahnya memakai `cd server`, bukan rootDir, karena server juga
+# menyajikan HTML/CSS/JS di folder induk (AKAR_SITUS di server/src/lib/config.ts).
+services:
+  - type: web
+    name: nusabrew
+    runtime: node
+    plan: free
+    region: virginia          # dekat dengan basis data Neon di us-east
+    buildCommand: cd server && npm install --include=dev && npm run build
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false

@@ -68,6 +68,12 @@ const API = {
     try { isi = await res.json(); } catch { /* tanggapan tanpa badan JSON */ }
 
     if (!res.ok) {
+      /* Server kita selalu menjawab galat dalam JSON. 404/405 tanpa badan JSON
+         berarti yang menjawab hosting statis (GitHub Pages menolak POST dengan
+         405), bukan API — diperlakukan sama dengan server tidak terjangkau. */
+      if (isi === null && (res.status === 404 || res.status === 405 || res.status === 501)) {
+        throw new ApiError('Tidak bisa menghubungi server. Periksa koneksimu, ya.', 0);
+      }
       throw new ApiError(
         (isi && isi.error) || 'Ada yang bermasalah. Coba lagi sebentar lagi.',
         res.status,

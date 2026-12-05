@@ -74,6 +74,16 @@ document.addEventListener('DOMContentLoaded', () => {
     Toast.error('Pemulihan kata sandi belum tersedia di proyek demo ini.');
   });
 
+  /* Kotak akun demo: mengisi formulir, pengunjung yang menekan Masuk. */
+  document.querySelectorAll('.js-isi-demo').forEach(btn => btn.addEventListener('click', () => {
+    const f = document.getElementById('login-form');
+    f.elements.email.value = btn.dataset.email;
+    f.elements.sandi.value = btn.dataset.sandi;
+    f.elements.email.dispatchEvent(new Event('input', { bubbles: true }));
+    f.elements.sandi.dispatchEvent(new Event('input', { bubbles: true }));
+    f.querySelector('button[type="submit"]').focus();
+  }));
+
   /* "Ingat saya" mengisi ulang email pada kunjungan berikutnya. Kata sandinya
      tidak pernah disimpan. */
   const $ingat = document.getElementById('ingat');

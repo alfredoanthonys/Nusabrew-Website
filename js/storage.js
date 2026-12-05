@@ -60,6 +60,89 @@ const Storage = {
    yang sungguhan ke server di awal tiap halaman dan menimpanya lewat
    terapkan(); menyunting salinannya di localStorage tidak membuat siapa pun
    jadi masuk. */
+/* --- Pengganti server saat situs di-host statis ----------------------------
+   Di GitHub Pages tidak ada API. Supaya alurnya tetap sama dengan aplikasi
+   sungguhan, aturan server untuk akun ditiru di sini: hanya akun yang ada
+   yang bisa masuk, sandi yang salah ditolak dengan kalimat yang sama, email
+   yang sudah terdaftar tidak bisa didaftarkan lagi, dan keranjang, alamat,
+   serta pesanan disimpan per akun. Akun demo sama dengan isi seed server. */
+const DemoLokal = {
+  AKUN_SEED: [
+    { id: 'demo-pembeli', nama: 'Pedro Wijaya',   email: 'buyer@nusabrew.id', telepon: '081234567890', sandi: 'demo1234',  role: 'buyer' },
+    { id: 'demo-admin',   nama: 'Admin NusaBrew', email: 'admin@nusabrew.id', telepon: '',             sandi: 'admin1234', role: 'admin' }
+  ],
+  KUNCI_AKUN: 'nusabrew.demo_akun',
+
+  /** Akun hasil pendaftaran di peramban ini. Sandinya disimpan sebagai hash. */
+  terdaftar() { return Storage.get(this.KUNCI_AKUN, []); },
+
+  async hash(teks) {
+    if (!(window.crypto && crypto.subtle)) return 'plain:' + teks;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nusabrew:' + teks));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  },
+
+  wire(a) {
+    return { id: a.id, nama: a.nama, email: a.email, telepon: a.telepon || '',
+             lahir: a.lahir || '', kelamin: a.kelamin || '', foto: a.foto || '', role: a.role };
+  },
+
+  cariEmail(email) {
+    const e = String(email || '').trim().toLowerCase();
+    return this.AKUN_SEED.find(a => a.email === e)
+        || this.terdaftar().find(a => a.email === e) || null;
+  },
+
+  /** Sesi tersimpan hanya diakui kalau akunnya memang ada. */
+  sesiSah() {
+    const u = Session.get();
+    if (!u) return null;
+    const ada = this.AKUN_SEED.some(a => a.id === u.id) || this.terdaftar().some(a => a.id === u.id);
+    return ada ? u : null;
+  },
+
+  async masuk(email, sandi) {
+    const akun = this.cariEmail(email);
+    const cocok = akun && (akun.sandiHash
+      ? akun.sandiHash === await this.hash(sandi)
+      : akun.sandi === sandi);
+    if (!cocok) throw new ApiError('Email atau kata sandi salah.', 401);
+    return this.wire({ ...akun, ...(Storage.get('nusabrew.demo_profil.' + akun.id, {})) });
+  },
+
+  async daftar(data) {
+    if (this.cariEmail(data.email)) {
+      throw new ApiError('Email ini sudah terdaftar.', 409,
+        { email: 'Email ini sudah terdaftar. Coba masuk saja.' });
+    }
+    const akun = {
+      id: 'demo-user-' + Date.now(),
+      nama: data.nama || 'Pengguna Baru',
+      email: String(data.email).trim().toLowerCase(),
+      telepon: data.telepon || '',
+      sandiHash: await this.hash(data.sandi),
+      role: 'buyer'
+    };
+    Storage.set(this.KUNCI_AKUN, [...this.terdaftar(), akun]);
+    return this.wire(akun);
+  },
+
+  /** Perubahan profil disimpan per akun supaya tetap ada setelah masuk lagi. */
+  simpanProfil(user) {
+    if (user && user.id) Storage.set('nusabrew.demo_profil.' + user.id, user);
+  },
+
+  /** Data milik akun yang sedang masuk. Tamu tidak punya apa-apa. */
+  baca(kunci, cadangan) {
+    const u = Session.get();
+    return u ? Storage.get(`nusabrew.demo_${kunci}.${u.id}`, cadangan) : [];
+  },
+  simpan(kunci, nilai) {
+    const u = Session.get();
+    if (u) Storage.set(`nusabrew.demo_${kunci}.${u.id}`, nilai);
+  }
+};
+
 const Session = {
   /** Salinan lokal — sinkron, jadi bisa dipanggil dari mana saja saat menggambar. */
   get() { return Storage.get(NB_KEYS.user, null); },
@@ -90,12 +173,7 @@ const Session = {
       user = res.user;
     } catch (e) {
       if (NB.isStaticMode || e.status === 0) {
-        user = {
-          id: 'demo-user',
-          nama: (email && email.split('@')[0]) || 'Pengguna Demo',
-          email: email || 'demo@nusabrew.id',
-          role: email && email.includes('admin') ? 'admin' : 'buyer'
-        };
+        user = await DemoLokal.masuk(email, sandi);
       } else {
         throw e;
       }
@@ -115,12 +193,7 @@ const Session = {
       user = res.user;
     } catch (e) {
       if (NB.isStaticMode || e.status === 0) {
-        user = {
-          id: 'demo-user-' + Date.now(),
-          nama: data.nama || 'Pengguna Baru',
-          email: data.email,
-          role: 'buyer'
-        };
+        user = await DemoLokal.daftar(data);
       } else {
         throw e;
       }
@@ -157,6 +230,7 @@ const Session = {
     } catch (e) {
       if (NB.isStaticMode || e.status === 0) {
         user = { ...(this.get() || {}), ...patch };
+        DemoLokal.simpanProfil(user);
       } else {
         throw e;
       }
@@ -276,7 +350,7 @@ const Orders = {
         if (jalur === 'bayar') target.status = 'dikemas';
         else if (jalur === 'batal') target.status = 'dibatalkan';
         else if (jalur === 'terima') target.status = 'selesai';
-        Storage.set('nusabrew.demo_pesanan', NB.data.pesanan);
+        DemoLokal.simpan('pesanan', NB.data.pesanan);
         NB.umumkan('pesanan');
         return target;
       }
@@ -323,9 +397,9 @@ const Orders = {
         total
       };
       NB.data.pesanan = [pesanan, ...NB.data.pesanan];
-      Storage.set('nusabrew.demo_pesanan', NB.data.pesanan);
+      DemoLokal.simpan('pesanan', NB.data.pesanan);
       NB.data.keranjang = NB.data.keranjang.filter(i => !i.pilih);
-      Storage.set('nusabrew.demo_keranjang', NB.data.keranjang);
+      DemoLokal.simpan('keranjang', NB.data.keranjang);
       NB.umumkan('pesanan');
       NB.umumkan('keranjang');
       return pesanan;

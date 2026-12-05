@@ -1205,3 +1205,20 @@ legend {
   .nf-links { flex-direction: column; align-self: stretch; width: 100%; }
   .nf-links .btn { width: 100%; }
 }
+
+/* --- Banner mode demo (GitHub Pages, tanpa server) ------------------------ */
+.demo-banner {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--panel); color: var(--panel-text);
+  font-size: var(--fs-caption); line-height: 1.5; text-align: center;
+}
+.demo-banner__teks { margin: 0; }
+.demo-banner a { color: var(--gold-300); font-weight: 600; text-decoration: underline; margin-inline: var(--space-1); }
+.demo-banner__catatan { color: var(--panel-muted); }
+.demo-banner__tutup {
+  flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: none; color: var(--panel-muted); font-size: 1.125rem; cursor: pointer;
+}
+.demo-banner__tutup:hover, .demo-banner__tutup:focus-visible { background: var(--panel-hover); color: var(--panel-text); }
+@media (max-width: 640px) { .demo-banner__catatan { display: block; } }
