@@ -76,7 +76,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       <span class="tm__face-role">${esc(t.peran)}</span>
     </button>`).join('');
 
-  function tampilkan(i) {
+  /* Pergantian testimoni: kutipannya bergeser masuk dari arah yang dituju
+     sambil memudar. Di ponsel hanya satu potret yang tampil, jadi potret itu
+     ikut bergeser; di desktop deretan potretnya diam, cukup warnanya yang
+     berpindah. Dilewati kalau pengunjung meminta gerakan dikurangi. */
+  const gerakDikurangi = matchMedia('(prefers-reduced-motion: reduce)');
+  const satuPotret = matchMedia('(max-width: 640px)');
+  function animasikan(el, arah) {
+    if (!el || gerakDikurangi.matches || !el.animate) return;
+    el.animate(
+      [{ opacity: 0, transform: `translateX(${arah * 16}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 320, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }
+    );
+  }
+
+  function tampilkan(i, arah = 0) {
     aktif = (i + TESTIMONI.length) % TESTIMONI.length;
     const t = TESTIMONI[aktif];
     quote.textContent = `"${t.teks}"`;
@@ -86,12 +100,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       f.classList.toggle('is-active', on);
       f.setAttribute('aria-current', on ? 'true' : 'false');
     });
+    if (arah) {
+      animasikan(quote, arah);
+      if (satuPotret.matches) animasikan(faces.querySelector('.tm__face.is-active'), arah);
+    }
   }
-  prev.addEventListener('click', () => tampilkan(aktif - 1));
-  next.addEventListener('click', () => tampilkan(aktif + 1));
+  prev.addEventListener('click', () => tampilkan(aktif - 1, -1));
+  next.addEventListener('click', () => tampilkan(aktif + 1, 1));
   faces.addEventListener('click', e => {
     const f = e.target.closest('.tm__face');
-    if (f) tampilkan(Number(f.dataset.i));
+    const ke = f ? Number(f.dataset.i) : aktif;
+    if (ke !== aktif) tampilkan(ke, Math.sign(ke - aktif));
   });
   tampilkan(0);
 });
