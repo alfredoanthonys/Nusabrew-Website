@@ -75,10 +75,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `
       <h2 class="order-card__judul">Scan Kode QRIS</h2>
       <div class="bayar-qr">
-        <img class="bayar-qr__kode" src="assets/pembayaran/qris-kode.png?v=271"
+        <img class="bayar-qr__kode" src="assets/pembayaran/qris-kode.png?v=272"
           alt="Kode QRIS untuk pembayaran pesanan ${esc(pesanan.id)}" width="320" height="320">
         <span class="bayar-qr__logo">
-          <img src="assets/pembayaran/qris.svg?v=271" alt="QRIS">
+          <img src="assets/pembayaran/qris.svg?v=272" alt="QRIS">
         </span>
       </div>
       <ol class="bayar-cara">

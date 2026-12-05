@@ -59,6 +59,18 @@
 .site-footer .btn--secondary { border-color: var(--panel-line); color: var(--panel-text); }
 .panel .btn--secondary:hover { background: var(--panel-hover); color: var(--panel-text); }
 
+/* Layar sentuh tidak punya hover, jadi tombol bergaris di sana tampil seperti
+   saat disentuh kursor di desktop: terisi, bukan cuma garis. --primary sudah
+   terisi dari awal dan tidak diubah. */
+@media (hover: none) {
+  .btn--secondary { background: var(--gold-100); }
+  .btn--ghost     { background: var(--surface-sunk); color: var(--ink-900); }
+  .btn--danger    { background: var(--danger-bg); }
+  .btn--gold      { background: var(--gold-500); color: var(--ink-900); }
+  .panel .btn--secondary,
+  .site-footer .btn--secondary { background: var(--panel-hover); }
+}
+
 /* --- 6.4 Tombol CTA: panah bundar DI DALAM pil (DESIGN.md §6.4) ----------- */
 /* Bergaris saja saat diam, baru terisi emas saat disentuh kursor.
    --cta-line mengatur warna garis pil saja; lingkaran panah punya warnanya

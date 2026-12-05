@@ -18,14 +18,21 @@ const Validator = {
     }
     box.innerHTML = `${icon('alert')}<span>${esc(pesan)}</span>`;
     box.classList.add('is-visible');
-    input.setAttribute('aria-describedby', box.id);
+    /* Catatan bantuan (.field__hint) tetap dibacakan bersama pesan galatnya. */
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+    if (!ids.includes(box.id)) input.setAttribute('aria-describedby', [...ids, box.id].join(' '));
   },
 
   bersih(input) {
     input.removeAttribute('aria-invalid');
     const wrap = input.closest('.field') || input.parentElement;
     const box = wrap.querySelector('.field__error');
-    if (box) box.classList.remove('is-visible');
+    if (box) {
+      box.classList.remove('is-visible');
+      const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(i => i && i !== box.id);
+      if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+      else input.removeAttribute('aria-describedby');
+    }
   },
 
   /* --- Aturan --- */

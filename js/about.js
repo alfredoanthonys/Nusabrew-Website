@@ -15,16 +15,16 @@ const MISI = [
    larik yang sama, jadi urutan dan jumlahnya tidak mungkin berbeda. */
 const KERJA = [
   { judul: 'Memilih Mitra',      teks: 'Kami mendatangi kebunnya, bukan menunggu sampel dikirim.',
-    foto: 'assets/kebun/petani-kunjungan-kebun.jpg?v=271',
+    foto: 'assets/kebun/petani-kunjungan-kebun.jpg?v=272',
     alt:  'Dua petani berbincang di sela pohon kopi saat kunjungan kebun' },
   { judul: 'Mengawasi Panen',    teks: 'Hanya buah matang yang dipetik, satu per satu dengan tangan.',
-    foto: 'assets/kebun/petik-ceri-kopi.jpg?v=271',
+    foto: 'assets/kebun/petik-ceri-kopi.jpg?v=272',
     alt:  'Tangan petani memetik ceri kopi merah ke dalam ember panen' },
   { judul: 'Menjaga Pascapanen', teks: 'Penyortiran dan penjemuran dilakukan di kebun sendiri.',
-    foto: 'assets/kebun/sortir-ceri-kopi.jpg?v=271',
+    foto: 'assets/kebun/sortir-ceri-kopi.jpg?v=272',
     alt:  'Petani menyortir ceri kopi hasil panen sebelum diolah' },
   { judul: 'Mencicipi Tiap Lot', teks: 'Tidak ada lot yang masuk katalog sebelum dicicipi.',
-    foto: 'assets/kebun/cicip-lot-kopi.jpg?v=271',
+    foto: 'assets/kebun/cicip-lot-kopi.jpg?v=272',
     alt:  'Penyeduh mencicipi contoh kopi dari deretan mangkuk cupping' }
 ];
 

@@ -17,19 +17,19 @@
    petani-kopi-toraja.jpg tampil di kartu petani seluruh situs tanpa pernah
    disebut satu kali pun di dalam repo bagian depan. */
 const UNTUNG = [
-  { foto: 'assets/kebun/pohon-kopi-ceri-merah.jpg?v=271',
+  { foto: 'assets/kebun/pohon-kopi-ceri-merah.jpg?v=272',
     alt: 'Pohon kopi yang dahannya penuh ceri merah siap petik',
     judul: 'Tentukan Harga Sendiri',
     teks: 'Kamu yang menetapkan harga produkmu, bukan pengepul. Kami hanya mengambil biaya operasional platform.' },
-  { foto: 'assets/kebun/bukit-teh-berkabut.jpg?v=271',
+  { foto: 'assets/kebun/bukit-teh-berkabut.jpg?v=272',
     alt: 'Perbukitan kebun teh yang memanjang sampai hilang di kabut',
     judul: 'Akses Pasar Nasional',
     teks: 'Produkmu bisa dibeli dari seluruh Indonesia, bukan cuma pasar di sekitar kebun.' },
-  { foto: 'assets/kebun/mitra-pemetik-teh.jpg?v=271',
+  { foto: 'assets/kebun/mitra-pemetik-teh.jpg?v=272',
     alt: 'Pemetik teh bercaping berdiri di antara semak sambil membawa keranjang anyaman',
     judul: 'Nama & Ceritamu Tampil',
     teks: 'Setiap produk membawa nama, daerah, dan cerita kebunmu, jadi pembeli tahu siapa yang menanam.' },
-  { foto: 'assets/kebun/mitra-barisan-teh.jpg?v=271',
+  { foto: 'assets/kebun/mitra-barisan-teh.jpg?v=272',
     alt: 'Barisan semak teh yang dipangkas rapi menutupi lereng',
     judul: 'Didampingi Tim Kami',
     teks: 'Kami bantu foto produk, penulisan deskripsi, dan saran pengemasan supaya siap dijual online.' }

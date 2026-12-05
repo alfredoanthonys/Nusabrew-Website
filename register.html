@@ -8,16 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=271">
-  <link rel="stylesheet" href="css/base.css?v=271">
-  <link rel="stylesheet" href="css/layout.css?v=271">
-  <link rel="stylesheet" href="css/components.css?v=271">
-  <link rel="stylesheet" href="css/pages/auth.css?v=271">
+  <link rel="stylesheet" href="css/tokens.css?v=272">
+  <link rel="stylesheet" href="css/base.css?v=272">
+  <link rel="stylesheet" href="css/layout.css?v=272">
+  <link rel="stylesheet" href="css/components.css?v=272">
+  <link rel="stylesheet" href="css/pages/auth.css?v=272">
 </head>
 <body>
   <main class="auth-split">
     <aside class="auth-split__media">
-      <img src="assets/kebun/auth-kebun-teh-lereng.jpg?v=271" alt="" width="2240" height="3360">
+      <img src="assets/kebun/auth-kebun-teh-lereng.jpg?v=272" alt="" width="2240" height="3360">
       <blockquote class="auth-split__kutipan">Setiap cangkir punya nama petani di belakangnya.
         <span>Kebun teh di lereng Wonosobo, Jawa Tengah.</span></blockquote>
     </aside>
@@ -37,31 +37,39 @@
           <div class="field">
             <label class="sr-only" for="telepon">Nomor Telepon <span class="req">*</span></label>
             <input class="input" type="tel" id="telepon" name="telepon" autocomplete="tel"
-              placeholder="Nomor telepon" data-rules="wajib|telepon">
+              placeholder="Nomor telepon" data-rules="wajib|telepon"
+              aria-describedby="telepon-hint">
+            <p class="field__hint" id="telepon-hint">Contoh: 0812 3456 7890</p>
           </div>
           <div class="field">
             <label class="sr-only" for="email">Email <span class="req">*</span></label>
             <input class="input" type="email" id="email" name="email" autocomplete="email"
-              placeholder="Email" data-rules="wajib|email">
+              placeholder="Email" data-rules="wajib|email"
+              aria-describedby="email-hint">
+            <p class="field__hint" id="email-hint">Contoh: nama@gmail.com</p>
           </div>
           <div class="field">
             <label class="sr-only" for="sandi">Kata Sandi <span class="req">*</span></label>
             <div class="input-group">
               <input class="input" type="password" id="sandi" name="sandi"
-                autocomplete="new-password" placeholder="Kata sandi" data-rules="wajib|sandi">
+                autocomplete="new-password" placeholder="Kata sandi" data-rules="wajib|sandi"
+                aria-describedby="sandi-hint">
               <button type="button" class="input-group__btn js-toggle-pw" data-for="sandi"
                 aria-label="Tampilkan kata sandi"></button>
             </div>
             <div class="pw-meter" id="pw-meter" data-level="0" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
+            <p class="field__hint" id="sandi-hint">Minimal 8 karakter.</p>
             <p class="pw-label" id="pw-label"></p>
           </div>
           <div class="field">
             <label class="sr-only" for="konfirmasi">Ulangi Sandi <span class="req">*</span></label>
             <input class="input" type="password" id="konfirmasi" name="konfirmasi"
               autocomplete="new-password" placeholder="Ulangi kata sandi"
-              data-rules="wajib" data-match="sandi">
+              data-rules="wajib" data-match="sandi"
+              aria-describedby="konfirmasi-hint">
+            <p class="field__hint" id="konfirmasi-hint">Ketik ulang kata sandi yang sama.</p>
           </div>
           <button class="btn btn--primary btn--lg btn--block" type="submit">Daftar</button>
         </form>
@@ -76,13 +84,13 @@
     </div>
   </main>
 
-  <script src="js/data.js?v=271"></script>
-  <script src="js/api.js?v=271"></script>
-  <script src="js/store.js?v=271"></script>
-  <script src="js/storage.js?v=271"></script>
-  <script src="js/cart.js?v=271"></script>
-  <script src="js/ui.js?v=271"></script>
-  <script src="js/forms.js?v=271"></script>
-  <script src="js/auth.js?v=271"></script>
+  <script src="js/data.js?v=272"></script>
+  <script src="js/api.js?v=272"></script>
+  <script src="js/store.js?v=272"></script>
+  <script src="js/storage.js?v=272"></script>
+  <script src="js/cart.js?v=272"></script>
+  <script src="js/ui.js?v=272"></script>
+  <script src="js/forms.js?v=272"></script>
+  <script src="js/auth.js?v=272"></script>
 </body>
 </html>
