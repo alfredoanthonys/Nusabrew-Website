@@ -10,7 +10,7 @@ services:
     name: nusabrew
     runtime: node
     plan: free
-    region: virginia          # dekat dengan basis data Neon di us-east
+    region: singapore         # dekat dengan basis data Neon (ap-southeast-1) dan pengguna di Indonesia
     buildCommand: cd server && npm install --include=dev && npm run build
     startCommand: cd server && npm start
     envVars:
