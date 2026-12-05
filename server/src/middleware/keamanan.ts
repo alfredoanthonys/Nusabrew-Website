@@ -8,6 +8,7 @@ import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { galat } from '../lib/errors.js';
+import { PRODUKSI } from '../lib/config.js';
 
 /* --- Header keamanan -------------------------------------------------------- */
 export const header = helmet({
@@ -32,7 +33,7 @@ export const header = helmet({
       /* Di dev situsnya disajikan lewat http://localhost — peramban memang
          mengecualikan localhost dari aturan ini, tapi mematikannya di dev
          menghilangkan satu hal yang bisa membingungkan saat menelusuri galat. */
-      ...(process.env.NODE_ENV === 'production' ? {} : { upgradeInsecureRequests: null }),
+      ...(PRODUKSI ? {} : { upgradeInsecureRequests: null }),
     },
   },
   /* Situs ini memuat font dari Google Fonts; COEP yang ketat memblokirnya. */
@@ -118,7 +119,7 @@ export function csrf(req: Request, res: Response, next: NextFunction) {
          yang penting hanya bahwa asal lain tidak bisa membacanya. */
       httpOnly: false,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: PRODUKSI,
       maxAge: 30 * 24 * 60 * 60 * 1000,
       path: '/',
     });

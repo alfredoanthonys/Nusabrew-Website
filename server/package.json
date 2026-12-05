@@ -16,7 +16,8 @@
     "schema:check": "prisma format && prisma validate",
     "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
     "test:api": "node --test --test-concurrency=1 --test-reporter=spec test/api.test.js",
-    "test:halaman": "node --test --test-concurrency=1 --test-reporter=spec test/halaman.test.js"
+    "test:halaman": "node --test --test-concurrency=1 --test-reporter=spec test/halaman.test.js",
+    "deploy": "node scripts/deploy-vercel.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

@@ -1,0 +1,10 @@
+# Jangan pernah ikut diunggah: berisi kata sandi basis data.
+.env
+.env.*
+!.env.example
+
+node_modules
+dist
+test
+uploads
+prisma/arsip

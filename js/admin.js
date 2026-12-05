@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="field adm-form__penuh">
         <label for="pf-gambar">Jalur Gambar <span class="req">*</span></label>
         <input class="input" type="text" id="pf-gambar" name="gambar" value="${v('gambar')}"
-          placeholder="assets/produk/kopi-gayo.jpg?v=267" data-rules="wajib">
+          placeholder="assets/produk/kopi-gayo.jpg?v=268" data-rules="wajib">
         <p class="field__hint">Tanpa <code>?v=</code> di ujungnya — versinya ditempelkan server saat menyajikan.</p>
       </div>
       <div class="field">
@@ -584,7 +584,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="field adm-form__penuh">
         <label for="ff-foto">Jalur Foto <span class="req">*</span></label>
         <input class="input" type="text" id="ff-foto" name="foto" value="${v('foto')}"
-          placeholder="assets/kebun/petani-kopi.jpg?v=267" data-rules="wajib">
+          placeholder="assets/kebun/petani-kopi.jpg?v=268" data-rules="wajib">
       </div>
       <div class="field">
         <label for="ff-daerah">Daerah <span class="req">*</span></label>

@@ -11,6 +11,7 @@ import 'dotenv/config';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pg from 'pg';
+import { PRODUKSI } from './config.js';
 
 const rahasia = process.env.SESSION_SECRET;
 if (!rahasia || rahasia.startsWith('ganti-')) {
@@ -65,7 +66,7 @@ export const sesi = session({
     /* 'lax' cukup: seluruh situs disajikan dari asal yang sama dengan API-nya,
        jadi tidak ada permintaan lintas situs yang perlu membawa cookie ini. */
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: PRODUKSI,
     maxAge: 30 * 24 * 60 * 60 * 1000,
   },
 });

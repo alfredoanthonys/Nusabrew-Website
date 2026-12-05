@@ -11,6 +11,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const AKAR_SITUS = path.resolve(__dirname, '../../..');
 
+/* Di Vercel server berjalan sebagai fungsi tanpa server: tidak ada proses yang
+   terus menyala (jadi tidak ada app.listen dan node-cron), disknya hanya-baca,
+   dan berkas situs disajikan CDN dari server/public — bukan oleh Express. */
+export const DI_VERCEL = Boolean(process.env.VERCEL);
+
+/* Vercel tidak selalu mengisi NODE_ENV saat fungsi berjalan, jadi keberadaan
+   VERCEL juga dihitung produksi: cookie secure dan trust proxy wajib di sana. */
+export const PRODUKSI = process.env.NODE_ENV === 'production' || DI_VERCEL;
+
 /** Belanja di atas angka ini bebas ongkir, berapa pun jumlah kirimannya. */
 export const ONGKIR_GRATIS = 250_000;
 
@@ -36,6 +45,9 @@ export const JAM_KEMAS_KE_KIRIM = 24;
    di sini saat disajikan — angkanya dibaca dari berkas yang sama yang dipakai
    skrip itu. */
 function bacaVersi(): string {
+  /* Di Vercel .assetver tidak ikut ke dalam fungsi; skrip deploy mengirim
+     angkanya lewat variabel lingkungan. */
+  if (process.env.VERSI_ASET) return process.env.VERSI_ASET.trim();
   try {
     return fs.readFileSync(path.join(AKAR_SITUS, '.assetver'), 'utf8').trim();
   } catch {

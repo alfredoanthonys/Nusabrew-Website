@@ -42,6 +42,30 @@ Akun demo: `buyer@nusabrew.id` / `demo1234`, dan `admin@nusabrew.id` /
 > mengambil katalog dan keadaan akunnya dari `/api/bootstrap`. Header dan
 > footer tetap dirender template string, bukan `fetch()` partial.
 
+## Deploy
+
+Dua versi dari repo yang sama:
+
+| Alamat | Isi |
+|---|---|
+| https://nusabrew-seven.vercel.app | Versi lengkap: Express di Vercel (region Singapura, `sin1`) + PostgreSQL di Neon (Singapura). |
+| GitHub Pages | Demo statis tanpa server. Akun demo diperiksa di peramban, data tersimpan di localStorage, dan banner di atas halaman menautkan ke versi lengkap. |
+
+Deploy versi lengkap dari Mac ini (butuh `vercel login` sekali):
+
+```bash
+cd server
+npm run deploy            # menyalin situs ke server/public, lalu vercel deploy --prod
+```
+
+Hal yang berbeda di Vercel:
+
+- Berkas situs disajikan CDN dari `server/public` (disalin oleh `scripts/deploy-vercel.mjs`); `express.static` tidak dipakai di sana.
+- `server/index.js` jadi titik masuk dan memuat hasil `tsc` di `dist/`.
+- Tidak ada node-cron: tugas berkala dijalankan oleh permintaan yang datang, paling sering sekali semenit.
+- Foto profil disimpan di tabel `unggahan`, bukan di disk, karena disk Vercel hanya-baca.
+- Variabel lingkungan `DATABASE_URL`, `DIRECT_URL`, dan `SESSION_SECRET` diatur di proyek Vercel (`vercel env ls`). Nilai basis datanya ada di `server/.env.neon-backup` (tidak ikut git).
+
 ## Menguji
 
 ```bash

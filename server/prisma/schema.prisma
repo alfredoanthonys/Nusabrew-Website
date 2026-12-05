@@ -108,6 +108,20 @@ model Session {
   @@map("session")
 }
 
+/// Foto unggahan pengguna. Disimpan di basis data, bukan di disk: di Vercel
+/// disknya hanya-baca, dan di hosting gratis mana pun disk lokal hilang tiap
+/// kali server dimulai ulang. Ukurannya dibatasi 1 MB oleh multer, jadi muat.
+/// `id` sudah termasuk ekstensinya ('3f9a...c1.jpg') supaya alamatnya terbaca
+/// sebagai gambar.
+model Unggahan {
+  id        String   @id
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@map("unggahan")
+}
+
 // --- Katalog -----------------------------------------------------------------
 
 model Farmer {

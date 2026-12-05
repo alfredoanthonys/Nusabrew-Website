@@ -59,9 +59,9 @@ const NB = {
 
   isStaticMode: false,
 
-  /** Alamat versi lengkap (server + basis data) di Render. Ganti di sini saja
-   *  kalau Render memberi nama lain. Dipakai banner mode demo di ui.js. */
-  URL_LIVE: 'https://nusabrew.onrender.com',
+  /** Alamat versi lengkap (server + basis data) di Vercel. Ganti di sini saja
+   *  kalau domainnya berganti. Dipakai banner mode demo di ui.js. */
+  URL_LIVE: 'https://nusabrew-seven.vercel.app',
 
   async _muat() {
     let d;

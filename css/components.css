@@ -1215,10 +1215,8 @@ legend {
 }
 .demo-banner__teks { margin: 0; }
 .demo-banner a { color: var(--gold-300); font-weight: 600; text-decoration: underline; margin-inline: var(--space-1); }
-.demo-banner__catatan { color: var(--panel-muted); }
 .demo-banner__tutup {
   flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%;
   background: none; color: var(--panel-muted); font-size: 1.125rem; cursor: pointer;
 }
 .demo-banner__tutup:hover, .demo-banner__tutup:focus-visible { background: var(--panel-hover); color: var(--panel-text); }
-@media (max-width: 640px) { .demo-banner__catatan { display: block; } }

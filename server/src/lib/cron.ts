@@ -44,6 +44,16 @@ async function sekaliJalan(label: string) {
   }
 }
 
+/* Untuk lingkungan tanpa proses yang terus menyala (Vercel): dipanggil di awal
+   permintaan, tapi paling sering sekali semenit per instance. Tidak pernah
+   melempar — sekaliJalan() menelan galatnya sendiri. */
+let terakhirJalan = 0;
+export async function tugasBerkala(): Promise<void> {
+  if (Date.now() - terakhirJalan < 60_000) return;
+  terakhirJalan = Date.now();
+  await sekaliJalan('permintaan');
+}
+
 export function mulaiJadwal() {
   /* Tiap menit: tenggat bayarnya cuma 10 menit, jadi menjalankannya per jam
      akan membuat hitungan mundur di layar habis jauh sebelum statusnya

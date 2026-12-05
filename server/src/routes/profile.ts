@@ -11,7 +11,7 @@ import { bungkus, galat } from '../lib/errors.js';
 import { butuhMasuk } from '../middleware/auth.js';
 import { userWire, WIRE_KE_KELAMIN } from '../lib/serialize.js';
 import { fieldsDariZod, skemaProfil } from '../lib/validate.js';
-import { hapusFoto, jalurAset, MAKS_BYTE, unggahFoto } from '../lib/unggah.js';
+import { hapusFoto, MAKS_BYTE, simpanFoto, unggahFoto } from '../lib/unggah.js';
 
 export const rutaProfil = Router();
 rutaProfil.use(butuhMasuk);
@@ -51,9 +51,9 @@ rutaProfil.patch(
   })
 );
 
-/* Unggahan foto. multer menulis berkasnya lebih dulu, jadi galat apa pun
-   sesudah itu harus ikut membuangnya — kalau tidak, tiap percobaan yang gagal
-   meninggalkan berkas yatim di disk. */
+/* Unggahan foto. Berkasnya disimpan lebih dulu, baru profilnya diarahkan ke
+   sana — jadi kalau langkah kedua gagal, yang pertama ikut dibuang supaya
+   tidak ada foto yatim di basis data. */
 rutaProfil.post('/foto', (req, res, next) => {
   unggahFoto.single('foto')(req, res, async (e: unknown) => {
     if (e) {
@@ -67,16 +67,18 @@ rutaProfil.post('/foto', (req, res, next) => {
     }
     if (!req.file) return next(galat(422, 'Tidak ada berkas foto yang terkirim.'));
 
+    let jalur: string | null = null;
     try {
+      jalur = await simpanFoto(req.file);
       const lama = req.user!.fotoUrl;
       const baru = await prisma.user.update({
         where: { id: req.user!.id },
-        data: { fotoUrl: jalurAset(req.file.filename) },
+        data: { fotoUrl: jalur },
       });
       hapusFoto(lama);
       res.json({ user: userWire(baru) });
     } catch (err) {
-      hapusFoto(jalurAset(req.file.filename));
+      hapusFoto(jalur);
       next(err);
     }
   });
