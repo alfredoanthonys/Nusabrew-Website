@@ -59,16 +59,19 @@
 .site-footer .btn--secondary { border-color: var(--panel-line); color: var(--panel-text); }
 .panel .btn--secondary:hover { background: var(--panel-hover); color: var(--panel-text); }
 
-/* Layar sentuh tidak punya hover, jadi tombol bergaris di sana tampil seperti
-   saat disentuh kursor di desktop: terisi, bukan cuma garis. --primary sudah
-   terisi dari awal dan tidak diubah. */
-@media (hover: none) {
-  .btn--secondary { background: var(--gold-100); }
-  .btn--ghost     { background: var(--surface-sunk); color: var(--ink-900); }
-  .btn--danger    { background: var(--danger-bg); }
-  .btn--gold      { background: var(--gold-500); color: var(--ink-900); }
+/* Di layar ponsel semua tombol tampil terisi emas seperti tombol hero, bukan
+   cuma bergaris: tidak ada kursor yang bisa memunculkan isiannya. --primary
+   sudah begitu dari awal. --danger tetap merah supaya tindakan berbahaya
+   tidak menyaru jadi tombol biasa. */
+@media (max-width: 768px) {
+  .btn--secondary,
+  .btn--gold,
   .panel .btn--secondary,
-  .site-footer .btn--secondary { background: var(--panel-hover); }
+  .site-footer .btn--secondary {
+    background: var(--gold-500); border-color: var(--gold-500); color: var(--ink-900);
+  }
+  .btn--ghost  { background: var(--surface-sunk); color: var(--ink-900); }
+  .btn--danger { background: var(--danger-bg); }
 }
 
 /* --- 6.4 Tombol CTA: panah bundar DI DALAM pil (DESIGN.md §6.4) ----------- */
@@ -159,6 +162,22 @@
 @media (max-width: 640px) {
   .cta { height: 54px; padding-left: var(--space-5); }
   .cta__arrow { width: 40px; height: 40px; }
+}
+
+/* Ponsel: setiap CTA berpanah tampil seperti di hero (pil emas, lingkaran
+   putih berpanah gelap), juga yang di tengah halaman dan di atas foto. */
+@media (max-width: 768px) {
+  .cta,
+  .bleed .cta {
+    --cta-line: var(--gold-500);
+    background: var(--gold-500);
+    color: var(--ink-900);
+  }
+  .cta__arrow {
+    background: var(--surface-card);
+    border-color: var(--surface-card);
+    color: var(--ink-900);
+  }
 }
 
 /* --- 6.2 Pil eyebrow ----------------------------------------------------- */
@@ -384,6 +403,12 @@
 .carousel-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
 .panel .carousel-ctrl button { border-color: var(--panel-line); color: var(--panel-text); }
 .panel .carousel-ctrl button:hover:not(:disabled) { color: var(--ink-900); }
+@media (max-width: 768px) {
+  .carousel-ctrl button,
+  .panel .carousel-ctrl button {
+    background: var(--gold-500); border-color: var(--gold-500); color: var(--ink-900);
+  }
+}
 
 /* --- 6.15 Kartu produk (Gaya Tokopedia) -------------------------------- */
 .product-grid {

@@ -53,6 +53,13 @@ main { min-height: 50vh; }
 .section-head__aside { color: var(--ink-500); max-width: 46ch; }
 .section-head__actions { margin-top: var(--space-8); }
 
+/* Ponsel: kepala bagian menumpuk jadi satu kolom, dan jarak 80px ke kartu di
+   bawahnya terasa seperti bagian yang terputus. */
+@media (max-width: 768px) {
+  .section-head { margin-bottom: var(--space-8); }
+  .section-head__actions { margin-top: var(--space-6); }
+}
+
 @media (min-width: 769px) {
   .section-head {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);

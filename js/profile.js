@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const aktif = halaman();
     $side.innerHTML = `
       <div class="pf-side__akun">
-        <img class="pf-side__avatar" src="${esc(u.foto || 'assets/orang/avatar-pengguna.jpg?v=272')}"
+        <img class="pf-side__avatar" src="${esc(u.foto || 'assets/orang/avatar-pengguna.jpg?v=273')}"
           alt="Foto profil ${esc(u.nama)}" width="56" height="56">
         <p class="pf-side__nama">${esc(u.nama)}</p>
       </div>
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       <div class="akun-grid">
         <div class="akun-foto">
-          <img class="akun-foto__img" src="${esc(u.foto || 'assets/orang/avatar-pengguna.jpg?v=272')}"
+          <img class="akun-foto__img" src="${esc(u.foto || 'assets/orang/avatar-pengguna.jpg?v=273')}"
             alt="Foto profil ${esc(u.nama)}" width="220" height="220">
           <button type="button" class="btn btn--secondary btn--block" id="pilih-foto">Pilih Foto</button>
           <input type="file" id="berkas-foto" accept=".jpg,.jpeg,.png" hidden>

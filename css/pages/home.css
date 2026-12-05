@@ -118,6 +118,7 @@
 /* Cuma empat produk unggulan, bukan seluruh katalog: beranda hanya menggoda,
    selebihnya urusan halaman Belanja lewat CTA di kanan atas. */
 .katalog__head { margin-bottom: var(--space-10); }
+@media (max-width: 768px) { .katalog__head { margin-bottom: var(--space-8); } }
 @media (min-width: 769px) { .katalog__aksi { justify-self: end; } }
 
 /* Empat produk unggulan berjejer pas empat kartu di desktop */

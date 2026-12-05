@@ -31,25 +31,25 @@ let ULASAN = [];
    keperluan demonstrasi — lihat catatan di halaman Tentang Kami. */
 const TIM = [
   { nama: 'Anindya Rahmawati', peran: 'Pendiri & CEO',
-    foto: 'assets/orang/tim-anindya.jpg?v=272' },
+    foto: 'assets/orang/tim-anindya.jpg?v=273' },
   { nama: 'Bagas Mahendra',    peran: 'Kepala Kemitraan Petani',
-    foto: 'assets/orang/tim-bagas.jpg?v=272' },
+    foto: 'assets/orang/tim-bagas.jpg?v=273' },
   { nama: 'Yusuf Alamsyah',    peran: 'Kepala Teknologi',
-    foto: 'assets/orang/tim-yusuf.jpg?v=272' },
+    foto: 'assets/orang/tim-yusuf.jpg?v=273' },
   { nama: 'Reza Firmansyah',   peran: 'Kepala Operasi',
-    foto: 'assets/orang/tim-reza.jpg?v=272' },
+    foto: 'assets/orang/tim-reza.jpg?v=273' },
   { nama: 'Sekar Ayu Pramesti', peran: 'Kepala Kurasi & Mutu',
-    foto: 'assets/orang/tim-sekar.jpg?v=272' }
+    foto: 'assets/orang/tim-sekar.jpg?v=273' }
 ];
 
 const TESTIMONI = [
-  { nama: 'Slamet Riyanto', peran: 'Pemilik Kedai Kopi · Bandung', foto: 'assets/orang/testimoni-1.jpg?v=272',
+  { nama: 'Slamet Riyanto', peran: 'Pemilik Kedai Kopi · Bandung', foto: 'assets/orang/testimoni-1.jpg?v=273',
     teks: 'Biji kopi yang saya beli di sini benar-benar berkualitas premium. Rasanya kuat, aromanya khas, dan harganya jauh lebih masuk akal karena langsung dari petani.' },
-  { nama: 'Lina Marlina', peran: 'Pecinta Teh Rumahan · Yogyakarta', foto: 'assets/orang/testimoni-2.jpg?v=272',
+  { nama: 'Lina Marlina', peran: 'Pecinta Teh Rumahan · Yogyakarta', foto: 'assets/orang/testimoni-2.jpg?v=273',
     teks: 'Saya sudah beberapa kali beli teh lewat NusaBrew dan selalu puas. Bukan cuma rasanya, tapi saya juga senang karena tahu uang saya sampai ke petaninya.' },
-  { nama: 'Rudi Hartono', peran: 'Distributor Kopi & Teh · Surabaya', foto: 'assets/orang/testimoni-3.jpg?v=272',
+  { nama: 'Rudi Hartono', peran: 'Distributor Kopi & Teh · Surabaya', foto: 'assets/orang/testimoni-3.jpg?v=273',
     teks: 'Pelayanannya cepat dan informasinya jelas. Saya suka karena bisa memilih langsung dari petani yang berbeda, dan kualitasnya selalu terjaga.' },
-  { nama: 'Maya Anggraini', peran: 'Pemilik Toko Oleh-oleh · Malang', foto: 'assets/orang/testimoni-4.jpg?v=272',
+  { nama: 'Maya Anggraini', peran: 'Pemilik Toko Oleh-oleh · Malang', foto: 'assets/orang/testimoni-4.jpg?v=273',
     teks: 'Pelanggan saya sering menanyakan asal kopinya, dan sekarang saya bisa menjawab lengkap sampai nama kebunnya. Itu yang membuat mereka kembali lagi.' }
 ];
 

@@ -93,12 +93,12 @@ function icon(name, opt = {}) {
 /** Logo: mark SVG inline, mewarisi currentColor. Menggantikan Logo.jpeg
  *  yang berformat JPEG dan akan jadi kotak putih di panel gelap (DESIGN.md §10.2). */
 function logoMark() {
-  /* Logo asli NusaBrew. Versi transparan dibuat dari assets/arsip/logo-lama.jpeg?v=272
+  /* Logo asli NusaBrew. Versi transparan dibuat dari assets/arsip/logo-lama.jpeg?v=273
      supaya tidak jadi kotak putih di footer espresso (DESIGN.md §10.2). */
-  return `<img class="brand__mark" src="assets/logo-nusabrew.png?v=272" alt="" width="34" height="34">`;
+  return `<img class="brand__mark" src="assets/logo-nusabrew.png?v=273" alt="" width="34" height="34">`;
 }
 
-/** Wordmark "nusabrew" (assets/logo-nusabrew-wordmark.png?v=272).
+/** Wordmark "nusabrew" (assets/logo-nusabrew-wordmark.png?v=273).
  *
  *  Berkas aslinya berlatar krem penuh, jadi di navbar putih ia jadi kotak krem.
  *  Latarnya ditransparankan sekali di berkasnya, bukan ditambal lewat CSS.
@@ -110,11 +110,11 @@ function logoMark() {
 function logoWordmark() {
   /* alt diisi di sini, bukan di logoMark(): mark-nya dekoratif, dan wordmark
      inilah yang menjadi nama tautan berandanya. */
-  return `<img class="brand__word" src="assets/logo-nusabrew-wordmark.png?v=272"
+  return `<img class="brand__word" src="assets/logo-nusabrew-wordmark.png?v=273"
     alt="NusaBrew" width="620" height="126">`;
 }
 
-/** Wordmark "nusabrew" untuk latar GELAP (assets/logo-nusabrew-wordmark-panel.png?v=272).
+/** Wordmark "nusabrew" untuk latar GELAP (assets/logo-nusabrew-wordmark-panel.png?v=273).
  *
  *  Varian kedua, dan satu-satunya alasannya bilah konsol admin.
  *
@@ -135,7 +135,7 @@ function logoWordmark() {
  *  Dipotong pas ke kotak tintanya (616x122), jadi tidak ada bantalan kosong
  *  yang ikut dihitung saat tingginya dipatok CSS. */
 function logoWordmarkPanel() {
-  return `<img class="adm-topbar__word" src="assets/logo-nusabrew-wordmark-panel.png?v=272"
+  return `<img class="adm-topbar__word" src="assets/logo-nusabrew-wordmark-panel.png?v=273"
     alt="NusaBrew" width="616" height="122">`;
 }
 
