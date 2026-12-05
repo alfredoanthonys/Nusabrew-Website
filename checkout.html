@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=269">
-  <link rel="stylesheet" href="css/base.css?v=269">
-  <link rel="stylesheet" href="css/layout.css?v=269">
-  <link rel="stylesheet" href="css/components.css?v=269">
-  <link rel="stylesheet" href="css/pages/cart.css?v=269">
+  <link rel="stylesheet" href="css/tokens.css?v=271">
+  <link rel="stylesheet" href="css/base.css?v=271">
+  <link rel="stylesheet" href="css/layout.css?v=271">
+  <link rel="stylesheet" href="css/components.css?v=271">
+  <link rel="stylesheet" href="css/pages/cart.css?v=271">
 </head>
 <body>
   <a class="skip-link" href="#main">Langsung ke konten</a>
@@ -43,14 +43,14 @@
 
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="qris" checked>
-            <img class="pay-row__logo" src="assets/pembayaran/qris.svg?v=269" alt="QRIS">
+            <img class="pay-row__logo" src="assets/pembayaran/qris.svg?v=271" alt="QRIS">
             <span><strong>QRIS</strong><br>
               <span class="t-sm t-muted">Scan satu kode dari aplikasi bank atau dompet digital mana pun.</span></span>
           </label>
           <!-- Panel tiap metode berada di luar <label>: mengklik isinya tidak
                boleh ikut memindahkan pilihan radio di atasnya. -->
           <div class="pay-panel" id="pay-qris" hidden>
-            <img class="pay-panel__qr" src="assets/pembayaran/qris-kode.png?v=269"
+            <img class="pay-panel__qr" src="assets/pembayaran/qris-kode.png?v=271"
               alt="Kode QRIS pembayaran NusaBrew" width="320" height="320">
             <div>
               <p><strong>Bayar dengan scan</strong></p>
@@ -68,8 +68,8 @@
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="transfer-bank">
             <span class="pay-row__ikon">
-              <img src="assets/pembayaran/bca.svg?v=269" alt="">
-              <img src="assets/pembayaran/mandiri.svg?v=269" alt="">
+              <img src="assets/pembayaran/bca.svg?v=271" alt="">
+              <img src="assets/pembayaran/mandiri.svg?v=271" alt="">
             </span>
             <span><strong>Transfer Bank</strong><br>
               <span class="t-sm t-muted">Transfer ke rekening virtual atas namamu.</span></span>
@@ -78,22 +78,22 @@
             <p class="t-sm t-muted">Pilih bank tujuan transfer:</p>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bca">
-              <img class="pay-bank__logo" src="assets/pembayaran/bca.svg?v=269" alt="BCA">
+              <img class="pay-bank__logo" src="assets/pembayaran/bca.svg?v=271" alt="BCA">
               <span>BCA Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="mandiri">
-              <img class="pay-bank__logo" src="assets/pembayaran/mandiri.svg?v=269" alt="Mandiri">
+              <img class="pay-bank__logo" src="assets/pembayaran/mandiri.svg?v=271" alt="Mandiri">
               <span>Mandiri Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bri">
-              <img class="pay-bank__logo" src="assets/pembayaran/bri.svg?v=269" alt="BRI">
+              <img class="pay-bank__logo" src="assets/pembayaran/bri.svg?v=271" alt="BRI">
               <span>BRI Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bni">
-              <img class="pay-bank__logo" src="assets/pembayaran/bni.svg?v=269" alt="BNI">
+              <img class="pay-bank__logo" src="assets/pembayaran/bni.svg?v=271" alt="BNI">
               <span>BNI Virtual Account</span>
             </label>
             <p class="t-sm t-muted" id="pay-bank-va" hidden></p>
@@ -102,9 +102,9 @@
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="kartu-kredit">
             <span class="pay-row__ikon">
-              <img src="assets/pembayaran/visa.svg?v=269" alt="">
-              <img src="assets/pembayaran/mastercard.svg?v=269" alt="">
-              <img src="assets/pembayaran/jcb.svg?v=269" alt="">
+              <img src="assets/pembayaran/visa.svg?v=271" alt="">
+              <img src="assets/pembayaran/mastercard.svg?v=271" alt="">
+              <img src="assets/pembayaran/jcb.svg?v=271" alt="">
             </span>
             <span><strong>Kartu Kredit</strong><br>
               <span class="t-sm t-muted">Visa, Mastercard, atau JCB.</span></span>
@@ -134,7 +134,7 @@
 
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="cod">
-            <img class="pay-row__logo" src="assets/pembayaran/cod.svg?v=269" alt="">
+            <img class="pay-row__logo" src="assets/pembayaran/cod.svg?v=271" alt="">
             <span><strong>Bayar di Tempat (COD)</strong><br>
               <span class="t-sm t-muted">Bayar tunai ke kurir saat pesanan diterima.</span></span>
           </label>
@@ -155,13 +155,13 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="js/data.js?v=269"></script>
-  <script src="js/api.js?v=269"></script>
-  <script src="js/store.js?v=269"></script>
-  <script src="js/storage.js?v=269"></script>
-  <script src="js/cart.js?v=269"></script>
-  <script src="js/ui.js?v=269"></script>
-  <script src="js/forms.js?v=269"></script>
-  <script src="js/checkout.js?v=269"></script>
+  <script src="js/data.js?v=271"></script>
+  <script src="js/api.js?v=271"></script>
+  <script src="js/store.js?v=271"></script>
+  <script src="js/storage.js?v=271"></script>
+  <script src="js/cart.js?v=271"></script>
+  <script src="js/ui.js?v=271"></script>
+  <script src="js/forms.js?v=271"></script>
+  <script src="js/checkout.js?v=271"></script>
 </body>
 </html>

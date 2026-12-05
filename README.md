@@ -51,17 +51,21 @@ Dua versi dari repo yang sama:
 | https://nusabrew-id.vercel.app | Versi lengkap: Express di Vercel (region Singapura, `sin1`) + PostgreSQL di Neon (Singapura). |
 | GitHub Pages | Demo statis tanpa server. Akun demo diperiksa di peramban, data tersimpan di localStorage, dan banner di atas halaman menautkan ke versi lengkap. |
 
-Deploy versi lengkap dari Mac ini (butuh `vercel login` sekali):
+Proyek Vercel tersambung ke repo GitHub ini: **setiap push ke `main` otomatis
+men-deploy produksi**, dan cabang lain mendapat deploy pratinjau (tanpa
+kredensial basis data, jadi API-nya tidak jalan di sana). Cadangan dari Mac ini
+(butuh `vercel login` sekali):
 
 ```bash
 cd server
-npm run deploy            # menyalin situs ke server/public, lalu vercel deploy --prod
+npm run deploy -- --prod  # unggah repo dari akarnya; tanpa --prod = pratinjau
 ```
 
 Hal yang berbeda di Vercel:
 
-- Berkas situs disajikan CDN dari `server/public` (disalin oleh `scripts/deploy-vercel.mjs`); `express.static` tidak dipakai di sana.
-- `server/index.js` jadi titik masuk dan memuat hasil `tsc` di `dist/`.
+- Root Directory proyeknya `server`. Build (`server/vercel.json`) menyalin berkas situs ke `server/public` lewat `scripts/deploy-vercel.mjs --salin-saja`, lalu menjalankan `npm run build`.
+- Berkas situs disajikan CDN dari `server/public`; `express.static` tidak dipakai di sana. Alamat yang tidak ada mendapat `404.html`.
+- Hanya `/api/*` yang sampai ke Express, lewat satu fungsi `server/api/index.js` yang memuat hasil `tsc` di `dist/`.
 - Tidak ada node-cron: tugas berkala dijalankan oleh permintaan yang datang, paling sering sekali semenit.
 - Foto profil disimpan di tabel `unggahan`, bukan di disk, karena disk Vercel hanya-baca.
 - Variabel lingkungan `DATABASE_URL`, `DIRECT_URL`, dan `SESSION_SECRET` diatur di proyek Vercel (`vercel env ls`). Nilai basis datanya ada di `server/.env.neon-backup` (tidak ikut git).

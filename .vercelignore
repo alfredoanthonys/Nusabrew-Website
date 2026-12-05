@@ -1,0 +1,17 @@
+# Yang tidak boleh atau tidak perlu ikut `npm run deploy` (CLI Vercel tidak
+# membaca .gitignore). Build dari Git tidak terpengaruh: isinya cuma yang ada
+# di repo.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+node_modules
+server/dist
+server/public
+assets/arsip
+assets/unggahan/*
+_old
+_kandidat-hero
+docs
+.DS_Store

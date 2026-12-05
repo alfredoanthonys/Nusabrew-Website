@@ -1,4 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["sin1"]
+  "framework": null,
+  "regions": ["sin1"],
+  "buildCommand": "node scripts/deploy-vercel.mjs --salin-saja && npm run build",
+  "outputDirectory": "public",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/api/(.*)", "dest": "/api" },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
+  ]
 }

@@ -92,10 +92,8 @@ app.get('/api/unggahan/:id', async (req, res, next) => {
    klien yang memanggilnya menunggu JSON. */
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Rute API tidak ditemukan.' }));
 
-/* Di Vercel berkas situs disajikan CDN dari public/, tapi alamat '/' tetap
-   sampai ke fungsi ini (rewrite di vercel.json tidak berlaku untuk proyek
-   Express) — jadi diarahkan ke halaman depannya. */
-if (DI_VERCEL) app.get('/', (_req, res) => res.redirect(302, '/index.html'));
+/* Di Vercel hanya /api/* yang sampai ke sini (lihat vercel.json); halaman
+   situs, termasuk '/' dan 404.html, disajikan CDN dari public/. */
 
 /* Berkas statis situs. index.html jadi halaman depan. */
 app.use(express.static(AKAR_SITUS, { extensions: ['html'] }));

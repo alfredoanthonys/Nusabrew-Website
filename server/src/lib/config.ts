@@ -48,11 +48,15 @@ function bacaVersi(): string {
   /* Di Vercel .assetver tidak ikut ke dalam fungsi; skrip deploy mengirim
      angkanya lewat variabel lingkungan. */
   if (process.env.VERSI_ASET) return process.env.VERSI_ASET.trim();
-  try {
-    return fs.readFileSync(path.join(AKAR_SITUS, '.assetver'), 'utf8').trim();
-  } catch {
-    return '';
+  /* Build dari Git menyalinnya ke dist/.assetver (lihat deploy-vercel.mjs). */
+  for (const berkas of [path.join(__dirname, '../.assetver'), path.join(AKAR_SITUS, '.assetver')]) {
+    try {
+      return fs.readFileSync(berkas, 'utf8').trim();
+    } catch {
+      /* coba berikutnya */
+    }
   }
+  return '';
 }
 
 const VERSI = bacaVersi();

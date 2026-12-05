@@ -6,10 +6,13 @@
    transaksi milik Neon/Supabase. Aplikasi yang sedang berjalan tetap memakai
    DATABASE_URL (pooled) lewat adapter di src/lib/prisma.ts. */
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
+/* Bukan env('DIRECT_URL'): itu melempar galat kalau variabelnya kosong, dan
+   `prisma generate` (postinstall) ikut gagal padahal tidak butuh basis data —
+   misalnya di build pratinjau Vercel yang sengaja tidak diberi kredensial. */
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations' },
-  datasource: { url: env('DIRECT_URL') },
+  datasource: { url: process.env.DIRECT_URL ?? '' },
 });

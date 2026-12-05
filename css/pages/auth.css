@@ -76,12 +76,6 @@
 .auth-form__lupa { color: var(--ink-500); }
 .auth-form__lupa:hover { color: var(--ink-900); text-decoration: underline; }
 
-/* Dua isian sebaris kalau ruangnya cukup, mis. nama dan telepon. */
-/* Jarak mendatar antar isian sebaris; jarak turunnya datang dari margin
-   .field supaya sama dengan isian yang berdiri sendiri. */
-.auth-form__baris { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-5); }
-@media (min-width: 481px) { .auth-form__baris { grid-template-columns: 1fr 1fr; } }
-
 /* Pemisah "atau lanjutkan dengan": garis di kiri-kanan teks. */
 .auth-sep {
   display: flex; align-items: center; gap: var(--space-4);

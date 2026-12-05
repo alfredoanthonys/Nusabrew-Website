@@ -1,4 +1,4 @@
-/* Deploy ke Vercel dari Mac ini: `npm run deploy`.
+/* Deploy ke Vercel dari Mac ini: `npm run deploy` (produksi: `npm run deploy -- --prod`).
 
    Di Vercel, Express tidak menyajikan berkas statis — CDN-nya yang menyajikan
    isi server/public. Berkas situs ada di folder induk, jadi sebelum diunggah
@@ -33,10 +33,20 @@ for (const dir of ['css', 'js', 'data', 'assets']) {
 }
 console.log('Situs disalin ke server/public.');
 
+/* Build dari Git (Vercel menjalankan `node scripts/deploy-vercel.mjs
+   --salin-saja && npm run build`) tidak bisa mengirim -e VERSI_ASET, jadi
+   angkanya juga ditulis ke dist/.assetver; config.ts membacanya dari sana dan
+   berkas itu ikut ke dalam fungsi. */
+fs.mkdirSync(path.join(SERVER, 'dist'), { recursive: true });
+fs.copyFileSync(path.join(AKAR, '.assetver'), path.join(SERVER, 'dist', '.assetver'));
+
 if (process.argv.includes('--salin-saja')) process.exit(0);
 
-const versi = fs.readFileSync(path.join(AKAR, '.assetver'), 'utf8').trim();
-execFileSync('vercel', ['deploy', '--prod', '--yes', '-e', `VERSI_ASET=${versi}`], {
-  cwd: SERVER,
+/* Cadangan untuk push ke GitHub (yang sekarang otomatis men-deploy): unggah
+   seluruh repo dari akarnya. Proyek Vercel memakai Root Directory = server,
+   jadi build-nya sama persis dengan build dari Git. .vercelignore di akar
+   menjaga .env* dan berkas yang tidak dipakai tetap di Mac ini. */
+execFileSync('vercel', ['deploy', ...process.argv.slice(2).filter((a) => a !== '--salin-saja'), '--yes'], {
+  cwd: AKAR,
   stdio: 'inherit',
 });

@@ -255,11 +255,14 @@ main { min-height: 50vh; }
 
 /* Mobile: link pindah ke panel hamburger */
 @media (max-width: 860px) {
-  /* Menu keluar dari alur (position: fixed), jadi margin-right:auto pada
-     .nav__links tidak lagi mendorong apa pun. Aksi didorong ke kanan di sini,
-     tombol menu diletakkan paling kanan lewat order. */
-  .nav__toggle { display: inline-flex; order: 3; }
-  .nav__actions { margin-left: auto; order: 2; }
+  /* Tombol menu di kiri logo (urutannya memang begitu di HTML, jadi urutan
+     Tab ikut urutan tampilan). Menu keluar dari alur (position: fixed), jadi
+     margin-right:auto pada .nav__links tidak lagi mendorong apa pun: keranjang
+     dan profil didorong ke tepi kanan di sini. Margin negatif menyejajarkan
+     ikon garisnya dengan tepi konten, bukan tepi bidang klik tombolnya. */
+  .nav__inner { gap: var(--space-2); }
+  .nav__toggle { display: inline-flex; margin-left: calc(-1 * var(--space-2)); }
+  .nav__actions { margin-left: auto; }
 
   .nav__links {
     position: fixed; inset: var(--header-h) 0 auto 0;

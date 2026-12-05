@@ -93,12 +93,12 @@ function icon(name, opt = {}) {
 /** Logo: mark SVG inline, mewarisi currentColor. Menggantikan Logo.jpeg
  *  yang berformat JPEG dan akan jadi kotak putih di panel gelap (DESIGN.md §10.2). */
 function logoMark() {
-  /* Logo asli NusaBrew. Versi transparan dibuat dari assets/arsip/logo-lama.jpeg?v=269
+  /* Logo asli NusaBrew. Versi transparan dibuat dari assets/arsip/logo-lama.jpeg?v=271
      supaya tidak jadi kotak putih di footer espresso (DESIGN.md §10.2). */
-  return `<img class="brand__mark" src="assets/logo-nusabrew.png?v=269" alt="" width="34" height="34">`;
+  return `<img class="brand__mark" src="assets/logo-nusabrew.png?v=271" alt="" width="34" height="34">`;
 }
 
-/** Wordmark "nusabrew" (assets/logo-nusabrew-wordmark.png?v=269).
+/** Wordmark "nusabrew" (assets/logo-nusabrew-wordmark.png?v=271).
  *
  *  Berkas aslinya berlatar krem penuh, jadi di navbar putih ia jadi kotak krem.
  *  Latarnya ditransparankan sekali di berkasnya, bukan ditambal lewat CSS.
@@ -110,11 +110,11 @@ function logoMark() {
 function logoWordmark() {
   /* alt diisi di sini, bukan di logoMark(): mark-nya dekoratif, dan wordmark
      inilah yang menjadi nama tautan berandanya. */
-  return `<img class="brand__word" src="assets/logo-nusabrew-wordmark.png?v=269"
+  return `<img class="brand__word" src="assets/logo-nusabrew-wordmark.png?v=271"
     alt="NusaBrew" width="620" height="126">`;
 }
 
-/** Wordmark "nusabrew" untuk latar GELAP (assets/logo-nusabrew-wordmark-panel.png?v=269).
+/** Wordmark "nusabrew" untuk latar GELAP (assets/logo-nusabrew-wordmark-panel.png?v=271).
  *
  *  Varian kedua, dan satu-satunya alasannya bilah konsol admin.
  *
@@ -135,7 +135,7 @@ function logoWordmark() {
  *  Dipotong pas ke kotak tintanya (616x122), jadi tidak ada bantalan kosong
  *  yang ikut dihitung saat tingginya dipatok CSS. */
 function logoWordmarkPanel() {
-  return `<img class="adm-topbar__word" src="assets/logo-nusabrew-wordmark-panel.png?v=269"
+  return `<img class="adm-topbar__word" src="assets/logo-nusabrew-wordmark-panel.png?v=271"
     alt="NusaBrew" width="616" height="122">`;
 }
 
@@ -289,10 +289,10 @@ function renderHeader(active) {
 
   return `<nav class="nav" aria-label="Navigasi utama">
     <div class="container nav__inner">
-      <a class="brand" href="index.html">${logoMark()}${logoWordmark()}</a>
-
       <button class="icon-btn nav__toggle js-nav-toggle" aria-expanded="false"
         aria-controls="nav-links" aria-label="Buka menu">${icon('menu')}</button>
+
+      <a class="brand" href="index.html">${logoMark()}${logoWordmark()}</a>
 
       <ul class="nav__links" id="nav-links">${links}</ul>
 

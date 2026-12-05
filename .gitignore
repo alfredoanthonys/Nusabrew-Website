@@ -21,3 +21,6 @@ assets/unggahan/*
 
 # Dependensi: dipasang ulang dari package-lock.json, bukan disimpan.
 node_modules/
+
+# Tautan proyek Vercel lokal (vercel link) — milik mesin ini.
+.vercel
