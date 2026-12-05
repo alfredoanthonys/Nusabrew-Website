@@ -48,7 +48,7 @@ Dua versi dari repo yang sama:
 
 | Alamat | Isi |
 |---|---|
-| https://nusabrew-seven.vercel.app | Versi lengkap: Express di Vercel (region Singapura, `sin1`) + PostgreSQL di Neon (Singapura). |
+| https://nusabrew-id.vercel.app | Versi lengkap: Express di Vercel (region Singapura, `sin1`) + PostgreSQL di Neon (Singapura). |
 | GitHub Pages | Demo statis tanpa server. Akun demo diperiksa di peramban, data tersimpan di localStorage, dan banner di atas halaman menautkan ke versi lengkap. |
 
 Deploy versi lengkap dari Mac ini (butuh `vercel login` sekali):

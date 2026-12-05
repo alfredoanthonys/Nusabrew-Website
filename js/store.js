@@ -61,7 +61,7 @@ const NB = {
 
   /** Alamat versi lengkap (server + basis data) di Vercel. Ganti di sini saja
    *  kalau domainnya berganti. Dipakai banner mode demo di ui.js. */
-  URL_LIVE: 'https://nusabrew-seven.vercel.app',
+  URL_LIVE: 'https://nusabrew-id.vercel.app',
 
   async _muat() {
     let d;
