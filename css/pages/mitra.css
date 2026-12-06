@@ -160,10 +160,28 @@
   font-size: var(--fs-sm); color: var(--panel-muted);
 }
 
-/* Satu kolom: ubin setinggi 3:4 jadi setinggi layar sendiri, jadi rasionya
-   dilandaikan — cara yang sama dipakai .mitra-foto saat kolomnya menumpuk. */
-@media (max-width: 640px) {
-  .untung__bingkai { aspect-ratio: 16 / 10; }
+/* Ponsel: empat ubin jadi satu baris yang digeser ke kanan, bukan tumpukan
+   panjang. Polanya sama dengan .scroll-row di beranda dan .misi-grid di
+   Tentang Kami: ubin berikutnya mengintip di tepi kanan, baris melebar
+   sampai tepi layar, ubin pertama tetap sejajar dengan judul. Rasio fotonya
+   4:5, sedikit lebih landai dari 3:4 supaya barisnya tidak setinggi layar. */
+@media (max-width: 768px) {
+  .untung {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .untung::-webkit-scrollbar { display: none; }
+  .untung__item { scroll-snap-align: start; }
+  .untung__bingkai { aspect-ratio: 4 / 5; }
   .untung__judul { font-size: var(--fs-body-lg); }
 }
 
@@ -187,4 +205,10 @@
   margin-top: var(--space-6);
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: var(--space-6) var(--space-10);
+}
+/* Ponsel: ajakan bicara langsung dan jalur kontaknya dilepas — halaman
+   berakhir di formulir. Jalur kontak yang sama masih ada di Tentang Kami. */
+@media (max-width: 768px) {
+  .mitra-cta__tanya,
+  .mitra-cta__jalur { display: none; }
 }

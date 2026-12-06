@@ -12,12 +12,42 @@
      pil lagi di antara keduanya, dan 16px sudah cukup karena celahnya dibagi
      dua baris. Sekarang bilah cari langsung berbatasan dengan kisi, dan celah
      sesempit itu membuat keduanya terbaca menempel. */
-  margin-bottom: var(--space-6);
+  flex: 1; min-width: 0;
   padding: var(--space-2);
   background: var(--surface-card);
   border: 1.5px solid var(--border);
   border-radius: var(--r-full);
 }
+/* Baris bilah cari: tombol filter (hanya layar kecil) + bilah cari. Margin
+   bawahnya dulu milik .searchbar, dipindah ke sini supaya tetap satu celah. */
+.shop-cari {
+  display: flex; align-items: stretch; gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* Tombol ikon filter: setinggi bilah cari dan berbingkai sama, jadi keduanya
+   terbaca satu deret. Lencananya menghitung jenis yang sedang dicentang. */
+.filter-btn {
+  position: relative; flex: 0 0 auto;
+  display: none; align-items: center; justify-content: center;
+  width: calc(44px + var(--space-2) * 2 + 3px);
+  background: var(--surface-card); color: var(--ink-900);
+  border: 1.5px solid var(--border); border-radius: var(--r-full);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.filter-btn svg { width: 22px; height: 22px; }
+.filter-btn:hover,
+.filter-btn[aria-expanded="true"] { background: var(--gold-100); border-color: var(--gold-500); }
+.filter-btn__jumlah {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 20px; height: 20px; padding-inline: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold-500); color: var(--ink-900);
+  border: 2px solid var(--surface-card); border-radius: var(--r-full);
+  font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.filter-btn__jumlah[hidden] { display: none; }
+
 .searchbar__field { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
 /* Ikon kaca pembesar di kiri kolom, menggantikan tombol "Cari": pencariannya
    berjalan saat diketik, jadi tidak ada yang perlu ditekan. */
@@ -40,8 +70,22 @@
    muncul tombol hapus kedua di sebelah kanan. */
 .searchbar__input::-webkit-search-cancel-button { -webkit-appearance: none; }
 
+/* Ponsel: bilah cari dan tombol filter dirampingkan dari 63px ke 45px
+   (isian 42px + 1,5px garis dua sisi, tanpa bantalan pil) supaya tidak
+   memakan layar di atas kisi. Ukuran huruf isiannya tetap 16px: di bawah
+   itu Safari iOS memperbesar halaman saat kolomnya disentuh. */
 @media (max-width: 640px) {
-  .searchbar { border-radius: var(--r-xl); }
+  .shop-cari { gap: var(--space-2); margin-bottom: var(--space-5); }
+  /* Celah di atas bilah cari (dari hero) disamakan dengan celah di bawahnya
+     (ke kisi produk): 20px, bukan --page-top 32px. */
+  .shop-layout { padding-top: var(--space-5); }
+  .searchbar,
+  .filter-btn { border-radius: var(--r-lg); }
+  .searchbar { padding: 0; }
+  .searchbar__input { height: 42px; padding-inline: 42px var(--space-3); }
+  .searchbar__icon { left: 14px; width: 18px; height: 18px; }
+  .filter-btn { width: 45px; }
+  .filter-btn svg { width: 20px; height: 20px; }
 }
 
 /* --- Tata letak: sidebar menempel tepi kiri layar ------------------------- */
@@ -156,13 +200,86 @@
 .filters__opt span { flex: 1; }
 .filters__count { color: var(--ink-300); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
 
-/* Panel filter bisa dilipat di layar kecil */
-.filters__toggle { display: none; width: 100%; margin-bottom: var(--space-4); }
+/* Bagian-bagian yang hanya dipakai lembar filter di layar kecil. */
+.filters__tirai,
+.filters__tutup,
+.filters__kaki { display: none; }
 
+/* --- Lembar filter di layar kecil ----------------------------------------
+   Sidebar disembunyikan dan isinya jadi lembar yang naik dari bawah saat
+   tombol ikon di kiri bilah cari ditekan. z-index 200 sama dengan .modal:
+   di atas navbar, karena selama lembar terbuka halaman di belakangnya tidak
+   boleh diklik. Centangannya langsung diterapkan; tombol "Lihat N produk"
+   di kaki lembar hanya menutupnya. */
 @media (max-width: 1024px) {
-  .filters__toggle { display: inline-flex; }
-  .filters__body { display: none; }
-  .filters.is-open .filters__body { display: block; }
+  .shop-layout { row-gap: 0; }
+  .filter-btn { display: inline-flex; }
+
+  .filters {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; align-items: flex-end; justify-content: center;
+    visibility: hidden; pointer-events: none;
+    /* Tetap terlihat sampai animasi tutupnya selesai, baru disembunyikan. */
+    transition: visibility 0s linear 280ms;
+  }
+  .filters.is-open {
+    visibility: visible; pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .filters__tirai {
+    display: block; position: absolute; inset: 0;
+    background: rgba(var(--ink-900-rgb), 0.45);
+    opacity: 0; transition: opacity 280ms var(--ease);
+  }
+  .filters.is-open .filters__tirai { opacity: 1; }
+
+  .filters__body {
+    position: relative; width: 100%; max-width: 560px; max-height: 85vh;
+    display: flex; flex-direction: column;
+    background: var(--surface-card);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(100%);
+    transition: transform 280ms var(--ease);
+  }
+  .filters.is-open .filters__body { transform: none; }
+  /* Pegangan kecil di atas lembar: penanda bahwa ini lembar, bukan halaman. */
+  .filters__body::before {
+    content: ""; align-self: center; flex: 0 0 auto;
+    width: 40px; height: 4px; margin-top: var(--space-3);
+    background: var(--border-strong); border-radius: var(--r-full);
+  }
+
+  .filters__bar {
+    flex: 0 0 auto; min-height: 56px; margin-bottom: 0;
+    padding-inline: var(--space-6) var(--space-3);
+  }
+  /* "Bersihkan" didorong ke kanan, menempel di sebelah tombol tutup. */
+  .filters__clear { margin-left: auto; }
+  .filters__tutup {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--r-full); color: var(--ink-700);
+  }
+  .filters__tutup:hover { background: var(--surface-sunk); color: var(--ink-900); }
+  .filters__tutup svg { width: 20px; height: 20px; }
+
+  /* Hanya daftar jenis yang digulir; kepala dan kaki lembar tetap di tempat.
+     Bantalan samping memberi ruang untuk margin negatif .filters__opt. */
+  #f-jenis {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding-inline: var(--space-6); overscroll-behavior: contain;
+  }
+
+  .filters__kaki {
+    display: block; flex: 0 0 auto;
+    padding: var(--space-4) var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .filters, .filters__tirai, .filters__body { transition: none; }
 }
 
 /* --- Bar hasil --- */

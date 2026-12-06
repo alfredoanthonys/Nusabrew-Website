@@ -26,6 +26,13 @@ a.steps-bar__item:hover { color: var(--ink-900); text-decoration: underline;
   text-underline-offset: 3px; }
 .steps-bar__item.is-current { color: var(--ink-900); font-weight: 600; }
 .steps-bar svg { width: 14px; height: 14px; }
+/* Ponsel, halaman Keranjang saja: indikator langkah dilepas — judul
+   "Keranjang" di bawahnya sudah menyebut di mana pembeli berada. Jarak atas
+   yang dulu diberikan bantalan .steps-bar dipindah ke isi halamannya. */
+@media (max-width: 768px) {
+  .steps-bar--keranjang { display: none; }
+  .steps-bar--keranjang + #cart-body { padding-top: var(--space-6); }
+}
 
 /* Judul di dalam kolom kiri. .split memakai align-items: start, jadi tepi atas
    judul ini sejajar dengan tepi atas kartu Ringkasan di sebelahnya. */
@@ -59,6 +66,113 @@ a.steps-bar__item:hover { color: var(--ink-900); text-decoration: underline;
     /* Ruang buat batang gulung supaya angka subtotal tidak tertindih. */
     padding-right: var(--space-2);
   }
+}
+
+/* Bar bayar ponsel: disembunyikan di desktop, kartu Ringkasan yang bekerja. */
+.cart-bar { display: none; }
+
+/* --- Ponsel: keranjang gaya marketplace -----------------------------------
+   Daftar barang jadi satu kartu berbingkai; tiap baris ringkas (nama satu
+   baris dengan "…", keterangan, lalu harga di kiri dan jumlah di kanan); dan
+   total + tombol Checkout pindah ke bar yang menempel di bawah layar, jadi
+   kartu Ringkasan tinggal rincian ongkir. Batas 768px, sama dengan halaman
+   lain yang punya bar menempel (detail produk). */
+@media (max-width: 768px) {
+  .cart-title { font-size: var(--fs-h2); margin-bottom: var(--space-5); }
+
+  .cart-box {
+    background: var(--surface-card);
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .cart-head { padding: var(--space-3) var(--space-4); }
+  /* Kepala kartu dipendekkan jadi "Pilih Semua (1)" dan "Hapus", masing-masing
+     satu baris. Kata "barang" dan "Semua" ada di markup (.cart-head__panjang)
+     dan hanya disembunyikan di sini, jadi desktop tetap utuh. */
+  .cart-head__panjang { display: none; }
+  .cart-head__all { font-size: var(--fs-body); color: var(--ink-900); white-space: nowrap; }
+  .cart-head__all b { font-weight: 400; color: var(--ink-500); }
+  /* "Hapus" teks merah saja, tanpa ikon, supaya terbaca sebagai tindakan. */
+  .cart-head__clear {
+    color: var(--danger); font-size: var(--fs-body); font-weight: 600;
+    white-space: nowrap;
+  }
+  .cart-head__clear svg { display: none; }
+
+  .cart-line {
+    grid-template-columns: auto 72px minmax(0, 1fr);
+    gap: var(--space-3); align-items: start;
+    padding: var(--space-4);
+  }
+  .cart-line:last-child { border-bottom: none; }
+  .cart-line__pick { align-self: start; margin-top: 2px; }
+  .cart-line__img {
+    width: 72px; height: 72px; min-height: 0; max-height: none;
+    border-radius: var(--r-sm);
+  }
+
+  /* Isi baris disusun ulang tanpa mengubah markup: pembungkus atas dan bawah
+     dilebur (display: contents), lalu keempat bagiannya ditata lewat area. */
+  .cart-line__main {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nama nama" "meta meta" "harga ctrl";
+    column-gap: var(--space-4); row-gap: var(--space-1);
+  }
+  .cart-line__top, .cart-line__bottom { display: contents; }
+  .cart-line__top h3 {
+    grid-area: nama; min-width: 0;
+    font-family: var(--font-body); font-size: var(--fs-body); font-weight: 500;
+    line-height: 1.4; letter-spacing: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cart-line__meta {
+    grid-area: meta; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  /* 16px, bukan 18px: harga enam digit ("Rp120.000") di 18px nyaris
+     menyentuh stepper di layar 360-390px. Ditambah column-gap 16px di atas,
+     selalu ada jarak yang lega di antara keduanya. */
+  .cart-line__sub {
+    grid-area: harga; align-self: center; min-width: 0;
+    font-size: var(--fs-body); font-weight: 700;
+  }
+  .cart-line__ctrl {
+    grid-area: ctrl; justify-self: end;
+    gap: var(--space-1); margin: var(--space-2) 0 0;
+  }
+  /* Tombol hapus per barang dilepas di ponsel: tidak muat di samping harga
+     dan stepper, dan bertabrakan dengan harganya. */
+  .cart-line__del { display: none; }
+  .cart-line .qty { height: 34px; border-radius: var(--r-sm); }
+  .cart-line .qty button { width: 32px; }
+  .cart-line .qty input { width: 32px; font-size: var(--fs-sm); }
+
+  /* Kartu Ringkasan dilepas: total dan tombol Checkout sudah ada di bar
+     bawah, dan rincian ongkirnya ikut disebut di bawah totalnya. */
+  #cart-body .summary { display: none; }
+
+  /* z-index 90: di bawah navbar (100) dan toast/modal (200). */
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--surface-card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(20, 16, 10, 0.06);
+  }
+  .cart-bar__total { display: flex; flex-direction: column; min-width: 0; }
+  .cart-bar__total strong {
+    font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700;
+    color: var(--ink-900); line-height: 1.2;
+  }
+  .cart-bar__total span { font-size: var(--fs-caption); color: var(--ink-500); }
+  .cart-bar__total b { color: var(--ink-900); font-weight: 600; }
+  .cart-bar__btn { flex: 0 0 auto; height: 48px; padding-inline: var(--space-6); }
+
+  /* Kaki halaman dan toast tidak boleh tertutup bar (12 + 48 + 12 + 1px). */
+  .cart-ada-bar { padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+  .cart-ada-bar .toast-wrap { bottom: calc(73px + var(--space-4) + env(safe-area-inset-bottom)); }
 }
 
 /* Jarak ke kisi rekomendasi dipendekkan dari --section-gap (96px): bagian ini
@@ -112,6 +226,13 @@ a.steps-bar__item:hover { color: var(--ink-900); text-decoration: underline;
   display: flex; flex-wrap: wrap; gap: var(--space-3);
   margin-top: var(--space-5);
 }
+/* Bagian kartu alamat versi ponsel (pin, tombol "Ganti") dan tombol "Ubah" di
+   daftar alamat: disembunyikan di desktop, ditata di blok ponsel di akhir. */
+.co-alamat__pin,
+.co-alamat__ganti,
+.co-pilih__ubah,
+.pay-toggle { display: none; }
+
 .co-alamat--kosong {
   border: 1px dashed var(--border-strong); border-radius: var(--r-lg);
   padding: var(--space-6); text-align: center;
@@ -291,3 +412,219 @@ a.steps-bar__item:hover { color: var(--ink-900); text-decoration: underline;
 .edit-form { padding-inline: 0; padding-bottom: var(--space-16); }
 .field__hint--renggang { margin-bottom: var(--space-5); }
 .co-total-hp { font-size: var(--fs-h3); }
+
+/* --- Ponsel: checkout gaya marketplace ------------------------------------
+   Tiap bagian (alamat, barang, pembayaran, ringkasan) jadi kartu berbingkai
+   sendiri dengan judul kecil berhuruf kapital, urutannya kembali dari atas
+   ke bawah, dan total + tombol pesan pindah ke bar yang menempel di bawah
+   layar. Indikator langkah dilepas seperti di halaman keranjang. Ditaruh di
+   akhir berkas supaya menang atas aturan <= 1024px di atasnya. */
+@media (max-width: 768px) {
+  .steps-bar--checkout { display: none; }
+  .steps-bar--checkout + .checkout-grid { padding-top: var(--space-6); }
+
+  /* Urutan markup apa adanya (judul, isian, ringkasan), bukan dibalik. */
+  .checkout-grid { flex-direction: column; gap: var(--space-4); }
+  .checkout-title { order: 0; margin-bottom: var(--space-1); }
+
+  .checkout-col .co-blok,
+  .checkout-col .pay-fieldset,
+  .checkout-grid .summary {
+    background: var(--surface-card);
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    padding: var(--space-5) var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .checkout-grid .summary { margin-bottom: var(--space-6); }
+
+  /* Judul tiap kartu: kecil, kapital, tanpa garis bawah. */
+  .checkout-col legend,
+  .checkout-col .co-blok__judul {
+    font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-500);
+    padding-bottom: 0; margin-bottom: var(--space-4); border-bottom: none;
+  }
+  /* <legend> biasanya duduk di atas garis bingkai fieldset. float membuatnya
+     jadi judul biasa di dalam kartu; elemen sesudahnya membersihkan float. */
+  .checkout-col .pay-fieldset > legend { float: left; width: 100%; }
+  .checkout-col .pay-fieldset > legend + * { clear: both; }
+
+  /* Alamat: kartu kosongnya tidak berbingkai putus-putus lagi — kartunya
+     sendiri sudah berbingkai. */
+  .co-alamat--kosong { border: none; padding: 0; text-align: left; }
+  .co-alamat--kosong p:first-child { justify-content: flex-start; }
+
+  /* Barang: nama paling banyak dua baris, foto kotak 64px. */
+  .co-barang__img { height: 64px; min-height: 0; max-height: none; border-radius: var(--r-sm); }
+  .co-barang__nama {
+    font-weight: 500;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .co-barang__harga { color: var(--ink-900); font-weight: 600; }
+
+  /* Ringkasan: rinciannya saja. Total dan tombolnya ada di bar bawah. */
+  .checkout-grid .summary h2 { font-size: var(--fs-body-lg); margin-bottom: var(--space-4); }
+  .checkout-grid .summary__total,
+  .checkout-grid .summary__cta { display: none; }
+
+  /* Bar bawah: fixed, bukan sticky seperti di tablet, supaya selalu terlihat
+     sejak halaman dibuka. z-index 90: di bawah navbar (100) dan modal (200). */
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    margin: 0; justify-content: space-between;
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(20, 16, 10, 0.06);
+  }
+  .sticky-bar .btn.sticky-bar__btn {
+    flex: 0 0 auto; height: 48px; padding-inline: var(--space-5);
+  }
+  .co-total-hp { line-height: 1.2; }
+
+  /* Kaki halaman dan toast tidak boleh tertutup bar (12 + 48 + 12 + 1px). */
+  .co-ada-bar { padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+  .co-ada-bar .toast-wrap { bottom: calc(73px + var(--space-4) + env(safe-area-inset-bottom)); }
+}
+
+/* --- Ponsel: kartu alamat dan formulir alamat ------------------------------
+   Kartu alamat diringkas: pin, nama, satu baris alamat, dan satu tombol
+   "Ganti" yang membuka daftar alamat (mengubah dan menambah dilakukan dari
+   sana). Formulirnya tanpa label terlihat, placeholder yang menyebut nama
+   isiannya, dengan petunjuk dan penghitung karakter di bawah isian panjang. */
+@media (max-width: 768px) {
+  .co-alamat {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start; gap: var(--space-3);
+  }
+  .co-alamat__pin { display: block; color: var(--gold-600); margin-top: 2px; }
+  .co-alamat__pin svg { width: 20px; height: 20px; }
+  .co-alamat__isi { min-width: 0; }
+  .co-alamat__nama { margin: 0 0 var(--space-1); font-size: var(--fs-body); }
+  .co-alamat__nama .badge,
+  .co-alamat__telepon,
+  .co-alamat__aksi { display: none; }
+  .co-alamat__lengkap {
+    margin: 0; font-size: var(--fs-sm); color: var(--ink-500);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  /* Bergaris, bukan terisi emas seperti tombol sekunder lain di ponsel:
+     di sini ia tindakan kecil di samping, bukan ajakan utama halaman. */
+  .co-alamat .co-alamat__ganti {
+    display: inline-flex; align-self: center;
+    background: var(--surface-card); color: var(--ink-900);
+    border-color: var(--border-strong);
+  }
+
+  /* Tombol dialog daftar alamat: dua tombol berlabel panjang tidak muat
+     sebaris di ponsel ("Tambah Alamat Baru" terpotong), jadi ditumpuk
+     selebar dialog. column-reverse menaruh "Pakai Alamat Ini" di atas tanpa
+     mengubah urutan markup; "Tambah" bergaris supaya jelas mana yang utama. */
+  .co-pilih__aksi { flex-direction: column-reverse; gap: var(--space-3); }
+  .co-pilih__aksi .btn { width: 100%; flex: none; }
+  .co-pilih__aksi .btn--secondary {
+    background: var(--surface-card); color: var(--ink-900);
+    border-color: var(--border-strong);
+  }
+
+  /* Daftar alamat: tombol "Ubah" kecil di kanan tiap baris. */
+  .co-pilih__item > span { flex: 1; min-width: 0; }
+  .co-pilih__ubah {
+    display: inline-flex; flex-shrink: 0; align-self: center;
+    font-size: var(--fs-sm); font-weight: 600; color: var(--ink-700);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  /* Formulir: dua kolom hanya untuk Kota + Kode Pos, sisanya selebar dialog.
+     Urutannya disusun ulang lewat order supaya markup desktop tidak berubah. */
+  .co-form { grid-template-columns: minmax(0, 1fr) 128px; gap: 0 var(--space-3); }
+  .co-form > .field { grid-column: 1 / -1; margin-bottom: var(--space-3); }
+  .co-form__nama     { order: 1; }
+  .co-form__telepon  { order: 2; }
+  .co-form__alamat   { order: 3; }
+  .co-form > .co-form__kota    { order: 4; grid-column: 1; }
+  .co-form > .co-form__kodepos { order: 5; grid-column: 2; }
+  .co-form__provinsi { order: 6; }
+  .co-form__patokan  { order: 7; }
+  .co-form__kaki     { order: 8; }
+
+  /* Label tetap ada untuk pembaca layar, hanya tidak terlihat. */
+  .co-form > .field > label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .co-form__petunjuk {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .co-form__hitung { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+  /* Kaki: centang alamat utama, lalu Batal + Simpan selebar dialog,
+     dipisah garis seperti kaki dialog di referensi. */
+  .co-form__kaki {
+    flex-direction: column; align-items: stretch; gap: var(--space-4);
+    margin-top: var(--space-2); padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .co-form__kaki .modal__aksi { width: 100%; }
+  .co-form .co-form__batal {
+    background: var(--surface-card); color: var(--ink-900);
+    border-color: var(--border-strong);
+  }
+}
+
+/* --- Ponsel: metode pembayaran yang bisa dilipat --------------------------
+   Baris metode jadi daftar polos bergaris pemisah: logo di kotak putih di
+   kiri, nama dan keterangan di tengah, radio di kanan. Terlipat (is-ringkas)
+   hanya metode terpilih yang tampil; "Lihat Semua" membuka semuanya. */
+@media (max-width: 768px) {
+  .checkout-col .pay-fieldset > legend {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .pay-toggle {
+    display: inline-flex; align-items: center; gap: var(--space-1);
+    font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0;
+    text-transform: none; color: var(--ink-900);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pay-toggle svg { width: 16px; height: 16px; transition: transform var(--dur-fast) var(--ease); }
+  .pay-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .pay-fieldset > .pay-row {
+    margin: 0; padding: var(--space-3) 0;
+    background: none; border: none; border-radius: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pay-fieldset > .pay-row:has(input:checked) { background: none; }
+  .pay-fieldset > .pay-row:last-child,
+  .pay-fieldset.is-ringkas > .pay-row { border-bottom: none; }
+  .pay-fieldset.is-ringkas > .pay-row:not(:has(input:checked)) { display: none; }
+
+  /* Radio pindah ke kanan; teks mengisi sisa lebar. */
+  .pay-row > input { order: 3; margin-left: auto; flex-shrink: 0; }
+  .pay-row > span:last-of-type { flex: 1; min-width: 0; }
+
+  /* Logo di kotak putih seragam 64x40, apa pun bentuk berkasnya. */
+  .pay-row > .pay-row__logo,
+  .pay-row > .pay-row__ikon {
+    width: 64px; height: 40px; flex-shrink: 0;
+    padding: var(--space-2);
+    background: #fff; border: 1px solid var(--border); border-radius: var(--r-sm);
+  }
+  .pay-row > .pay-row__logo { object-fit: contain; }
+  .pay-row > .pay-row__ikon { justify-content: center; gap: 3px; }
+  .pay-row__ikon img { height: 12px; }
+
+  /* Kode QRIS tidak ditampilkan di checkout ponsel: pesanannya belum dibuat,
+     jadi belum ada yang bisa dibayar. Kodenya muncul di halaman pembayaran
+     sesudah "Buat Pesanan". Baris QRIS karena itu tetap bergaris bawah. */
+  #pay-qris { display: none; }
+  .pay-fieldset:not(.is-ringkas) > .pay-row:has(+ #pay-qris) { border-bottom: 1px solid var(--border); }
+
+  /* Panel rincian metode: kotak tersendiri di bawah barisnya. */
+  .pay-row:has(+ .pay-panel:not([hidden]):not(#pay-qris)) { border-bottom: none; }
+  .pay-panel {
+    margin: 0 0 var(--space-3);
+    border: 1px solid var(--border); border-radius: var(--r-md);
+  }
+}

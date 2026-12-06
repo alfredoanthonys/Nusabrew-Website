@@ -97,6 +97,11 @@
 .pd__stock svg { width: 14px; height: 14px; flex-shrink: 0; }
 @media (max-width: 640px) { .pd__buy .btn { flex: 1; } }
 
+/* Label "Jumlah" hanya untuk ponsel, dan pembungkus tombol tidak berkotak di
+   desktop: kedua tombolnya tetap jadi kolom grid .pd__buy di atas. */
+.pd__qty-label { display: none; }
+.pd__aksi { display: contents; }
+
 /* Keterangan kecil di bawah tombol: SKU, catatan rasa, petani, bagikan. */
 .pd__meta {
   margin: 0; padding-top: var(--space-5);
@@ -116,6 +121,80 @@
 }
 .pd__share:hover { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
 .pd__share svg { width: 15px; height: 15px; }
+
+/* --- Breadcrumb -----------------------------------------------------------
+   Nama produk gaya marketplace panjang sekali, jadi di breadcrumb dipotong
+   dengan "…" — nama lengkapnya sudah ada di judul tepat di bawahnya. */
+.crumbs { flex-wrap: nowrap; }
+.crumbs a { flex-shrink: 0; white-space: nowrap; }
+.crumbs [aria-current="page"] {
+  min-width: 0; max-width: 36ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* --- Ponsel: susunan gaya marketplace -------------------------------------
+   Breadcrumb dilepas, foto selebar layar langsung di bawah navbar, lalu harga
+   besar, nama, dan rating. Tombol Keranjang dan Beli Sekarang pindah ke bar
+   yang menempel di bawah layar, jadi selalu bisa ditekan sambil menggulir.
+   Batasnya 768px, sama dengan batas tombol terisi di components.css. */
+@media (max-width: 768px) {
+  .crumbs { display: none; }
+
+  .pd { gap: var(--space-5); }
+  .pd__media {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+
+  /* Urutan tampil diubah lewat order, bukan markup, supaya desktop tetap
+     judul dulu baru harga. */
+  .pd__info { display: flex; flex-direction: column; }
+  .pd__info > * { order: 4; }
+  .pd__harga-baris { order: 1; margin-block: 0 var(--space-3); }
+  .pd__title {
+    order: 2; margin-bottom: var(--space-2);
+    font-size: var(--fs-body-lg); font-weight: 500; line-height: 1.45;
+  }
+  .pd__info > .rating-line { order: 3; align-self: flex-start; }
+
+  .pd__opsi { margin-block: var(--space-6) var(--space-4); }
+  .pd__opsi-label { min-width: 56px; }
+
+  /* Tinggal stepper di tempatnya, dengan label seperti baris Ukuran. */
+  .pd__buy {
+    display: flex; align-items: center; gap: var(--space-3);
+    padding-top: 0; border-top: none;
+  }
+  .pd__qty-label { display: inline; }
+
+  /* z-index 90: di bawah navbar (100) dan modal/toast (200), sama dengan bar
+     checkout. Bantalan bawah ikut safe area supaya tidak tertutup garis
+     beranda iPhone. */
+  .pd__aksi {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--surface-card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(20, 16, 10, 0.06);
+  }
+  .pd__aksi .btn { height: 48px; padding-inline: var(--space-4); grid-column: auto; }
+  /* Keranjang bergaris, Beli Sekarang terisi emas — tindakan utama di kanan. */
+  .pd__aksi .js-buy {
+    background: var(--surface-card); color: var(--ink-900);
+    border-color: var(--border-strong);
+  }
+  .pd__aksi .js-buy:active { background: var(--surface-sunk); }
+  .pd__aksi .js-buy-now {
+    background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500);
+  }
+  .pd__aksi .js-buy-now:active { background: var(--gold-600); }
+
+  /* Kaki halaman dan toast tidak boleh tertutup bar: 73px = 12 + 48 + 12
+     bantalan dan tombol, ditambah 1px garis atas. */
+  .pd-ada-bar { padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+  .pd-ada-bar .toast-wrap { bottom: calc(73px + var(--space-4) + env(safe-area-inset-bottom)); }
+}
 
 /* --- Tab deskripsi / informasi / ulasan ---------------------------------- */
 /* Jarak bawahnya dulu diisi bagian profil petani yang berdiri sendiri. Sejak

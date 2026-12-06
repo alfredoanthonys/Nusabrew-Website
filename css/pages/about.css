@@ -160,3 +160,27 @@
 .misi-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
 @media (min-width: 769px) { .misi-grid { grid-template-columns: repeat(3, 1fr); } }
 
+/* Ponsel: tiga kartu jadi satu baris yang digeser ke kanan, bukan tumpukan
+   panjang. Polanya sama dengan .scroll-row di beranda (home.css, yang tidak
+   dimuat halaman ini): kartu berikutnya mengintip di tepi kanan, baris
+   melebar sampai tepi layar, kartu pertama tetap sejajar dengan tepi isi.
+   Bantalan atas-bawah 4px memberi ruang untuk kartu yang terangkat 4px saat
+   disentuh — tanpa itu ujungnya terpotong oleh overflow. */
+@media (max-width: 768px) {
+  .misi-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-1) var(--gutter);
+    scrollbar-width: none;
+  }
+  .misi-grid::-webkit-scrollbar { display: none; }
+  .misi-grid > * { scroll-snap-align: start; }
+}
+

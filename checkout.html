@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=274">
-  <link rel="stylesheet" href="css/base.css?v=274">
-  <link rel="stylesheet" href="css/layout.css?v=274">
-  <link rel="stylesheet" href="css/components.css?v=274">
-  <link rel="stylesheet" href="css/pages/cart.css?v=274">
+  <link rel="stylesheet" href="css/tokens.css?v=294">
+  <link rel="stylesheet" href="css/base.css?v=294">
+  <link rel="stylesheet" href="css/layout.css?v=294">
+  <link rel="stylesheet" href="css/components.css?v=294">
+  <link rel="stylesheet" href="css/pages/cart.css?v=294">
 </head>
 <body>
   <a class="skip-link" href="#main">Langsung ke konten</a>
   <header id="site-header"></header>
 
   <main id="main" class="container">
-    <div class="steps-bar" id="steps"></div>
+    <div class="steps-bar steps-bar--checkout" id="steps"></div>
     <!-- Judulnya jadi baris pertama kolom kiri kisi, supaya kartu Ringkasan di
          kanan rata dengan tepi atasnya (pola yang sama dengan halaman keranjang). -->
     <form class="checkout-grid" id="order-form" novalidate>
@@ -38,19 +38,24 @@
           <div id="produk-box"></div>
         </section>
 
-        <fieldset class="pay-fieldset">
-          <legend>Metode Pembayaran</legend>
+        <!-- is-ringkas: di ponsel hanya metode terpilih yang tampil, sisanya
+             dibuka lewat "Lihat Semua" (js/checkout.js). Di desktop tidak berefek. -->
+        <fieldset class="pay-fieldset is-ringkas" id="pay-fieldset">
+          <legend><span>Metode Pembayaran</span>
+            <button type="button" class="pay-toggle" id="pay-toggle"
+              aria-expanded="false" aria-controls="pay-fieldset">Lihat Semua</button>
+          </legend>
 
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="qris" checked>
-            <img class="pay-row__logo" src="assets/pembayaran/qris.svg?v=274" alt="QRIS">
+            <img class="pay-row__logo" src="assets/pembayaran/qris.svg?v=294" alt="QRIS">
             <span><strong>QRIS</strong><br>
               <span class="t-sm t-muted">Scan satu kode dari aplikasi bank atau dompet digital mana pun.</span></span>
           </label>
           <!-- Panel tiap metode berada di luar <label>: mengklik isinya tidak
                boleh ikut memindahkan pilihan radio di atasnya. -->
           <div class="pay-panel" id="pay-qris" hidden>
-            <img class="pay-panel__qr" src="assets/pembayaran/qris-kode.png?v=274"
+            <img class="pay-panel__qr" src="assets/pembayaran/qris-kode.png?v=294"
               alt="Kode QRIS pembayaran NusaBrew" width="320" height="320">
             <div>
               <p><strong>Bayar dengan scan</strong></p>
@@ -68,8 +73,8 @@
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="transfer-bank">
             <span class="pay-row__ikon">
-              <img src="assets/pembayaran/bca.svg?v=274" alt="">
-              <img src="assets/pembayaran/mandiri.svg?v=274" alt="">
+              <img src="assets/pembayaran/bca.svg?v=294" alt="">
+              <img src="assets/pembayaran/mandiri.svg?v=294" alt="">
             </span>
             <span><strong>Transfer Bank</strong><br>
               <span class="t-sm t-muted">Transfer ke rekening virtual atas namamu.</span></span>
@@ -78,22 +83,22 @@
             <p class="t-sm t-muted">Pilih bank tujuan transfer:</p>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bca">
-              <img class="pay-bank__logo" src="assets/pembayaran/bca.svg?v=274" alt="BCA">
+              <img class="pay-bank__logo" src="assets/pembayaran/bca.svg?v=294" alt="BCA">
               <span>BCA Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="mandiri">
-              <img class="pay-bank__logo" src="assets/pembayaran/mandiri.svg?v=274" alt="Mandiri">
+              <img class="pay-bank__logo" src="assets/pembayaran/mandiri.svg?v=294" alt="Mandiri">
               <span>Mandiri Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bri">
-              <img class="pay-bank__logo" src="assets/pembayaran/bri.svg?v=274" alt="BRI">
+              <img class="pay-bank__logo" src="assets/pembayaran/bri.svg?v=294" alt="BRI">
               <span>BRI Virtual Account</span>
             </label>
             <label class="radio-row pay-bank">
               <input type="radio" name="bank" value="bni">
-              <img class="pay-bank__logo" src="assets/pembayaran/bni.svg?v=274" alt="BNI">
+              <img class="pay-bank__logo" src="assets/pembayaran/bni.svg?v=294" alt="BNI">
               <span>BNI Virtual Account</span>
             </label>
             <p class="t-sm t-muted" id="pay-bank-va" hidden></p>
@@ -102,9 +107,9 @@
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="kartu-kredit">
             <span class="pay-row__ikon">
-              <img src="assets/pembayaran/visa.svg?v=274" alt="">
-              <img src="assets/pembayaran/mastercard.svg?v=274" alt="">
-              <img src="assets/pembayaran/jcb.svg?v=274" alt="">
+              <img src="assets/pembayaran/visa.svg?v=294" alt="">
+              <img src="assets/pembayaran/mastercard.svg?v=294" alt="">
+              <img src="assets/pembayaran/jcb.svg?v=294" alt="">
             </span>
             <span><strong>Kartu Kredit</strong><br>
               <span class="t-sm t-muted">Visa, Mastercard, atau JCB.</span></span>
@@ -134,7 +139,7 @@
 
           <label class="radio-row pay-row">
             <input type="radio" name="bayar" value="cod">
-            <img class="pay-row__logo" src="assets/pembayaran/cod.svg?v=274" alt="">
+            <img class="pay-row__logo" src="assets/pembayaran/cod.svg?v=294" alt="">
             <span><strong>Bayar di Tempat (COD)</strong><br>
               <span class="t-sm t-muted">Bayar tunai ke kurir saat pesanan diterima.</span></span>
           </label>
@@ -145,23 +150,24 @@
 
       <div class="sticky-bar">
         <div>
-          <p class="t-caption t-muted">Total</p>
+          <p class="t-caption t-muted">Total Tagihan</p>
           <strong class="t-num co-total-hp" id="mobile-total"></strong>
         </div>
-        <button class="btn btn--primary btn--lg" type="submit">Buat Pesanan</button>
+        <!-- Ikon perisai diisi js/checkout.js (icon('shield')). -->
+        <button class="btn btn--primary btn--lg sticky-bar__btn" type="submit">Buat Pesanan</button>
       </div>
     </form>
   </main>
 
   <footer id="site-footer"></footer>
 
-  <script src="js/data.js?v=274"></script>
-  <script src="js/api.js?v=274"></script>
-  <script src="js/store.js?v=274"></script>
-  <script src="js/storage.js?v=274"></script>
-  <script src="js/cart.js?v=274"></script>
-  <script src="js/ui.js?v=274"></script>
-  <script src="js/forms.js?v=274"></script>
-  <script src="js/checkout.js?v=274"></script>
+  <script src="js/data.js?v=294"></script>
+  <script src="js/api.js?v=294"></script>
+  <script src="js/store.js?v=294"></script>
+  <script src="js/storage.js?v=294"></script>
+  <script src="js/cart.js?v=294"></script>
+  <script src="js/ui.js?v=294"></script>
+  <script src="js/forms.js?v=294"></script>
+  <script src="js/checkout.js?v=294"></script>
 </body>
 </html>

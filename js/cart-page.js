@@ -14,8 +14,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('steps').innerHTML = stepsBarHTML(0);
   const $body  = document.getElementById('cart-body');
 
+  /* Di ponsel tombol hapus per barang disembunyikan (cart.css), jadi "−" pada
+     jumlah 1 yang mengambil perannya: tombolnya tetap aktif, dan menekannya
+     memunculkan konfirmasi hapus. Batasnya sama dengan CSS-nya. */
+  const ponsel = matchMedia('(max-width: 768px)');
+
   function render() {
     const lines = Cart.detailed();
+
+    /* Bar bayar yang menempel di bawah layar ponsel hanya ada saat keranjang
+       berisi; kelas ini memberi ruang di kaki halaman supaya tidak tertutup. */
+    document.body.classList.toggle('cart-ada-bar', lines.length > 0);
 
     if (!lines.length) {
       $body.innerHTML = `
@@ -44,13 +53,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     $body.innerHTML = `<div class="split">
       <section aria-label="Barang di keranjang">
         <h1 class="t-display cart-title">Keranjang</h1>
+        <!-- Pembungkus daftar: tanpa gaya di desktop, jadi kartu berbingkai
+             di ponsel (cart.css). -->
+        <div class="cart-box">
         <div class="cart-head">
           <label class="cart-pick cart-head__all">
             <input type="checkbox" class="js-pick-all" ${Cart.semuaDipilih() ? 'checked' : ''}>
-            <span>Pilih Semua (<b class="t-num">${Cart.count()}</b> barang)</span>
+            <span>Pilih Semua (<b class="t-num">${Cart.count()}</b><span class="cart-head__panjang"> barang</span>)</span>
           </label>
           <button type="button" class="cart-head__clear js-cart-clear">
-            ${icon('trash')} Hapus Semua</button>
+            ${icon('trash')} Hapus<span class="cart-head__panjang"> Semua</span></button>
         </div>
         <div class="cart-lines">
           ${lines.map(l => {
@@ -73,12 +85,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                   <div class="cart-line__ctrl">
                     <button class="cart-line__del js-cart-remove" data-id="${esc(l.produk.id)}"
                       aria-label="Hapus ${esc(l.produk.nama)} dari keranjang">${icon('trash')}</button>
-                    ${qtyHTML(l.produk.id, l.qty, l.produk.stok)}
+                    ${ponsel.matches && l.qty <= 1
+                      ? qtyHTML(l.produk.id, l.qty, l.produk.stok).replace(' disabled>', '>')
+                      : qtyHTML(l.produk.id, l.qty, l.produk.stok)}
                   </div>
                 </div>
               </div>
             </div>`;
           }).join('')}
+        </div>
         </div>
       </section>
 
@@ -94,20 +109,35 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="summary__row"><span>Ongkos kirim</span>
           <span class="t-num">${ongkir === 0 ? 'Gratis' : formatRupiah(ongkir)}</span></div>
 
-        <div class="summary__total">
+        <div class="summary__total summary__total--keranjang">
           <span>Total</span>
           <strong class="t-num">${formatRupiah(Cart.total())}</strong>
         </div>
 
         ${Cart.adaPilihan()
-          ? `<a class="btn btn--primary btn--lg btn--block" href="checkout.html">Lanjut ke Checkout</a>`
-          : `<button class="btn btn--primary btn--lg btn--block" type="button" disabled
+          ? `<a class="btn btn--primary btn--lg btn--block summary__cta" href="checkout.html">Lanjut ke Checkout</a>`
+          : `<button class="btn btn--primary btn--lg btn--block summary__cta" type="button" disabled
                aria-disabled="true">Lanjut ke Checkout</button>
-             <p class="summary__note">${icon('alert')}
+             <p class="summary__note summary__cta">${icon('alert')}
                <span>Pilih dulu barang yang mau dibayar.</span></p>`}
         <p class="summary__note">${icon('shield')}
           <span>Pembayaran diamankan enkripsi. Data kartumu tidak kami simpan.</span></p>
       </aside>
+    </div>
+
+    <!-- Bar bayar ponsel: total dan tombol checkout selalu terlihat di bawah
+         layar. Di desktop disembunyikan — kartu Ringkasan sudah menempel. -->
+    <div class="cart-bar">
+      <div class="cart-bar__total">
+        <!-- Harga barang yang dicentang saja: ongkir belum ditambahkan di sini,
+             karena jenis pengirimannya baru dipilih di checkout. -->
+        <strong class="t-num">${formatRupiah(Cart.subtotal())}</strong>
+        <span>${Cart.adaPilihan() ? 'Belum termasuk ongkir' : 'Pilih barang yang mau dibayar'}</span>
+      </div>
+      ${Cart.adaPilihan()
+        ? `<a class="btn btn--primary cart-bar__btn" href="checkout.html">Checkout (${Cart.countDipilih()})</a>`
+        : `<button class="btn btn--primary cart-bar__btn" type="button" disabled
+             aria-disabled="true">Checkout</button>`}
     </div>
 
     <!-- Rekomendasi: produk terlaris yang belum ada di keranjang. Kartunya
@@ -141,6 +171,38 @@ document.addEventListener('DOMContentLoaded', async () => {
     const satu = e.target.closest('.js-pick');
     if (satu) Cart.setPilih(satu.dataset.id, satu.checked);
   });
+
+  /* "−" pada jumlah 1 di ponsel: konfirmasi dulu sebelum barangnya dihapus.
+     Penangan ini di $body, jadi berjalan sebelum penangan stepper bersama di
+     document (ui.js) — stopPropagation mencegah stepper itu ikut menurunkan
+     jumlahnya ke 0. */
+  $body.addEventListener('click', e => {
+    const dec = e.target.closest('.js-qty-dec');
+    if (!dec || !ponsel.matches) return;
+    const box = dec.closest('.qty');
+    if (Number(box.querySelector('.js-qty-input').value) > 1) return;
+    e.stopPropagation();
+
+    const produk = getProduk(box.dataset.id);
+    if (!produk) return;
+    const el = Modal.buka({
+      judul: 'Hapus dari keranjang?',
+      isi: `<p class="t-muted">${esc(produk.nama)} akan dihapus dari keranjangmu.</p>
+        <div class="modal__aksi">
+          <button type="button" class="btn btn--ghost" data-tutup>Batal</button>
+          <button type="button" class="btn btn--danger js-hapus-ya">Hapus</button>
+        </div>`
+    });
+    el.querySelector('.js-hapus-ya').addEventListener('click', () => {
+      Modal.tutup();
+      Cart.remove(produk.id);
+      Toast.show('Barang dihapus dari keranjang.');
+    });
+  });
+
+  /* Lebar layar melewati batas ponsel: gambar ulang supaya "−" pada jumlah 1
+     kembali nonaktif (atau aktif) sesuai lebarnya. */
+  ponsel.addEventListener('change', render);
 
   document.addEventListener('nb:cart', render);
   render();

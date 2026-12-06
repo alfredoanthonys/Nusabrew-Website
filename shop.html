@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=274">
-  <link rel="stylesheet" href="css/base.css?v=274">
-  <link rel="stylesheet" href="css/layout.css?v=274">
-  <link rel="stylesheet" href="css/components.css?v=274">
-  <link rel="stylesheet" href="css/pages/shop.css?v=274">
+  <link rel="stylesheet" href="css/tokens.css?v=294">
+  <link rel="stylesheet" href="css/base.css?v=294">
+  <link rel="stylesheet" href="css/layout.css?v=294">
+  <link rel="stylesheet" href="css/components.css?v=294">
+  <link rel="stylesheet" href="css/pages/shop.css?v=294">
 </head>
 <body>
   <a class="skip-link" href="#main">Langsung ke konten</a>
@@ -23,7 +23,7 @@
     <!-- Pita pembuka katalog: foto rata tepi dengan judul di atasnya, mengikuti
          pola hero di halaman Tentang Kami dan Jadi Mitra. -->
     <section class="shop-hero bleed">
-      <img class="bleed__img" src="assets/produk/hero-belanja-biji-kopi.jpg?v=274"
+      <img class="bleed__img" src="assets/produk/hero-belanja-biji-kopi.jpg?v=294"
         alt="" width="2000" height="1333" fetchpriority="high">
       <div class="bleed__scrim"></div>
       <div class="container">
@@ -36,36 +36,50 @@
     <!-- .container supaya tepi kiri panel filter lurus dengan logo di navbar. -->
     <div class="container container--wide">
       <div class="shop-layout">
-        <!-- Sidebar filter -->
-        <aside class="filters" id="filters">
-          <button class="btn btn--secondary filters__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-body">
-            Filter
-          </button>
+        <!-- Di desktop: sidebar biasa. Di layar <= 1024px: lembar yang naik dari
+             bawah, dibuka tombol ikon di kiri bilah cari (#filters-toggle). -->
+        <aside class="filters" id="filters" aria-label="Filter produk">
+          <div class="filters__tirai" data-tutup-filter></div>
           <div class="filters__body" id="filters-body">
             <div class="filters__bar">
-              <h2 class="filters__judul">
+              <h2 class="filters__judul" id="filters-judul">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
                 Filter
               </h2>
               <button type="button" class="filters__clear" id="clear-all" hidden>Bersihkan</button>
+              <button type="button" class="filters__tutup" data-tutup-filter aria-label="Tutup filter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
             <!-- Kotak centang jenis, dikelompokkan per kategori. Boleh dicentang
                  lebih dari satu. Diisi js/shop.js dari PRODUK. -->
             <div id="f-jenis"></div>
+            <div class="filters__kaki">
+              <button type="button" class="btn btn--primary btn--block" id="filters-lihat" data-tutup-filter>Lihat produk</button>
+            </div>
           </div>
         </aside>
 
         <!-- Hasil -->
         <section aria-label="Daftar produk">
-          <form class="searchbar" id="search-form" role="search">
-            <div class="searchbar__field">
-              <label class="sr-only" for="q">Cari produk, petani, atau daerah</label>
-              <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-              <input class="searchbar__input" type="search" id="q"
-                placeholder="Cari kopi, teh, petani, atau daerah...">
-            </div>
-          </form>
+          <div class="shop-cari">
+            <!-- Hanya tampil di layar <= 1024px, saat sidebar filter disembunyikan. -->
+            <button type="button" class="filter-btn" id="filters-toggle"
+              aria-label="Buka filter" aria-expanded="false" aria-controls="filters-body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+              <span class="filter-btn__jumlah" id="filters-jumlah" hidden></span>
+            </button>
+            <form class="searchbar" id="search-form" role="search">
+              <div class="searchbar__field">
+                <label class="sr-only" for="q">Cari produk, petani, atau daerah</label>
+                <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input class="searchbar__input" type="search" id="q"
+                  placeholder="Cari kopi, teh, petani, atau daerah...">
+              </div>
+            </form>
+          </div>
 
         <div class="chips" id="chips"></div>
         <div class="results-bar">
@@ -88,12 +102,12 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="js/data.js?v=274"></script>
-  <script src="js/api.js?v=274"></script>
-  <script src="js/store.js?v=274"></script>
-  <script src="js/storage.js?v=274"></script>
-  <script src="js/cart.js?v=274"></script>
-  <script src="js/ui.js?v=274"></script>
-  <script src="js/shop.js?v=274"></script>
+  <script src="js/data.js?v=294"></script>
+  <script src="js/api.js?v=294"></script>
+  <script src="js/store.js?v=294"></script>
+  <script src="js/storage.js?v=294"></script>
+  <script src="js/cart.js?v=294"></script>
+  <script src="js/ui.js?v=294"></script>
+  <script src="js/shop.js?v=294"></script>
 </body>
 </html>

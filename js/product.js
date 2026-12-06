@@ -96,10 +96,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
 
       <div class="pd__buy">
+        <span class="pd__opsi-label pd__qty-label">Jumlah</span>
         ${qtyHTML(p.id, 1, p.stok)}
-        <button class="btn btn--primary btn--lg js-buy"
-          aria-label="Tambah ke Keranjang">${icon('plus')} Keranjang</button>
-        <button class="btn btn--secondary btn--lg js-buy-now">Beli Sekarang</button>
+        <!-- Di desktop pembungkus ini tidak berkotak (display: contents), jadi
+             tombolnya tetap sebaris dengan stepper. Di ponsel ia jadi bar yang
+             menempel di bawah layar. -->
+        <div class="pd__aksi">
+          <button class="btn btn--primary btn--lg js-buy"
+            aria-label="Tambah ke Keranjang">${icon('plus')} Keranjang</button>
+          <button class="btn btn--secondary btn--lg js-buy-now">Beli Sekarang</button>
+        </div>
       </div>
       <p class="pd__stock">
         <span>${p.stok <= 20
@@ -226,6 +232,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     </div>` : ''}
   </section>` : ''}
   `;
+
+  /* Penanda untuk CSS: halaman ini punya bar beli yang menempel di bawah
+     layar ponsel, jadi kaki halaman dan toast perlu bergeser ke atasnya. */
+  document.body.classList.add('pd-ada-bar');
 
   /* "Muat Lebih Banyak" di bagian Produk Serupa: menempelkan satu baris
      berikutnya tiap kali ditekan, lalu tombolnya menghilang begitu daftarnya

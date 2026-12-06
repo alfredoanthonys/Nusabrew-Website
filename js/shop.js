@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const $prev    = document.getElementById('prev');
   const $next    = document.getElementById('next');
   const $filters = document.getElementById('filters');
+  const $toggle  = document.getElementById('filters-toggle');
 
   /* --- Keadaan awal dari URL: ?kategori=kopi atau ?q=gayo --- */
   const pKat = param('kategori');
@@ -60,6 +61,8 @@ document.addEventListener('DOMContentLoaded', async () => {
      Baris "Semua ..." memilih kategorinya tanpa mempersempit ke satu jenis. */
   const $jenis = document.getElementById('f-jenis');
   const $clear = document.getElementById('clear-all');
+  const $lihat  = document.getElementById('filters-lihat');
+  const $jumlah = document.getElementById('filters-jumlah');
 
   /* Kotak centang jenis, dikelompokkan per kategori. Jumlahnya dihitung dari
      PRODUK supaya angka di sebelah label tidak pernah basi. */
@@ -165,6 +168,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     $prev.disabled = state.hal === 0;
     $next.disabled = state.hal >= totalHal - 1;
     renderChips();
+
+    /* Lembar filter (layar kecil): lencana jumlah jenis di tombol ikon, dan
+       tombol kaki lembar menyebut berapa produk yang akan terlihat. */
+    $jumlah.hidden = !state.jenis.size;
+    $jumlah.textContent = state.jenis.size || '';
+    $toggle.setAttribute('aria-label', state.jenis.size
+      ? `Buka filter (${state.jenis.size} dipilih)` : 'Buka filter');
+    $lihat.textContent = hasil.length ? `Lihat ${hasil.length} produk` : 'Tidak ada produk';
   }
 
   function resetSemua() {
@@ -248,10 +259,38 @@ document.addEventListener('DOMContentLoaded', async () => {
     state.hal = 0; render();
   });
 
-  /* Panel filter yang bisa dilipat di layar kecil */
-  document.getElementById('filters-toggle').addEventListener('click', e => {
-    const open = $filters.classList.toggle('is-open');
-    e.currentTarget.setAttribute('aria-expanded', String(open));
+  /* Lembar filter di layar kecil: dibuka tombol ikon di kiri bilah cari,
+     ditutup lewat tirai, tombol silang, tombol "Lihat produk", atau Esc.
+     Di desktop sidebarnya selalu tampil, jadi kelas is-open tidak berefek. */
+  const $tutup  = $filters.querySelector('.filters__tutup');
+
+  function bukaFilter() {
+    $filters.classList.add('is-open');
+    $toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';  /* halaman tidak ikut tergulir */
+    $tutup.focus();
+  }
+  function tutupFilter() {
+    if (!$filters.classList.contains('is-open')) return;
+    $filters.classList.remove('is-open');
+    $toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    $toggle.focus();
+  }
+  $toggle.addEventListener('click', bukaFilter);
+  $filters.addEventListener('click', e => {
+    if (e.target.closest('[data-tutup-filter]')) tutupFilter();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') tutupFilter();
+  });
+  /* Layar dilebarkan sampai sidebar muncul lagi: lepas kunci gulir halaman. */
+  matchMedia('(min-width: 1025px)').addEventListener('change', e => {
+    if (e.matches && $filters.classList.contains('is-open')) {
+      $filters.classList.remove('is-open');
+      $toggle.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+    }
   });
 
   render();

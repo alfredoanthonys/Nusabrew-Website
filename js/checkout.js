@@ -37,10 +37,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   const $mTotal  = document.getElementById('mobile-total');
   const $kartu   = document.getElementById('kartu-detail');
 
+  /* Bar bayar di ponsel: tombolnya diberi ikon perisai, dan <body> diberi
+     penanda supaya kaki halaman dan toast bergeser di atas bar (cart.css). */
+  const $tombolBar = form.querySelector('.sticky-bar__btn');
+  $tombolBar.innerHTML = `${icon('shield')} Buat Pesanan`;
+  document.body.classList.add('co-ada-bar');
+
   /* --- State pilihan pembeli ---------------------------------------------
      Dua hal yang dipilih di halaman ini dan tidak disimpan permanen: alamat
      mana yang dipakai untuk pesanan ini, dan jenis pengiriman tiap produk. */
   let terpilihId = (Alamat.utama() || {}).id || null;
+
+  /* Batas ponsel, sama dengan cart.css: dipakai formulir alamat untuk memilih
+     placeholder, petunjuk, dan penghitung karakter versi ponsel. */
+  const ponsel = matchMedia('(max-width: 768px)');
   const kirimPerProduk = new Map();
 
   function opsiKirim(productId) {
@@ -68,13 +78,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function kartuAlamatHTML(a) {
+    /* Ikon pin dan tombol "Ganti" hanya tampil di ponsel (cart.css): di sana
+       kartunya diringkas jadi nama + satu baris alamat, dan ketiga tombol di
+       bawahnya diganti satu tombol yang membuka daftar alamat. */
     return `<div class="co-alamat">
-      <p class="co-alamat__nama">
-        <strong>${esc(a.nama)}</strong>
-        ${a.utama ? '<span class="badge badge--neutral">Utama</span>' : ''}
-      </p>
-      <p class="co-alamat__baris t-num">${esc(a.telepon)}</p>
-      <p class="co-alamat__baris">${esc(alamatLengkap(a))}</p>
+      <span class="co-alamat__pin" aria-hidden="true">${icon('pin')}</span>
+      <div class="co-alamat__isi">
+        <p class="co-alamat__nama">
+          <strong>${esc(a.nama)}</strong>
+          ${a.utama ? '<span class="badge badge--neutral">Utama</span>' : ''}
+        </p>
+        <p class="co-alamat__baris co-alamat__telepon t-num">${esc(a.telepon)}</p>
+        <p class="co-alamat__baris co-alamat__lengkap">${esc(alamatLengkap(a))}</p>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm co-alamat__ganti js-alamat-pilih">Ganti</button>
       <div class="co-alamat__aksi">
         <button type="button" class="btn btn--gold btn--sm js-alamat-ubah">Ubah Alamat</button>
         <button type="button" class="btn btn--secondary btn--sm js-alamat-baru">Gunakan Alamat Baru</button>
@@ -103,43 +120,56 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* --- Dialog alamat ------------------------------------------------------ */
   function isianAlamatHTML(a) {
     const v = k => esc((a && a[k]) || '');
+    /* Di ponsel labelnya disembunyikan (tetap terbaca pembaca layar), jadi
+       placeholder-lah yang menyebut nama isiannya; contoh isinya pindah ke
+       petunjuk di bawah. Di desktop placeholder tetap berupa contoh. */
+    const hp = ponsel.matches;
+    const ph = (namaHp, contoh) => esc(hp ? namaHp : contoh);
+    /* Penghitung karakter untuk dua isian teks panjang, hanya di ponsel. */
+    const hitung = (k, maks) => hp
+      ? `<span class="co-form__hitung" data-hitung="${k}">${((a && a[k]) || '').length}/${maks}</span>` : '';
+    const batas = maks => hp ? `maxlength="${maks}"` : '';
     /* Dua kolom: tujuh isian yang ditumpuk membuat dialognya lebih tinggi dari
        layar. Alamat jalan tetap selebar dialog karena isinya paling panjang. */
     return `<form id="alamat-form" class="co-form" novalidate>
-      <div class="field">
+      <div class="field co-form__nama">
         <label for="al-nama">Nama Penerima <span class="req">*</span></label>
         <input class="input" type="text" id="al-nama" name="nama" value="${v('nama')}"
-          placeholder="Nama sesuai identitas" data-rules="wajib">
+          placeholder="${ph('Nama penerima', 'Nama sesuai identitas')}" data-rules="wajib">
       </div>
-      <div class="field">
+      <div class="field co-form__telepon">
         <label for="al-telepon">Nomor Telepon <span class="req">*</span></label>
         <input class="input" type="tel" id="al-telepon" name="telepon" value="${v('telepon')}"
-          placeholder="0812 3456 7890" data-rules="wajib|telepon">
+          placeholder="${ph('Nomor WhatsApp', '0812 3456 7890')}" data-rules="wajib|telepon">
       </div>
-      <div class="field co-form__penuh">
+      <div class="field co-form__penuh co-form__alamat">
         <label for="al-alamat">Alamat <span class="req">*</span></label>
-        <textarea class="textarea" id="al-alamat" name="alamat" rows="2"
-          placeholder="Nama jalan, nomor rumah, RT/RW" data-rules="wajib">${v('alamat')}</textarea>
+        <textarea class="textarea" id="al-alamat" name="alamat" rows="${hp ? 3 : 2}" ${batas(200)}
+          placeholder="${ph('Alamat lengkap', 'Nama jalan, nomor rumah, RT/RW')}" data-rules="wajib">${v('alamat')}</textarea>
+        ${hp ? `<p class="field__hint co-form__petunjuk"><span>Nama jalan, nomor rumah, RT/RW,
+          kelurahan, kecamatan.</span>${hitung('alamat', 200)}</p>` : ''}
       </div>
-      <div class="field co-form__penuh">
+      <div class="field co-form__penuh co-form__patokan">
         <label for="al-patokan">Detail Tambahan</label>
-        <input class="input" type="text" id="al-patokan" name="patokan" value="${v('patokan')}"
-          placeholder="Blok, unit, atau patokan terdekat (opsional)">
+        <input class="input" type="text" id="al-patokan" name="patokan" value="${v('patokan')}" ${batas(100)}
+          placeholder="${ph('Catatan untuk kurir (opsional)', 'Blok, unit, atau patokan terdekat (opsional)')}">
+        ${hp ? `<p class="field__hint co-form__petunjuk"><span>Blok, unit, warna rumah,
+          atau patokan terdekat.</span>${hitung('patokan', 100)}</p>` : ''}
       </div>
-      <div class="field">
+      <div class="field co-form__kota">
         <label for="al-kota">Kota / Kabupaten <span class="req">*</span></label>
         <input class="input" type="text" id="al-kota" name="kota" value="${v('kota')}"
-          placeholder="Bandung" data-rules="wajib">
+          placeholder="${ph('Kota / Kabupaten', 'Bandung')}" data-rules="wajib">
       </div>
-      <div class="field">
+      <div class="field co-form__provinsi">
         <label for="al-provinsi">Provinsi <span class="req">*</span></label>
         <input class="input" type="text" id="al-provinsi" name="provinsi" value="${v('provinsi')}"
-          placeholder="Jawa Barat" data-rules="wajib">
+          placeholder="${ph('Provinsi', 'Jawa Barat')}" data-rules="wajib">
       </div>
-      <div class="field">
+      <div class="field co-form__kodepos">
         <label for="al-kodepos">Kode Pos <span class="req">*</span></label>
         <input class="input" type="text" id="al-kodepos" name="kodepos" value="${v('kodepos')}"
-          inputmode="numeric" placeholder="40123" data-rules="wajib|kodePos">
+          inputmode="numeric" placeholder="${ph('Kode pos', '40123')}" data-rules="wajib|kodePos">
       </div>
       ${/* Centang utama dan tombolnya satu baris: keduanya penutup formulir,
            dan menumpuknya cuma menambah tinggi dialog tanpa alasan. */ ''}
@@ -149,7 +179,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <span>Jadikan alamat utama</span>
         </label>
         <div class="modal__aksi">
-          <button type="button" class="btn btn--secondary" data-tutup>Batal</button>
+          <button type="button" class="btn btn--secondary co-form__batal" data-tutup>Batal</button>
           <button type="submit" class="btn btn--primary">Simpan Alamat</button>
         </div>
       </div>
@@ -165,6 +195,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const fa = el.querySelector('#alamat-form');
     Validator.hidup(fa);
+
+    /* Penghitung karakter (ponsel): diperbarui tiap kali isiannya diketik. */
+    fa.addEventListener('input', e => {
+      const n = fa.querySelector(`[data-hitung="${e.target.name}"]`);
+      if (n) n.textContent = `${e.target.value.length}/${e.target.maxLength}`;
+    });
 
     fa.addEventListener('submit', async e => {
       e.preventDefault();
@@ -210,9 +246,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             ${a.utama ? '<span class="badge badge--neutral">Utama</span>' : ''}<br>
             <span class="t-sm t-muted">${esc(a.telepon)} · ${esc(alamatLengkap(a))}</span>
           </span>
+          ${/* Hanya tampil di ponsel: di sana tombol "Ubah Alamat" di kartu
+               diringkas jadi "Ganti", jadi mengubah alamat dilakukan dari sini. */ ''}
+          <button type="button" class="co-pilih__ubah js-ubah-dari-pilih"
+            data-id="${esc(a.id)}">Ubah</button>
         </label>`).join('')}
       </div>
-      <div class="modal__aksi">
+      <div class="modal__aksi co-pilih__aksi">
         <button type="button" class="btn btn--secondary js-tambah-dari-pilih">Tambah Alamat Baru</button>
         <button type="button" class="btn btn--primary js-pakai">Pakai Alamat Ini</button>
       </div>`
@@ -225,6 +265,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderAlamat();
     });
     el.querySelector('.js-tambah-dari-pilih').addEventListener('click', () => bukaFormAlamat(null));
+    el.addEventListener('click', e => {
+      const ubah = e.target.closest('.js-ubah-dari-pilih');
+      if (!ubah) return;
+      e.preventDefault();   /* jangan ikut memilih radio di label yang sama */
+      bukaFormAlamat(Alamat.get(ubah.dataset.id));
+    });
   }
 
   $alamat.addEventListener('click', e => {
@@ -297,7 +343,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <span>Total Tagihan</span>
         <strong class="t-num">${formatRupiah(totalTagihan())}</strong>
       </div>
-      <button class="btn btn--primary btn--lg btn--block" type="submit" form="order-form">Buat Pesanan</button>
+      <button class="btn btn--primary btn--lg btn--block summary__cta" type="submit" form="order-form">Buat Pesanan</button>
       <p class="summary__note">${icon('shield')}
         <span>Pembayaran diamankan enkripsi. Data kartumu tidak kami simpan.</span></p>`;
 
@@ -332,6 +378,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   form.querySelectorAll('input[name="bayar"]').forEach(r =>
     r.addEventListener('change', syncBayar));
   syncBayar();
+
+  /* Daftar metode yang bisa dilipat (ponsel): terlipat hanya menampilkan
+     metode terpilih. Memilih metode lain melipatnya kembali, supaya panel
+     rinciannya (kode QRIS, daftar bank, isian kartu) langsung terlihat. */
+  const $payFs  = document.getElementById('pay-fieldset');
+  const $payTgl = document.getElementById('pay-toggle');
+  function lipatBayar(ringkas) {
+    $payFs.classList.toggle('is-ringkas', ringkas);
+    $payTgl.setAttribute('aria-expanded', String(!ringkas));
+    $payTgl.innerHTML = `${ringkas ? 'Lihat Semua' : 'Tutup'} ${icon('chevD')}`;
+  }
+  $payTgl.addEventListener('click', () =>
+    lipatBayar(!$payFs.classList.contains('is-ringkas')));
+  form.querySelectorAll('input[name="bayar"]').forEach(r =>
+    r.addEventListener('change', () => lipatBayar(true)));
+  lipatBayar(true);
 
   function bankTerpilih() {
     const r = form.querySelector('input[name="bank"]:checked');
@@ -391,7 +453,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const tombol = [...form.querySelectorAll('button[type="submit"]'),
                     ...document.querySelectorAll('button[form="order-form"]')];
-    const semula = tombol.map(b => b.textContent);
+    /* innerHTML, bukan textContent: tombol bar ponsel berisi ikon perisai,
+       dan ikonnya harus kembali kalau pesanannya gagal dibuat. */
+    const semula = tombol.map(b => b.innerHTML);
     tombol.forEach(b => { b.disabled = true; b.textContent = 'Membuat pesanan...'; });
 
     Orders.buat(pilihan)
@@ -415,7 +479,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         /* Stok yang keburu habis, alamat yang terhapus di tab lain, sesi yang
            kedaluwarsa — semuanya berakhir di sini dengan kalimat dari server. */
         Toast.error(err.message || 'Pesanannya gagal dibuat. Coba lagi, ya.');
-        tombol.forEach((b, i) => { b.disabled = false; b.textContent = semula[i]; });
+        tombol.forEach((b, i) => { b.disabled = false; b.innerHTML = semula[i]; });
       });
   });
 
